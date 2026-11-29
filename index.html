@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>广州软件学院 · 大学生竞赛日历</title>
+<meta name="description" content="按当前日期查看正在进行的竞赛。数据来源：广州软件学院大学生综合竞赛目录（2026年）。">
+<style>
+:root{
+  --bg:#f5f7fb;--card:#fff;--ink:#1f2733;--sub:#6b7688;--line:#e5eaf2;
+  --brand:#2b5fd9;--brand2:#1f4bb8;--soft:#eef3ff;
+  --aplus:#c0392b;--a:#d35400;--bp:#8e44ad;--b:#2980b9;--c:#27ae60;
+  --warn:#e67e22;--ok:#16a085;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.55;font-size:15px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(135deg,#1f4bb8,#2b5fd9);color:#fff;padding:26px 0 22px}
+header h1{font-size:24px;font-weight:700;letter-spacing:.5px}
+header p{opacity:.9;font-size:13px;margin-top:6px}
+.clock{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.24);border-radius:12px;padding:14px 18px}
+.clock div{display:flex;flex-direction:column}
+.clock b{font-size:20px;font-variant-numeric:tabular-nums}
+.clock span{font-size:11px;opacity:.82}
+.tip{background:#fff8e6;border:1px solid #ffe2a8;color:#8a5b00;padding:12px 16px;border-radius:10px;
+  margin:18px 0;font-size:13px}
+.tip b{color:#6d4600}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
+input,select,button{font-family:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;
+  padding:9px 12px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid #c9d8ff;border-color:var(--brand)}
+.btn{background:var(--brand);color:#fff;border-color:var(--brand);cursor:pointer;font-weight:600}
+.btn:hover{background:var(--brand2)}
+.btn.ghost{background:#fff;color:var(--brand);border-color:var(--brand)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{padding:7px 14px;border-radius:20px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--sub)}
+.tab.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.stat{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-size:22px;margin-top:3px}
+.stat span{font-size:12px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 16px;
+  box-shadow:0 1px 3px rgba(20,40,80,.04)}
+.item h3{font-size:15px;line-height:1.45;margin-bottom:8px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.badge{font-size:11px;padding:2px 8px;border-radius:6px;color:#fff;font-weight:600}
+.lv-A\+{background:var(--aplus)}.lv-A{background:var(--a)}.lv-B\+{background:var(--bp)}
+.lv-B{background:var(--b)}.lv-C{background:var(--c)}
+.state{font-size:11px;padding:2px 8px;border-radius:6px;background:#eef1f6;color:var(--sub)}
+.state.live{background:#e6f7f1;color:var(--ok)}
+.state.soon{background:#fff3e0;color:var(--warn)}
+.state.school{background:#eef0ff;color:#5b4bb8}
+.host{font-size:12px;color:var(--sub);margin-top:8px;line-height:1.5}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.links a{font-size:12px;padding:4px 10px;border-radius:6px;text-decoration:none;border:1px solid var(--brand);color:var(--brand)}
+.links a.reg{background:var(--brand);color:#fff;font-weight:600}
+.links a:hover{opacity:.82}
+.dates{font-size:12px;color:var(--ink);margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.countdown{display:inline-block;background:#ffe9e7;color:#c0392b;font-weight:700;font-size:12px;
+  padding:2px 8px;border-radius:6px;margin-left:6px}
+.verified{font-size:12px;color:#3a5a8c;background:#f4f8ff;border-left:3px solid var(--brand);
+  padding:7px 10px;margin-top:8px;border-radius:0 6px 6px 0;line-height:1.5}
+.nodate{color:#a0a8b5;font-size:12px;margin-top:8px}
+.empty{text-align:center;color:var(--sub);padding:50px 20px;background:#fff;border-radius:12px;border:1px solid var(--line)}
+.dialog{position:fixed;inset:0;background:rgba(15,25,45,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
+.dialog.show{display:flex}
+.panel{background:#fff;border-radius:14px;padding:22px;max-width:520px;width:100%;max-height:88vh;overflow:auto}
+.panel h2{font-size:18px;margin-bottom:14px}
+.form-row{margin-bottom:12px}
+.form-row label{display:block;font-size:12px;color:var(--sub);margin-bottom:4px}
+.form-row input,.form-row select{width:100%}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.mini{font-size:12px;padding:4px 9px;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:6px;color:var(--brand)}
+footer{text-align:center;color:var(--sub);font-size:12px;padding:34px 0 26px}
+.mut{color:#9aa4b4}
+code{background:#f0f3f9;padding:1px 5px;border-radius:4px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>广州软件学院 · 大学生竞赛日历</h1>
+    <p>依据《广州软件学院大学生综合竞赛目录（2026年）》共 <b id="totalTop">—</b> 项竞赛 · 实时按当前日期筛选</p>
+    <div class="clock">
+      <div><b id="dNow">—</b><span>今天（北京时间）</span></div>
+      <div><b id="wNow">—</b><span>星期</span></div>
+      <div><b id="tNow">—</b><span>当前时间</span></div>
+      <div><b id="cCount">—</b><span>进行中的竞赛</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="tip">
+    <b>关于日期：</b>日期来自老师赛事库（版本 2026-08-02）。已修正 30 项「快照标可报名但报名月份已过」的矛盾——
+    它们现在显示为已截止。<b>当前可报名 8 项</b>均附官网和报名直链。<b>月份范围</b>为推断值，<b>核实说明</b>为官网原文——最终以主办方当届通知为准。
+  </div>
+
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="搜索比赛名称 / 主办方…" style="flex:1;min-width:200px">
+    <select id="lv">
+      <option value="">全部级别</option>
+      <option value="A+">A+ 级</option><option value="A">A 级</option>
+      <option value="B+">B+ 级</option><option value="B">B 级</option><option value="C">C 级</option>
+    </select>
+    <button class="btn ghost" id="btnManage">管理日期</button>
+    <button class="btn ghost" id="btnExport">导出日期</button>
+    <button class="btn ghost" id="btnImport">导入日期</button>
+    <input type="file" id="fileInput" accept=".json,application/json" style="display:none">
+  </div>
+
+  <div class="tabs" id="tabs">
+    <div class="tab on" data-f="all">全部</div>
+    <div class="tab" data-f="live">🔥 当前可报名</div>
+    <div class="tab" data-f="soon">⏰ 即将截止</div>
+    <div class="tab" data-f="school">🏫 校内报名</div>
+    <div class="tab" data-f="nodate">未设日期</div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none">没有符合条件的竞赛。试试换个筛选条件，或为比赛录入日期。</div>
+</div>
+
+<div class="dialog" id="dlg">
+  <div class="panel">
+    <h2>管理比赛日期</h2>
+    <div class="form-row"><label>搜索要设置的比赛</label><input id="mQ" placeholder="输入比赛名称关键词"></div>
+    <div id="mList" style="max-height:46vh;overflow:auto"></div>
+    <div class="actions">
+      <button class="btn ghost" id="mClose">关闭</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  数据版本 2026 · 日期由使用者自行维护，本网站不内置任何未经核实的报名日期<br>
+  <span class="mut">纯静态页面 · 可部署到 GitHub Pages 永久免费开放</span>
+</footer>
+
+<script>
+const DATA_URL = 'data/competitions.json';
+const PUBLIC_URL = 'data/dates.json';
+const LS_KEY = 'gzstc_dates_v1';
+let competitions = [];
+let dates = {};
+let publicDates = {};
+let filter = 'all';
+
+const $ = id => document.getElementById(id);
+const levelName = {'A+':'A+ 级','A':'A 级','B+':'B+ 级','B':'B 级','C':'C 级'};
+const WEEK = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+
+function loadDates(){
+  try{ dates = JSON.parse(localStorage.getItem(LS_KEY) || '{}'); }
+  catch(e){ dates = {}; }
+}
+function saveDates(){ localStorage.setItem(LS_KEY, JSON.stringify(dates)); }
+
+// 合并：公共日期打底，个人日期覆盖（个人可修正公共数据里的错误）
+function merged(id){ return Object.assign({}, publicDates[id] || {}, dates[id] || {}); }
+async function loadPublicDates(){
+  try{
+    const res = await fetch(PUBLIC_URL, {cache:'no-store'});
+    if(res.ok) publicDates = await res.json();
+  }catch(e){ publicDates = {}; }
+}
+
+function todayStr(){
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function daysBetween(a, b){
+  const da = new Date(a + 'T00:00:00'), db = new Date(b + 'T00:00:00');
+  return Math.round((db - da) / 86400000);
+}
+function stateOf(c){
+  const r = merged(c.id);
+  // 优先采用老师网站核实的真实报名状态
+  if(r && r.state){
+    if(r.state === 'open') {
+      if(r.end && daysBetween(todayStr(), r.end) <= 7) return 'soon';
+      return 'live';
+    }
+    if(r.state === 'school') return 'school';
+    if(r.state === 'closed') return 'past';
+  }
+  if(!r || (!r.start && !r.end)) return 'nodate';
+  const t = todayStr();
+  if(r.start && t < r.start) return 'future';
+  if(r.end && t > r.end) return 'past';
+  if(r.end && daysBetween(t, r.end) <= 7) return 'soon';
+  return 'live';
+}
+const stateText = {live:'🔥 可报名', soon:'⏰ 即将截止', school:'🏫 校内报名', future:'未开始', past:'已截止', nodate:'未设置日期'};
+
+function updateClock(){
+  const d = new Date();
+  $('dNow').textContent = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  $('wNow').textContent = WEEK[d.getDay()];
+  $('tNow').textContent = d.toLocaleTimeString('zh-CN',{hour12:false});
+  const live = competitions.filter(c => ['live','soon'].includes(stateOf(c))).length;
+  $('cCount').textContent = live;
+}
+
+function renderStats(){
+  const s = {live:0,soon:0,school:0,future:0,past:0,nodate:0};
+  competitions.forEach(c => s[stateOf(c)]++);
+  $('stats').innerHTML = `
+    <div class="stat"><span>竞赛总数</span><b>${competitions.length}</b></div>
+    <div class="stat"><span>🔥 当前可报名</span><b style="color:var(--ok)">${s.live+s.soon}</b></div>
+    <div class="stat"><span>🏫 校内报名</span><b style="color:#5b4bb8">${s.school}</b></div>
+    <div class="stat"><span>已截止</span><b class="mut">${s.past}</b></div>`;
+}
+
+function render(){
+  const q = $('q').value.trim().toLowerCase();
+  const lv = $('lv').value;
+  const list = competitions.filter(c => {
+    const st = stateOf(c);
+    if(filter === 'live' && !['live','soon'].includes(st)) return false;
+    if(filter === 'soon' && st !== 'soon') return false;
+    if(filter === 'school' && st !== 'school') return false;
+    if(filter === 'nodate' && st !== 'nodate') return false;
+    if(lv && c.level !== lv) return false;
+    if(q && !((c.name + c.host).toLowerCase().includes(q))) return false;
+    return true;
+  });
+  const order = {live:0, soon:0, school:1, future:2, nodate:3, past:4};
+  // 同一状态内，快截止的排前面（剩余天数少者优先）
+  const leftDays = c => {
+    const e = merged(c.id).end;
+    if(!e) return 9999;
+    const left = daysBetween(todayStr(), e);
+    return left < 0 ? 9999 : left;
+  };
+  list.sort((a,b) =>
+    (order[stateOf(a)] - order[stateOf(b)]) ||
+    (leftDays(a) - leftDays(b)) ||
+    a.level.localeCompare(b.level) || a.seq - b.seq);
+
+  $('grid').innerHTML = list.map(c => {
+    const st = stateOf(c), r = merged(c.id);
+    let dateLine = '<div class="nodate">未设置日期 — 点「管理日期」录入真实报名/截止日期</div>';
+    if(r && (r.start || r.end)){
+      let txt = '';
+      if(r.start && r.end) txt = `月份范围：${r.start} → ${r.end}`;
+      else if(r.start) txt = `开始：${r.start}`;
+      else txt = `截止：${r.end}`;
+      // 未截止的显示倒计时
+      if(r.end && ['live','soon'].includes(st)){
+        const left = daysBetween(todayStr(), r.end);
+        if(left >= 0) txt += `<span class="countdown">剩 ${left} 天</span>`;
+      }
+      dateLine = `<div class="dates">${txt}</div>`;
+    }
+    // 老师网站核实的原文说明（含精确时刻），比月份推断更可信
+    if(r && r.note){
+      dateLine += `<div class="verified">核实说明：${escapeHtml(String(r.note).replace(/^\[[^\]]+\]\s*/,''))}</div>`;
+    }
+    // 比赛官网 / 报名直链
+    let linkLine = '';
+    if(r && (r.regUrl || r.website)){
+      linkLine = '<div class="links">';
+      if(r.regUrl) linkLine += `<a class="reg" href="${escapeHtml(r.regUrl)}" target="_blank" rel="noopener">立即报名 ↗</a>`;
+      if(r.website) linkLine += `<a href="${escapeHtml(r.website)}" target="_blank" rel="noopener">比赛官网 ↗</a>`;
+      linkLine += '</div>';
+    }
+    return `<div class="item">
+      <div class="badges">
+        <span class="badge lv-${c.level.replace('+','\\+')}">${levelName[c.level] || c.level}</span>
+        <span class="state ${['live','soon'].includes(st)?'live':''}">${stateText[st]}</span>
+      </div>
+      <h3>${escapeHtml(c.name)}</h3>
+      ${c.host ? `<div class="host">主办：${escapeHtml(c.host)}</div>` : ''}
+      ${dateLine}
+      ${linkLine}
+    </div>`;
+  }).join('');
+  $('empty').style.display = list.length ? 'none' : 'block';
+  renderStats(); updateClock();
+}
+
+function escapeHtml(s){
+  return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function openManage(){
+  $('dlg').classList.add('show');
+  renderManage();
+}
+function renderManage(){
+  const q = $('mQ').value.trim().toLowerCase();
+  const list = competitions.filter(c => !q || c.name.toLowerCase().includes(q)).slice(0, 60);
+  $('mList').innerHTML = list.map(c => {
+    const r = merged(c.id);
+    const src = dates[c.id] ? '个人覆盖' : (publicDates[c.id] ? '公共日期' : '未设置');
+    return `<div class="item" style="margin-bottom:10px">
+      <h3 style="font-size:13px">${escapeHtml(c.name)} <span class="mut" style="font-size:11px;font-weight:400">（${src}）</span></h3>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+        <input type="date" value="${r.start||''}" data-id="${c.id}" data-k="start" title="开始日期">
+        <input type="date" value="${r.end||''}" data-id="${c.id}" data-k="end" title="截止日期">
+      </div>
+    </div>`;
+  }).join('') || '<div class="mut">没有匹配的比赛</div>';
+  $('mList').querySelectorAll('input[type=date]').forEach(inp => {
+    inp.addEventListener('change', e => {
+      const id = e.target.dataset.id, k = e.target.dataset.k;
+      dates[id] = dates[id] || {};
+      if(e.target.value) dates[id][k] = e.target.value; else delete dates[id][k];
+      if(!dates[id].start && !dates[id].end) delete dates[id];
+      saveDates(); render();
+    });
+  });
+}
+
+function exportDates(){
+  const blob = new Blob([JSON.stringify(dates, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `竞赛日期-${todayStr()}.json`;
+  a.click(); URL.revokeObjectURL(a.href);
+}
+
+async function init(){
+  loadDates();
+  await loadPublicDates();
+  try{
+    const res = await fetch(DATA_URL);
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    competitions = await res.json();
+  }catch(e){
+    $('grid').innerHTML = '<div class="empty">数据加载失败。请通过本地服务器打开本页（不要直接双击 HTML 文件），或检查 data/competitions.json 是否存在。</div>';
+    return;
+  }
+  $('totalTop').textContent = competitions.length;
+  render();
+}
+
+$('q').addEventListener('input', render);
+$('lv').addEventListener('change', render);
+$('tabs').addEventListener('click', e => {
+  const t = e.target.closest('.tab'); if(!t) return;
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('on'));
+  t.classList.add('on'); filter = t.dataset.f; render();
+});
+$('btnManage').addEventListener('click', openManage);
+$('mClose').addEventListener('click', () => $('dlg').classList.remove('show'));
+$('mQ').addEventListener('input', renderManage);
+$('dlg').addEventListener('click', e => { if(e.target === $('dlg')) $('dlg').classList.remove('show'); });
+$('btnExport').addEventListener('click', exportDates);
+$('btnImport').addEventListener('click', () => $('fileInput').click());
+$('fileInput').addEventListener('change', async e => {
+  const f = e.target.files[0]; if(!f) return;
+  try{
+    const obj = JSON.parse(await f.text());
+    dates = Object.assign({}, dates, obj); saveDates(); render();
+    alert('已导入 ' + Object.keys(obj).length + ' 条日期');
+  }catch(err){ alert('导入失败：文件格式不正确'); }
+  e.target.value = '';
+});
+
+setInterval(updateClock, 1000);
+init();
+</script>
+</body>
+</html>

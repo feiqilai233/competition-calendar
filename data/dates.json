@@ -1,0 +1,3288 @@
+{
+  "_说明": "日期来源：老师网站 competitions.jianfengli.cn 的赛事 API（数据版本 2026-08-02）。start/end 由报名月份推断为该月首末日，属'月份推断'而非精确日期；精确安排与当前状态见 note 字段，最终以主办方当届通知为准。",
+  "A+-1": {
+    "note": "[verified_2026] 2026年度‘揭榜挂帅’专项赛报名时间为5月30日至6月30日，现已截止；第二十届主体赛报名时间尚未公布。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-05-01",
+    "end": "2026-06-30",
+    "months": [
+      5,
+      6
+    ],
+    "inferred": "month",
+    "website": "https://www.tiaozhanbei.net/"
+  },
+  "A+-2": {
+    "note": "[verified_2026] 参赛项目须先参加校级选拔，再由学校统一申报。2026年校级初赛须在5月底前完成，省级复赛评审和官方平台推报须在6月底前完成；本届报名与推报现已结束。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-05-01",
+    "end": "2026-05-31",
+    "months": [
+      5
+    ],
+    "inferred": "month",
+    "website": "https://www.tiaozhanbei.net/"
+  },
+  "A+-3": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2026-09-30 结束；请以核实说明与主办方当届通知为准。 全国报名系统计划于2026年8月10日开放，9月25日12时截止。团队通过全国大学生创业服务网报名，学校审核后参加校赛、省赛并逐级推荐；本校提交或审核截止可能更早，应另看学校通知。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-07-01",
+    "end": "2026-09-30",
+    "months": [
+      7,
+      8,
+      9
+    ],
+    "inferred": "month",
+    "website": "https://cy.ncss.cn/",
+    "regUrl": "https://cy.ncss.cn/userhome",
+    "originalState": "open"
+  },
+  "A+-4": {
+    "note": "[verified_2026] 2026/27赛季东亚区网络预选赛报名均已截止：第一场截至8月26日23:59:59，第二场截至9月1日23:59:59。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-08-01",
+    "end": "2026-09-30",
+    "months": [
+      8,
+      9
+    ],
+    "inferred": "month",
+    "website": "https://icpc.global/"
+  },
+  "A+-5": {
+    "note": "[verified_2026] 2026 赛季首次入口主要在 2025 年 10—11 月：RMUC 10 月 29 日至 11 月 6 日，RMUL 10 月 29 日至 11 月 13 日，ROBOTAC 为 11 月；ROBOCON 6 月仅是通过中期检查后的报名/确认。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-10-01",
+    "end": "2026-11-30",
+    "months": [
+      10,
+      11
+    ],
+    "inferred": "month",
+    "website": "https://www.robocon.org.cn/"
+  },
+  "A+-6": {
+    "note": "[verified_2026] 第十九届于2026年3月启动，学校报名截至4月12日18时。主赛作品系统5月10日0时开放、5月20日24时关闭，后发的第二轮操作通知将邮件确认截止写为5月21日18时；第一轮原写5月23日18时，现按后发通知执行。产业赛道作品另于5月20日24时前邮件提交。上述窗口截至8月6日均已结束。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-05-01",
+    "end": "2026-05-31",
+    "months": [
+      5
+    ],
+    "inferred": "month",
+    "website": "https://www.jienengjianpai.org/"
+  },
+  "A+-7": {
+    "note": "[verified_2026] 第十五届主体在线报名期为2026年3月24日至7月20日15:00。全国正式平台为cnsoftbei.com：队长和学生队员分别注册，队长创建队伍、选择赛题、添加已注册队员并填写指导教师，创建或加入队伍后才算报名完成。高校可另设校内系统、报名表或更早期限，学生须按本校通知同步完成，具体先后以本校要求为准。初赛作品通道为6月22日15:00至7月20日15:00；7月28日公布名单后的决赛挑战赛只面向既有未晋级或“三等奖第一批”团队，8月1日09:00截止，不接受新队伍报名。上述通道现均已关闭。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-07-31",
+    "months": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "inferred": "month",
+    "website": "https://www.cnsoftbei.com/"
+  },
+  "A+-8": {
+    "note": "[verified_2026] 第十七届于2026年2月11日启动报名，报名及选题延期至3月31日16:00；B/C作品于4月11日10:00至4月15日16:00提交，A及D04—D06于4月18日10:00至4月22日16:00提交，D01—D03最终模型截止4月27日16:00。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-02-01",
+    "end": "2026-03-31",
+    "months": [
+      2,
+      3
+    ],
+    "inferred": "month",
+    "website": "https://www.fwwb.org.cn/"
+  },
+  "A+-9": {
+    "note": "[verified_2026] 第三届是 2025—2026 跨年赛事。成长、就业赛道平台于 2025 年 10 月 20 日开放，各地各校自定截止时间，但不得晚于 2026 年 1 月 31 日；课程教学赛道由学校和省级部门选拔，各地须在 2025 年 12 月 10 日前完成课程和教师推荐。截至 2026 年 8 月 6 日，所有报名和报送窗口均已关闭。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "months": [
+      1,
+      10,
+      11,
+      12
+    ],
+    "inferred": "month",
+    "website": "https://zgs.chsi.com.cn/home"
+  },
+  "A+-10": {
+    "note": "[verified_2026] 2026年广东省四赛项由高校统一组织与推荐，6月启动高校组织，普通参赛者在7月完成测评、校内初赛、作品上传和学校统一推荐；诵读7月9日前、讲解7月15日前、书写和篆刻7月17日前，书写材料最迟7月21日。8月后节点只属于省赛后国赛复赛、推荐作品上传或确认，不计作新学生首次报名。当届入口已关闭，学生不能绕过学校自主报送。",
+    "state": "school",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-06-01",
+    "end": "2026-07-31",
+    "months": [
+      6,
+      7
+    ],
+    "inferred": "month",
+    "website": "https://jdsxj.eduyun.cn/"
+  },
+  "A+-11": {
+    "note": "[historical] 报名月份暂未明确，请以赛事主办方当届通知为准。",
+    "state": "closed",
+    "status": "renamed_or_merged",
+    "sourceYear": "2023",
+    "source": "teacher-api"
+  },
+  "A-1": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2026-09-30 结束；请以核实说明与主办方当届通知为准。 2026全国竞赛管理系统报名注册窗口为5月1日09:00—9月7日20:00，截至8月11日仍在全国窗口内；境内参赛队须通过学校教务部门向赛区统一报名，学校可另设选拔和更早校内截止。本校当届通知未在公开渠道查到，学生应先联系校内赛事负责部门，不要把全国截止直接当成本校截止。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-05-01",
+    "end": "2026-09-30",
+    "months": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "inferred": "month",
+    "website": "https://www.mcm.edu.cn/",
+    "regUrl": "https://cumcm.cnki.net/cumcm/Login/LoginIndex",
+    "originalState": "open"
+  },
+  "A-2": {
+    "note": "[verified_2026] 第十二届全国日程将2026年3—5月列为赛区预赛阶段。广东省赛区要求各校统一报名，学校负责人须在4月14日23:30前完成材料报送，随后于4月18—23日进行预赛、5月5日进行决赛。学生须先参加校内选拔，由学校统一向广东赛区报送；当前届次已结束，官网没有开放普通学生报名入口。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-04-30",
+    "months": [
+      3,
+      4
+    ],
+    "inferred": "month",
+    "website": "https://umic.moocollege.com/home/homepage"
+  },
+  "A-3": {
+    "note": "[verified_2026] 第18届营销创客单元海选在2026年3月10日至4月10日22:00提交，常规作品在5月10日至6月12日16:00线上提交。校赛截稿为6月8日16:00，学生须完成大赛官网、省系统、指导教师汇总和校内负责人报送；上述窗口均已结束，现不公开报名链接。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-06-30",
+    "months": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "inferred": "month",
+    "website": "https://www.sun-ada.net/"
+  },
+  "A-4": {
+    "note": "[verified_2026] 第21届报名办法于2025年12月9日发布，预报名从发布日起至2026年6月1日前，最终报名截至6月20日前；截至2026年8月6日报名已关闭，上传外链已过期。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      12
+    ],
+    "inferred": "month",
+    "website": "http://www.smartcarrace.com/"
+  },
+  "A-5": {
+    "note": "[verified_2026] 第十六届普通参赛团队于2025年10月20日开始报名，原截止日为12月31日；竞组委于12月28日发布正式通知，将截止时间延长至2026年1月20日24:00。队长须在官网代表团队注册、通过核心规则测试，并经本校校赛负责人审核后才算报名成功。截至2026年8月11日，报名已经关闭。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "months": [
+      1,
+      10,
+      11,
+      12
+    ],
+    "inferred": "month",
+    "website": "https://www.3chuang.net/"
+  },
+  "A-6": {
+    "note": "[historical] 2025 年第九届全国赛报名时间为 4 月 8 日至 4 月 29 日 16:00，目前已关闭；截至 2026-08-06，全国主办方尚未发布新一届报名安排。",
+    "state": "closed",
+    "status": "cycle_not_due",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-04-01",
+    "end": "2025-04-30",
+    "months": [
+      4
+    ],
+    "inferred": "month",
+    "website": "http://dspt.clppx.org.cn/pkIndex/wlsj/wlsjdshome"
+  },
+  "A-7": {
+    "note": "[verified_2026] 作品赛报名和作品提交时间为2026年5月29日至7月5日；创新实践能力赛当届报名通知于2025年11月10日发布，通知已给出线上注册、组队和高校审核流程，报名于12月21日0时截止。官方未单列后台开放时刻，因此11月10日仅作为最迟已证有效起点，不外推更早日期。两项当前均已截止。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-05-01",
+    "end": "2026-12-31",
+    "months": [
+      5,
+      6,
+      7,
+      11,
+      12
+    ],
+    "inferred": "month",
+    "website": "https://ccb.itsec.gov.cn/"
+  },
+  "A-8": {
+    "note": "[verified_2026] 英特尔杯由获批/受邀学校在1月20日前上报实际参赛队数与联系人；瑞萨杯由有资格高校在1月15日前提交参赛学生和指导教师名单。广东TI杯初赛/省赛区选拔赛面向全省有正式学籍的全日制本科或高职高专学生，由学校统一报名，省级窗口为5月25日至6月30日，各校可更早完成校内选拔。三类首次有效窗口均已结束。3月方案或初赛报告、4月入围选题或受邀学校确认、7月缴费与比赛、8月决赛队报送和评审均不是普通新参赛者的首次报名。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-01-01",
+    "end": "2026-06-30",
+    "months": [
+      1,
+      5,
+      6
+    ],
+    "inferred": "month",
+    "website": "http://nuedc.xjtu.edu.cn/"
+  },
+  "A-9": {
+    "note": "[historical] 第十六届普通学生初始报名于2025年9月启动，一般截止10月31日；研究生和在华留学生可延至11月15日。专科/本科先在9—10月报名，11月参加知识赛，通过后自由组队；研究生/留学生直接进入实践赛路径，可在9—11月首次报名。2026年4—5月只办理既有或晋级团队的国赛注册、组队确认和作品提交，不计首次报名。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-09-01",
+    "end": "2025-11-30",
+    "months": [
+      9,
+      10,
+      11
+    ],
+    "inferred": "month",
+    "website": "http://www.china-cssc.org/list-550-1.html"
+  },
+  "A-10": {
+    "note": "[historical] 往届报名参考：2025年第十届全国投稿平台于7月22日开放，创意赛道截至9月30日17:00，定向主题截至11月10日17:00；2026年第十一届已经启动，但全国或广东当届公开提交时段和入口尚未核到。",
+    "state": "unknown",
+    "status": "confirmed",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-07-01",
+    "end": "2025-11-30",
+    "months": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "inferred": "month",
+    "website": "https://www.huacanjiang.com/home/homepage"
+  },
+  "A-11": {
+    "note": "[verified_2026] 2026 届普通新参赛者首次报名窗口并集为 1—7 月及 2025 年 11—12 月；8—9 月只有在线赛、晋级作品、评审或决赛，不计首次报名。微信 2022 历史窗口不冒充 2026。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      11,
+      12
+    ],
+    "inferred": "month",
+    "website": "http://www.c4best.cn/"
+  },
+  "A-12": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2026-09-30 结束；请以核实说明与主办方当届通知为准。 2026第14届平台作品提交自3月1日开放，主体作品于6月20日截止、学校于6月25日完成审核提交；该3月1日仅指作品提交，不冒充院/系报名精确开放日。9D1投稿期为3月12日至7月10日。9B6页面写‘即日起至9月30日’且未标精确开放日，但8月8日官方明确确认仍在征稿。普通新参赛者首次正式上传/投稿窗口并集为3—9月；当前仅9B6仍开放。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-09-30",
+    "months": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "inferred": "month",
+    "website": "https://www.ncda.org.cn/",
+    "regUrl": "https://www.fd.show/member/login/ds",
+    "originalState": "open"
+  },
+  "A-13": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2026-09-30 结束；请以核实说明与主办方当届通知为准。 只写六项普通首次进入：国际贸易赛道窗口分别为1/20—9/15、3/18—9/1、7/20—9/20；创新创业普通窗口覆盖1—9月且创业计划8/7截止；会计3/25截止；品牌2/13、3/8、3/27截止；商务谈判9/18截止；物流4/15截止。知识赛、校赛、作品/报告提交、预选赛、全国赛/精英赛注册、答辩、全球赛办理和缴费全部排除。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-01-01",
+    "end": "2026-09-30",
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "inferred": "month",
+    "website": "https://ssyth.cubec.org.cn/",
+    "regUrl": "https://ssyth.cubec.org.cn/apply",
+    "originalState": "open"
+  },
+  "A-14": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2026-09-30 结束；请以核实说明与主办方当届通知为准。 主赛项企业命题于1月26日至3月31日报名，芯创成果开放命题于1月31日至3月31日报名；职业技能企业命题于5月15日至7月15日报名，综合赛道于5月15日至9月15日报名。当前只开放职业技能综合赛道。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-01-01",
+    "end": "2026-09-30",
+    "months": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "inferred": "month",
+    "website": "https://univ.ciciec.com/",
+    "regUrl": "https://www.saikr.com/vse/58261",
+    "originalState": "open"
+  },
+  "A-15": {
+    "note": "[verified_2026] 2026总通知的统一报名期为4—7月，具体赛题最早于3月26日开始新队报名，因此结构化报名月份为3—7月。截至2026-08-07，四赛道新队报名均已结束；8—9月的晋级缴费、决赛作品提交或补交不属于公众新报名。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-07-31",
+    "months": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "inferred": "month",
+    "website": "https://www.raicom.com.cn/"
+  },
+  "A-16": {
+    "note": "[verified_2026] 主赛选手自2026年6月2日起在官网注册，须在本校规定截止前完成；学校还要在省赛截止前确认名单并报送晋级信息。本校2026年截止尚未核实；“四新”学校填报和国际中文全国线上省赛页面列出的9月21日只能作最晚参考，校内通知可能更早。另有当前开放的官方外语能力公开赛，报名期为2025年11月7日至2026年10月7日17:00；月份筛选覆盖1—12月，是因为这一路径跨越两个自然年，不表示主赛全年都能报名，也不包含国赛材料提交或答辩节点。",
+    "state": "open",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "inferred": "month",
+    "website": "https://ucc.fltrp.com/",
+    "regUrl": "https://m.saikr.com/ce/ct/55752"
+  },
+  "A-17": {
+    "note": "[verified_2026] 官网核验到的非命题、专项和命题赛场报名或投稿窗口跨越2025—2026，月份并集覆盖1—12月；这是多个赛场的合并结果，不表示单一赛场全年开放。第十届非命题赛场为2025年10月至2026年4月10日，现已截止；当前开放范围只按仍在期的具体赛道和策略单判断。",
+    "state": "open",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "inferred": "month",
+    "website": "https://www.milan-aap.org.cn/",
+    "regUrl": "https://www.milan-aap.org.cn/#/designer/login"
+  },
+  "A-18": {
+    "note": "[verified_2026] 2026年第九届主体总则和广东常规路径的报名期为3月1日至5月8日；主题3大区三为2月15日至4月15日，大区一、二为3月1日至4月30日；中兴超级智能体赛为3月31日至4月30日；软件系统安全赛只明示2025年12月1日起报名，未公布截止日。上述普通新队窗口现均已结束，学校、赛区和赛道可有更早截止；作品、缴费、晋级、报到和比赛节点不计入报名月份。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-02-01",
+    "end": "2026-12-31",
+    "months": [
+      2,
+      3,
+      4,
+      5,
+      12
+    ],
+    "inferred": "month",
+    "website": "https://www.robotcontest.cn/"
+  },
+  "A-19": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2026-09-30 结束；请以核实说明与主办方当届通知为准。 2026应用赛道报名自2月10日开放并于4月20日截止；FPGA创新设计赛道7月6日至9月22日24:00接受报名，截至8月7日仍开放。设计专项赛2026报名安排尚未发布，6—12月活动周期不能视为报名窗口。本校截止仍待学校通知。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-02-01",
+    "end": "2026-09-30",
+    "months": [
+      2,
+      3,
+      4,
+      7,
+      8,
+      9
+    ],
+    "inferred": "month",
+    "website": "https://www.socchina.net/",
+    "regUrl": "https://www.socchina.net/",
+    "originalState": "open"
+  },
+  "A-20": {
+    "note": "[verified_2026] 2026年本校已核实的学生材料截止分别为软件类3月31日、设计数媒类4月3日、物联网与大数据4月6日，因此已证报名月份并集为3—4月；其余未覆盖类别仍须等待对应学院通知。广东省赛专报另在3月24日至4月20日开放，但不能外推为全部赛道或本校全部类别的统一窗口。全国5月30日仅服务已晋级队伍填报国赛信息。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-04-30",
+    "months": [
+      3,
+      4
+    ],
+    "inferred": "month",
+    "website": "https://jsjds.blcu.edu.cn/"
+  },
+  "A-21": {
+    "note": "[verified_2026] 第十二届常规赛道报名为2025年9月10日至11月28日，创新赛道为2025年9月10日至2026年1月30日；两类窗口的月份并集为1、9、10、11、12月。报名仅由教师身份账号统一提交。截至2026年8月7日，官网报名按钮均已禁用，当前已截止；本校当届报名或选拔截止未见正式通知，实际安排仍须等待学校发布。",
+    "state": "closed",
+    "status": "renamed_or_merged",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "months": [
+      1,
+      9,
+      10,
+      11,
+      12
+    ],
+    "inferred": "month",
+    "website": "https://gxbsxs.glodonedu.com/home"
+  },
+  "A-22": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2026-10-31 结束；请以核实说明与主办方当届通知为准。 2026年创新赛道和创业赛道均于4月1日至8月31日报名；正式挑战赛各自设窗，已核验的新队伍报名月份覆盖4—10月，其中AI应用创新挑战赛至9月30日，AI无代码智能体挑战赛至10月15日。月份按4、5、6、7、8、9、10逐月展开；作品提交、评审、校赛、区域赛和国赛日期未计入报名月份。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-04-01",
+    "end": "2026-10-31",
+    "months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "inferred": "month",
+    "website": "https://g-ican.com/",
+    "regUrl": "https://g-ican.com/competition/all",
+    "originalState": "open"
+  },
+  "A-23": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2026-09-30 结束；请以核实说明与主办方当届通知为准。 2026年正式通知和竞赛规程将全国报名期定为6月26日至9月20日，2026年8月7日仍开放；首页显示7月10日至9月20日，本项结构化时间以完整正式文件为准。队长需完成组队报名，成员和指导教师完善信息，再提交缴费凭证并通过审核才算报名成功。校内赛或广东赛区可能设置更早截止，校内具体安排仍待本校通知。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-06-01",
+    "end": "2026-09-30",
+    "months": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "inferred": "month",
+    "website": "https://ssfkds.moocollege.com/home/homepage",
+    "regUrl": "https://ssfkds.moocollege.com/neibu/login?redirectUrl=%2Fhome%2Fhomepage",
+    "originalState": "open"
+  },
+  "A-24": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2026-09-30 结束；请以核实说明与主办方当届通知为准。 2026普通初赛报名从7月3日开始；第一场在8月23日开赛前2小时截止，第二场在9月19日开赛前2小时截止。选手登录官方指定平台后选择一场或两场。决赛报名确认仅面向晋级者，另行通知，不属于普通首次报名。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-07-01",
+    "end": "2026-09-30",
+    "months": [
+      7,
+      8,
+      9
+    ],
+    "inferred": "month",
+    "website": "https://star.baidu.com/",
+    "regUrl": "https://www.matiji.net/exam/contest/astar?id=124",
+    "originalState": "open"
+  },
+  "A-25": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2026-10-31 结束；请以核实说明与主办方当届通知为准。 官方平台公布的 2026 统一报名期为 8 月 31 日至 10 月 30 日，截至 8 月 7 日仍未开放。赛事由院校统一组队报名，校内截止待学校通知。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-08-01",
+    "end": "2026-10-31",
+    "months": [
+      8,
+      9,
+      10
+    ],
+    "inferred": "month",
+    "website": "http://match.xmkeyun.com.cn/#/competition",
+    "regUrl": "http://match.xmkeyun.com.cn/#/competition",
+    "originalState": "open"
+  },
+  "A-26": {
+    "note": "[verified_2026] 第十三届普通报名于2025年12月已启动，后续截止延长至2026年4月4日24:00，由学校教师代表统一报送；当前已结束。4月13日方案提交、4月省赛、6月晋级确认和7月总决赛均排除。",
+    "state": "closed",
+    "status": "renamed_or_merged",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      12
+    ],
+    "inferred": "month"
+  },
+  "A-27": {
+    "note": "[verified_2026] 2026届报名已结束：2025年12月12日启动，各初赛场次在开赛前1小时截止。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      12
+    ],
+    "inferred": "month",
+    "website": "https://www.matiji.net/exam/contest/topic2026?id=68"
+  },
+  "A-28": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2026-10-31 结束；请以核实说明与主办方当届通知为准。 2026广东赛区通用报名窗口为4月28日至10月15日20:00；截至8月8日仍在有效期内。各赛题如另设截止时间或第三方平台，以当届赛题规则和系统状态为准。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-04-01",
+    "end": "2026-10-31",
+    "months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "inferred": "month",
+    "website": "https://www.aicomp.cn/",
+    "regUrl": "https://reg.aicomp.cn/cas/login",
+    "originalState": "open"
+  },
+  "A-29": {
+    "note": "[verified_2026] 2026报名已结束",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-05-01",
+    "end": "2026-05-31",
+    "months": [
+      5
+    ],
+    "inferred": "month",
+    "website": "http://tjjmds.ai-learning.net/"
+  },
+  "A-30": {
+    "note": "[verified_2026] 2026年广东学校统一报送时间为8月20日至9月7日。学生须先参加本校遴选；校内征集截止仍待本校通知。",
+    "state": "school",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-08-01",
+    "end": "2026-09-30",
+    "months": [
+      8,
+      9
+    ],
+    "inferred": "month"
+  },
+  "A-31": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2026-09-30 结束；请以核实说明与主办方当届通知为准。 2026年已发布通道的报名节点已经核实；截至8月8日没有面向校内新队伍的开放入口，中国机器人大赛赛区下一轮信息填报将于8月20日开始。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-09-30",
+    "months": [
+      3,
+      6,
+      7,
+      8,
+      9
+    ],
+    "inferred": "month",
+    "website": "https://rcccaa.drct-caa.org.cn/",
+    "regUrl": "https://robotreg.drct-caa.org.cn/",
+    "originalState": "open"
+  },
+  "A-32": {
+    "note": "[verified_2026] 2026年报名系统自3月1日起开放，各赛区分别确定截止日；广东赛区正式截止时间为6月2日24时。参赛队通过赛事官网进入报名系统并提交材料，通常还要经过学校校赛或审核推荐；截至2026年8月8日，广东新队伍报名已经结束。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-06-30",
+    "months": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "inferred": "month",
+    "website": "https://www.caairobot.com/"
+  },
+  "A-33": {
+    "note": "[verified_2026] 2026已核实：第31届“报名和校园选拔赛/地区初赛”阶段安排在1—4月，截至8月8日官网所列赛区均已结束报名。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-01-01",
+    "end": "2026-04-30",
+    "months": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "inferred": "month",
+    "website": "https://contest.i21st.cn/college/"
+  },
+  "A-34": {
+    "note": "[verified_2026] 2026线上挑战赛报名时间为4月24日8:00至5月6日20:00，现已截止。官网7月23日另发布博弈对抗赛预报名通知，仅面向满足线上赛成绩条件的3人学校队，但通知没有截止日，公开层也无法确认当前赛项仍可提交；截至8月8日不按开放入口展示，请等待官网或学校新的确认。",
+    "state": "unknown",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-04-01",
+    "end": "2026-05-31",
+    "months": [
+      4,
+      5
+    ],
+    "inferred": "month",
+    "website": "https://www.isclab.org.cn/"
+  },
+  "A-35": {
+    "note": "[verified_2026] 2026年官网在线注册报名于5月26日开始，原定6月30日截止，后续官方把报名截止日延至7月31日；截至8月8日已经结束。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-05-01",
+    "end": "2026-07-31",
+    "months": [
+      5,
+      6,
+      7
+    ],
+    "inferred": "month",
+    "website": "https://cuidc.net/default.aspx"
+  },
+  "A-36": {
+    "note": "[verified_2026] 2026年3月1日—5月31日通过赛事官网完成注册、缴费、选择赛项和组队；截至2026年8月8日已截止。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-05-31",
+    "months": [
+      3,
+      4,
+      5
+    ],
+    "inferred": "month",
+    "website": "https://www.siemenscup-cimc.org.cn/"
+  },
+  "A-37": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2026-08-31 结束；请以核实说明与主办方当届通知为准。 2026主体开放赛报名已于6月30日截止；产业应用赛项分别排期。截至2026年8月8日，已核验的AMD杯仍可报名，截止2026年8月23日。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-04-01",
+    "end": "2026-08-31",
+    "months": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "inferred": "month",
+    "website": "https://3dds.3ddl.net/",
+    "regUrl": "https://3dshow.3ddl.net/i/AMD",
+    "originalState": "open"
+  },
+  "A-38": {
+    "note": "[verified_2026] 2026已核实：第21届全国常规赛普通新参赛者首次正式报名并提交作品的窗口为2026-10-20至2027-06-30 17:00；截至2026-08-08尚未开放。校内征集、预报名、校赛推优、评审、结果、复评、专项赛和计时赛不计入这一窗口。",
+    "state": "unknown",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      10,
+      11,
+      12
+    ],
+    "inferred": "month",
+    "website": "https://www.cdec.org.cn/"
+  },
+  "A-39": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2026-10-31 结束；请以核实说明与主办方当届通知为准。 报名信息优先采用“当前届次+中国区+具体赛道”的华为人才在线责任页。当前只展示第十一届中国区算子赛：责任页显示“大赛报名”，实际提交需华为账号登录；2026-07-24仅为页面发布/可核实开放日，报名截止2026-10-26 23:59:59。学校内部备案不能替代华为平台报名，其他第十一届中国区赛道不得外推为开放。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-07-01",
+    "end": "2026-10-31",
+    "months": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "inferred": "month",
+    "website": "https://e.huawei.com/cn/talent/#/ict-contest",
+    "regUrl": "https://e.huawei.com/cn/talent/#/ict/innovation-details?zoneCode=027425&zoneId=98269687&compId=85132025&divisionName=%E4%B8%AD%E5%9B%BD%E5%8C%BA&type=T108&isCollectGender=N",
+    "originalState": "open"
+  },
+  "A-40": {
+    "note": "[verified_2026] 学生先按学校安排参加校内选拔，由队长组建同校团队并上传报名表，再由校级管理员审核和推荐。全国公开材料未设置面向所有学生的统一公开截止日，具体名额和截止由管理员系统、省级或学校通知确定；广东2026的7月10日17:00是管理员推荐截止，不是普通首次报名窗口。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-06-30",
+    "months": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "inferred": "month",
+    "website": "http://www.xcbds.com/cyds/index"
+  },
+  "A-41": {
+    "note": "[verified_2026] 报名信息只按普通新参赛者在全国官网完成首次正式报名的窗口统计。2026届要求学生和教师重新注册账号，由同校学生队长创建团队、添加已经注册的队员和指导教师，并按要求提交报名表。5月15日—7月27日是已建队伍提交完整方案和演示视频的时间，不是首次报名时间；校内报备、赛区晋级确认和高职赛道后续认定也不计入参考报名月份。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-04-01",
+    "end": "2026-06-30",
+    "months": [
+      4,
+      5,
+      6
+    ],
+    "inferred": "month",
+    "website": "https://iot.sjtu.edu.cn/Default.aspx"
+  },
+  "A-42": {
+    "note": "[historical] 2026提交流程已经发布，但全国普通项目当前开放期尚未核实；报名月份仅按2025全国普通项目作往届参考。",
+    "state": "unknown",
+    "status": "confirmed",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-09-01",
+    "end": "2025-09-30",
+    "months": [
+      9
+    ],
+    "inferred": "month",
+    "website": "https://www.cmit.cn/"
+  },
+  "A-43": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2026-05-31 结束；请以核实说明与主办方当届通知为准。 2026已核实：截至2026-08-08，本条目明确列举范围内只确认ST-020和ST-039仍处于报名窗口，分别截至9月30日23:59:59和11月2日23:59:59；ST-016、ST-041及技术创新赛国内普通新项目申报已结束，另两个名称未找到2026同名赛项。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-04-01",
+    "end": "2026-05-31",
+    "months": [
+      4,
+      5
+    ],
+    "inferred": "month",
+    "website": "http://www.brskills.com/#/Contests/100914",
+    "regUrl": "https://www.bricsacademy.org.cn/signup/detail?id=1499080969650561024",
+    "originalState": "open"
+  },
+  "A-44": {
+    "note": "[historical] 往届报送参考：最近可核实的2024报名从2月28日开始，历史主口径采用4月10日截止；同一官方接口另有4月09日和顶层4月15日两处冲突值，不能据此预测2026。当前没有经核实可提交的2026同名入口。",
+    "state": "closed",
+    "status": "continuity_uncertain",
+    "sourceYear": "2024",
+    "source": "teacher-api",
+    "start": "2024-02-01",
+    "end": "2024-04-30",
+    "months": [
+      2,
+      3,
+      4
+    ],
+    "inferred": "month",
+    "website": "https://competition.openatom.tech/"
+  },
+  "A-45": {
+    "note": "[verified_2026] 2026年已核实：第九届学生赛道获省级推荐并完成平台授权的团队，于4月15日09:00至4月25日17:00提交国赛材料；该窗口已结束，不接受普通学生个人直报，当前没有面向新团队的报名入口。具身智能专项5月省级报送属于独立赛道，不合并为普通学生公开报名窗口。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-04-01",
+    "end": "2026-04-30",
+    "months": [
+      4
+    ],
+    "inferred": "month",
+    "website": "https://www.zhzjs.org.cn/"
+  },
+  "A-46": {
+    "note": "[historical] 往届报送参考：最近一次广东同名普通报名为2024-04-26至05-31；截至2026-08-08没有同名赛事当届报名可提交。",
+    "state": "closed",
+    "status": "awaiting_announcement",
+    "sourceYear": "2024",
+    "source": "teacher-api",
+    "start": "2024-04-01",
+    "end": "2024-04-30",
+    "months": [
+      4
+    ],
+    "inferred": "month",
+    "website": "https://zgcyds.newjobs.com.cn/"
+  },
+  "B+-1": {
+    "note": "[verified_2026] 截至2026-08-08，2027公共报名尚未开放；8月只作为最近一届2026公共报名的历史开放月份参考，不能写成2027已确认开放月。2027最晚注册时间为2027-01-28 15:00 EST。",
+    "state": "open",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "months": [
+      1,
+      12
+    ],
+    "inferred": "month",
+    "website": "https://comap.org/contests/mcm-icm",
+    "regUrl": "https://www.contest.comap.com/undergraduate/contests/mcm/register.php"
+  },
+  "B+-2": {
+    "note": "[historical] 当前没有2026可提交入口；2019历史流程为8月1日至9月5日征集作品，报名材料与作品由高校统一报送。",
+    "state": "closed",
+    "status": "continuity_uncertain",
+    "sourceYear": "2019",
+    "source": "teacher-api",
+    "start": "2019-08-01",
+    "end": "2019-09-30",
+    "months": [
+      8,
+      9
+    ],
+    "inferred": "month",
+    "website": "https://anidigi.cuc.edu.cn/"
+  },
+  "B+-3": {
+    "note": "[verified_2026] 2026届全国规定的报名期为2025年12月17日至2026年3月13日，校内专属页面采用同一时间段，目前已经截止。报名通常由学校集体组织：校内学生应先看外国语学院或教务部门的当届通知；学校如继续启用网上报名，再按全国项目页进入广东赛区并选择校内入口，注册、核对类别和学籍信息、提交并按系统要求缴费。若当届未开本校网报入口，应向学校教务部门、大学英语教学部门或外国语学院咨询，不能改报其他学校。全国组委会不接受脱离学校组织的个人单独报名。截至2026年8月8日，2027届只有计划于2026年11月开放的消息，尚无校内2027届报名通知或可提交入口。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "months": [
+      12
+    ],
+    "inferred": "month",
+    "website": "https://www.chinaneccs.cn/"
+  },
+  "B+-4": {
+    "note": "[verified_2026] 截至 2026-08-08，可新报名的是翻译和听力两个独立赛项。翻译需在微信进入“日语翻译大赛”小程序，选择身份组别及笔译/口译项目后报名；听力需进入“日语听力大赛”小程序，选择组别后报名。两个小程序不是同一个入口，也不存在“系列一次报名”。写作小程序对应的第四届报名已经截止；才艺赛没有核得下一届入口。通知中的团体报名联系方式只供院校赛事负责人使用，不等同于学生个人网页入口。",
+    "state": "school",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-02-01",
+    "end": "2026-02-28",
+    "months": [
+      2
+    ],
+    "inferred": "month",
+    "website": "https://www.jpworld.cn/match/index"
+  },
+  "B+-5": {
+    "note": "[verified_2026] 2026年第七届正式通知于3月20日发布。供应链实战赛项和商贸供应链运营赛项共用同一报名规则：参赛团队领队或队长须在4月15日17:00前登录中国物流与采购联合会竞赛平台报名。每校每个赛项最多2队、每队4人；学校如另设校内选拔，学生还要服从更早的校内截止。4月21日发布的省赛安排通知只是确认两项报名“已于4月15日截止”，没有延期，也不是第二个截止日。截至2026-08-08，两项比赛均已结束，当前不能提交报名。校内学生下一届应先确认校内选拔和推荐安排，再由领队或队长按新一届官方通知操作。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-03-31",
+    "months": [
+      3
+    ],
+    "inferred": "month",
+    "website": "http://dspt.clppx.org.cn/index/gylhome"
+  },
+  "B+-6": {
+    "note": "[verified_2026] 2026已核实：普通新项目报名窗口为3月23日00:00:00至5月10日23:59:59，现已关闭。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-05-31",
+    "months": [
+      3,
+      4,
+      5
+    ],
+    "inferred": "month",
+    "website": "https://ggfw.hrss.gd.gov.cn/employment/internet/entrepreneur/portal/#/cyds2026/home"
+  },
+  "B+-7": {
+    "note": "[historical] 报名月份暂未明确，请以赛事主办方当届通知为准。",
+    "state": "closed",
+    "status": "continuity_uncertain",
+    "sourceYear": "2013",
+    "source": "teacher-api"
+  },
+  "B+-8": {
+    "note": "[historical] 无明确月份。2026没有可用的报名通知、时间、账号或提交方式；历史路径可确认到学校先组织校内选拔，获选团队由学校报送省赛，并非已证实的学生个人网上直报。若赛事恢复，应以广东省教育厅正式通知和本校就业、学生工作部门的转发为准。",
+    "state": "closed",
+    "status": "continuity_uncertain",
+    "sourceYear": "2024",
+    "source": "teacher-api",
+    "start": "2024-01-01",
+    "end": "2024-12-31",
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      12
+    ],
+    "inferred": "month"
+  },
+  "B+-9": {
+    "note": "[historical] 最新完整届次（2024）没有统一学生报名入口，各子赛分别由学校组织、遴选或集中推报。“挑战杯”提前在2—3月申报；直播、工业设计和网安主要在4月报名或遴选；乡村治理遴选可到8月；包装的5月13日是学校集中提交作品，不是普通新参赛者首次报名。2026不要使用历史系统、邮箱、二维码或群聊，须等待省级当届通知并服从学校校内截止。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2024",
+    "source": "teacher-api",
+    "start": "2024-04-01",
+    "end": "2024-04-30",
+    "months": [
+      4
+    ],
+    "inferred": "month"
+  },
+  "B+-10": {
+    "note": "[historical] 2026未发布，当前没有可用报名入口；以下仅为第十八届历史流程。",
+    "state": "closed",
+    "status": "awaiting_announcement",
+    "sourceYear": "2023",
+    "source": "teacher-api",
+    "start": "2023-11-01",
+    "end": "2023-11-30",
+    "months": [
+      11
+    ],
+    "inferred": "month",
+    "website": "https://www.gdcyl.org/xxb/ShowArticle.asp?ArticleID=254365"
+  },
+  "B+-11": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2026-06-30 结束；请以核实说明与主办方当届通知为准。 第23届于2026年6月8日启动全球征稿，公布的截止日为8月8日；普通新参赛者首次报名月份取6月。官方未另设更早的个人预报名期，8月是作品截稿月，10月是颁奖或节展月。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-06-01",
+    "end": "2026-06-30",
+    "months": [
+      6
+    ],
+    "inferred": "month",
+    "website": "http://www.cicfcn.com/cacc",
+    "regUrl": "https://f.wps.cn/ksform/w/write/0IqzjYSZ",
+    "originalState": "open"
+  },
+  "B+-12": {
+    "note": "[verified_2026] 2026已核实：大赛自4月起征集，省级报名截止为6月10日；截至2026年8月8日已结束。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-04-01",
+    "end": "2026-04-30",
+    "months": [
+      4
+    ],
+    "inferred": "month",
+    "website": "https://www.gurfcc.com/"
+  },
+  "B+-13": {
+    "note": "[historical] 截至2026-08-08没有2026当届可执行报名窗口；普通学生应先关注本校团委或竞赛负责部门的征集、校赛或遴选安排。",
+    "state": "closed",
+    "status": "awaiting_announcement",
+    "sourceYear": "2022",
+    "source": "teacher-api"
+  },
+  "B+-14": {
+    "note": "[historical] 往届校内选拔参考：重庆科技大学2024年校内选拔报名截至6月21日，校赛后择优推荐参加第三届赛事。这个时间只适用于重庆科技大学，不能当作全国统一报名时间；截至2026-08-08仍未找到可核验的2026报名安排。",
+    "state": "closed",
+    "status": "continuity_uncertain",
+    "sourceYear": "2024",
+    "source": "teacher-api",
+    "start": "2024-05-01",
+    "end": "2024-06-30",
+    "months": [
+      5,
+      6
+    ],
+    "inferred": "month",
+    "website": "https://nipdc.com/register.html"
+  },
+  "B+-15": {
+    "note": "[verified_2026] 可参考广东科技学院2026年校内征集窗口：该校页面于4月1日发布，正文写明“即日起至5月6日”，对应4—5月。这只是广东科技学院的校级征集节奏，不是广东省统一窗口，也不是校内截止日；当前仍没有公开可用的学生直报入口，请关注校内学生工作部门后续通知。",
+    "state": "school",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-04-01",
+    "end": "2026-05-31",
+    "months": [
+      4,
+      5
+    ],
+    "inferred": "month"
+  },
+  "B+-16": {
+    "note": "[historical] 2026报名时间尚无可核验信息；最近可用参考为广东第十一届，2025年2—4月申报，4月25日截止，现已结束。",
+    "state": "closed",
+    "status": "awaiting_announcement",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-02-01",
+    "end": "2025-04-30",
+    "months": [
+      2,
+      3,
+      4
+    ],
+    "inferred": "month",
+    "website": "https://www.cast.org.cn/kp/TZGG/art/2024/art_c41d3f14d3f94dc199a99211e6fc1347.html"
+  },
+  "B+-17": {
+    "note": "[historical] 截至 2026-08-09，未见新一届开放通知。往届参考：2025 年第十届由各高校以学校为单位在省级系统提交作品电子材料和参评作品清单，统一报送截止为 9 月 30 日；这是学校报送节点，不是学生个人直报截止。",
+    "state": "closed",
+    "status": "cycle_not_due",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-09-01",
+    "end": "2025-09-30",
+    "months": [
+      9
+    ],
+    "inferred": "month",
+    "website": "https://jwc.gdufe.edu.cn/_upload/article/files/a6/d3/344682c048348a90765265cef47d/509a763f-017b-4557-b9e8-828243828304.docx"
+  },
+  "B+-18": {
+    "note": "[verified_2026] 2026年中北大学校级选拔报名时间已核实为5月14日至9月10日；该窗口只适用于中北大学，不是全国统一或校内安排。校内学生应等待本校学院或竞赛负责人通知。",
+    "state": "closed",
+    "status": "renamed_or_merged",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-05-01",
+    "end": "2026-09-30",
+    "months": [
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "inferred": "month",
+    "website": "https://kone.kingdee.com/bigdataintelligentcompetition/innovate-cup"
+  },
+  "B+-19": {
+    "note": "[verified_2026] 2026 年普通学生首次报名随全国初赛在 4 月至 6 月进行，初赛已于 6 月 30 日结束；9 月 1 日至 10 月 10 日的复赛报名只供已晋级院校组队。",
+    "state": "closed",
+    "status": "renamed_or_merged",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-04-01",
+    "end": "2026-06-30",
+    "months": [
+      4,
+      5,
+      6
+    ],
+    "inferred": "month",
+    "website": "https://www.chinaacc.com/xiaoyuan/caikuaidasai15/index.shtml"
+  },
+  "B+-20": {
+    "note": "[verified_2026] iF DESIGN AWARD 2027 的报名实际发生在2026年，完整窗口为2026-05-01至11-04；截至2026-08-08处于常规阶段，常规价截止09-18，最后机会截止11-04。",
+    "state": "open",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-05-01",
+    "end": "2026-11-30",
+    "months": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "inferred": "month",
+    "website": "https://ifdesign.com/en/if-design-award-and-jury",
+    "regUrl": "https://myif.ifdesign.com/login"
+  },
+  "B+-21": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2026-08-31 结束；请以核实说明与主办方当届通知为准。 2026已核实；截至2026-08-08仍开放，Emerging学生项目最终截止2026-08-20。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-04-01",
+    "end": "2026-08-31",
+    "months": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "inferred": "month",
+    "website": "https://www.productdesignaward.eu/",
+    "regUrl": "https://www.productdesignaward.eu/submit/register.php",
+    "originalState": "open"
+  },
+  "B+-22": {
+    "note": "[verified_2026] 2026已核实：3月11日至6月15日17:00开放报名，现已截止。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-06-30",
+    "months": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "inferred": "month",
+    "website": "https://goldenpin.org.tw/goldenpin/zh-TW"
+  },
+  "B+-23": {
+    "note": "[verified_2026] 2026 秋冬学生赛已核实：8 月 1 日开始征集，8 月 31 日早鸟截止、10 月 15 日标准截止、11 月 16 日最终截止；截至 2026 年 8 月 8 日正在报名。2026 春夏场次已经结束，不能用其旧窗口代替当前秋冬日期。",
+    "state": "open",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-08-01",
+    "end": "2026-11-30",
+    "months": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "inferred": "month",
+    "website": "https://www.sparkawards.com/",
+    "regUrl": "https://competitions.sparkawards.com/"
+  },
+  "B+-24": {
+    "note": "[historical] 无明确月份",
+    "state": "closed",
+    "status": "continuity_uncertain",
+    "sourceYear": "2008",
+    "source": "teacher-api"
+  },
+  "B+-25": {
+    "note": "[verified_2026] 2026年全国赛事由院校统一在线报名，3月开始，截止5月10日；截至2026年8月8日，本届报名已结束。",
+    "state": "closed",
+    "status": "renamed_or_merged",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-05-31",
+    "months": [
+      3,
+      4,
+      5
+    ],
+    "inferred": "month",
+    "website": "https://www.cie-eec.cn/Home/CompetitionIndex"
+  },
+  "B+-26": {
+    "note": "[historical] 往届报送参考：第十四届2024—2025赛季秋季赛由参赛单位在2024年10月8日至30日在线报名；该窗口已结束，2026报名尚未公布。",
+    "state": "closed",
+    "status": "awaiting_announcement",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-10-01",
+    "end": "2025-10-31",
+    "months": [
+      10
+    ],
+    "inferred": "month"
+  },
+  "B+-27": {
+    "note": "[historical] 往届校内参考：黄河交通学院2023年第九届春季赛校内选拔报名截至3月12日；该日期不是全国统一报名期限，2026报名尚未公布。",
+    "state": "closed",
+    "status": "awaiting_announcement",
+    "sourceYear": "2023",
+    "source": "teacher-api",
+    "start": "2023-03-01",
+    "end": "2023-03-31",
+    "months": [
+      3
+    ],
+    "inferred": "month"
+  },
+  "B+-28": {
+    "note": "[verified_2026] 2026报名已结束。第十六届赛事于5月13日开放注册，报名通道于6月20日关闭；初赛作品提交时间为6月1日10:00至6月20日18:00。10月1日至10月31日18:00的平台再次开放只面向入围队，用于确认总决赛和更新作品，不属于新队首次报名。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-05-01",
+    "end": "2026-06-30",
+    "months": [
+      5,
+      6
+    ],
+    "inferred": "month",
+    "website": "http://www.confease.cn/"
+  },
+  "B+-29": {
+    "note": "[historical] 截至2026年8月8日，没有当前公开报名入口，也没有新届次报名信息。2021年第七届高校组华东-华中赛区正式通知写明即日起开始报名、6月10日截止；该窗口早已结束，仅作往届参考。",
+    "state": "closed",
+    "status": "continuity_uncertain",
+    "sourceYear": "2021",
+    "source": "teacher-api",
+    "start": "2021-06-01",
+    "end": "2021-06-30",
+    "months": [
+      6
+    ],
+    "inferred": "month"
+  },
+  "B+-30": {
+    "note": "[verified_2026] 2026年第十二届赛事通过官网提交作品，提交时间为4月25日至8月10日。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-04-01",
+    "end": "2026-08-31",
+    "months": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "inferred": "month",
+    "website": "http://www.xuenianjiang.com/"
+  },
+  "B+-31": {
+    "note": "[historical] 往届省级单位报送参考：2022年第七届浙江省级选拔要求参评单位于8月31日前统一报送，入选作品再推荐参加全国第七届。该日期只用于提示历史大致月份，不是全国统一时间，也不是广东或普通学生个人报名截止；当前没有2026届有效入口。",
+    "state": "closed",
+    "status": "continuity_uncertain",
+    "sourceYear": "2022",
+    "source": "teacher-api",
+    "start": "2022-08-01",
+    "end": "2022-08-31",
+    "months": [
+      8
+    ],
+    "inferred": "month"
+  },
+  "B+-32": {
+    "note": "[verified_2026] 第十二届报名通知于 2026 年 4 月 7 日发布，报名期为“即日起至 2026 年 6 月 5 日”。学生当时可从东方财富 APP、“东方财富金融素养”或“中国青年创业就业基金会”微信公众号，以及金融素养提升活动官网进入报名；赛事以学校为单位组织，领队教师可管理本校报名和成绩。截至 2026-08-09，报名已结束。",
+    "state": "closed",
+    "status": "renamed_or_merged",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-04-01",
+    "end": "2026-06-30",
+    "months": [
+      4,
+      5,
+      6
+    ],
+    "inferred": "month",
+    "website": "https://zqhdplus.eastmoney.com/activity/zqhdweb/financeImproveWeb/index.html?st=1786969517549"
+  },
+  "B+-33": {
+    "note": "[verified_2026] 2026 报名已结束。赛事由学校统一在指定系统报名，不接受个人报名；当前官方赛事页显示窗口为 3 月 9 日 09:00 至 4 月 17 日 23:59，原通知写明 4 月 3 日 23:59 截止，日级差异没有单独官方说明，参考月份均为 3—4 月。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-04-30",
+    "months": [
+      3,
+      4
+    ],
+    "inferred": "month",
+    "website": "https://xhdsdy.cloota.cn/bm/home.php"
+  },
+  "B+-34": {
+    "note": "[verified_2026] 2026 年高校校级样本中，五邑大学歌曲传唱类校内报名在 9 月截止；该日期只适用于五邑大学该类别，不能视为全省或校内统一窗口。当前没有已核实的全省公开报名入口，校内学生须以本校征集、学院审核和统一报送通知为准。",
+    "state": "school",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-09-01",
+    "end": "2026-09-30",
+    "months": [
+      9
+    ],
+    "inferred": "month"
+  },
+  "B+-35": {
+    "note": "[historical] 往届报送参考——2024年普通作品可由学校组织推荐，也可由个人通过当年专题平台分类上传；广东外语外贸大学校内汇总节点为9月20日，其通知写明除课题外其他作品和资料于9月30日截止。专项课题另有6月30日至7月30日申报期，但负责人须符合专门资历条件。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2024",
+    "source": "teacher-api",
+    "start": "2024-09-01",
+    "end": "2024-09-30",
+    "months": [
+      9
+    ],
+    "inferred": "month"
+  },
+  "B+-36": {
+    "note": "[historical] 往届报送参考——第十九届于2025年9—10月征集作品，参赛者或组织单位在粤科网上传报名材料和作品，统一上传截止日为10月31日；单位可以先行选拔推荐。2026年第二十届目前只有官方活动稿提及，尚无公开报名日期，不能沿用往届入口报名。",
+    "state": "unknown",
+    "status": "confirmed",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-09-01",
+    "end": "2025-10-31",
+    "months": [
+      9,
+      10
+    ],
+    "inferred": "month",
+    "website": "https://www.gdkjb.com/"
+  },
+  "B+-37": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2026-08-31 结束；请以核实说明与主办方当届通知为准。 2026已核实：第十五届地方赛企业统一报名已于6月30日截止，北斗专业赛团队报名已于8月7日截止。广州行业赛通知列明8月14日截止，但该地方通道衔接2027年广东赛且平台当前异常，不作为第十五届全国开放入口。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-08-01",
+    "end": "2026-08-31",
+    "months": [
+      8
+    ],
+    "inferred": "month",
+    "website": "https://gzsti.gzsi.gov.cn/pms/index.html#/competitionPromotion",
+    "regUrl": "https://gzsti.gzsi.gov.cn/pms/index.html#/competitionPromotion",
+    "originalState": "open"
+  },
+  "B+-38": {
+    "note": "[historical] 往届校级报名参考；2026 尚无公开安排",
+    "state": "unknown",
+    "status": "confirmed",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-07-01",
+    "end": "2025-07-31",
+    "months": [
+      7
+    ],
+    "inferred": "month",
+    "website": "https://www.qinglipai.cn/"
+  },
+  "B+-39": {
+    "note": "[verified_2026] 2026 已核实：广东省级统一报送窗口为 8 月 20 日至 9 月 7 日。学生须先参加本校展演和遴选，各校面向学生的收件截止另行确定；截至 2026-08-09，省级报送尚未开始。教育部所列 4—7 月是全国校级展演阶段，不是广东省级报名或报送日期。",
+    "state": "school",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-08-01",
+    "end": "2026-09-30",
+    "months": [
+      8,
+      9
+    ],
+    "inferred": "month"
+  },
+  "B+-40": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2026-10-31 结束；请以核实说明与主办方当届通知为准。 2026全国网络风采展示直达遴选的作品上传期为7月1日至10月10日；广东省学校选拔和省赛统一报送时间尚未找到当届公开通知。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-07-01",
+    "end": "2026-10-31",
+    "months": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "inferred": "month",
+    "website": "https://qsn.gdufs.edu.cn/zthuodon/xxf_jxf_hd.htm",
+    "regUrl": "https://qspfw.moe.gov.cn/html/notice/20260605/24109.html",
+    "originalState": "open"
+  },
+  "B+-41": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2026-09-30 结束；请以核实说明与主办方当届通知为准。 2026年由学校统一报送，参赛学校须在9月7日前提交回执、9月11日前提交完整参赛材料。学生先向所在学校申请，由学校选出1名选手统一报送；截至2026年8月9日，上述当届节点尚未截止。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-09-01",
+    "end": "2026-09-30",
+    "months": [
+      9
+    ],
+    "inferred": "month",
+    "regUrl": "https://sfs.tongji.edu.cn/info/1009/4488.htm",
+    "originalState": "open"
+  },
+  "B+-42": {
+    "note": "[verified_2026] 2026已核实：报名及作品提交于5月2日开启，10月15日12:00（UTC+8）截止；截至8月9日仍开放。",
+    "state": "closed",
+    "status": "renamed_or_merged",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-05-01",
+    "end": "2026-10-31",
+    "months": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "inferred": "month",
+    "website": "https://www.ggac.com/2026/rgl/detail"
+  },
+  "B+-43": {
+    "note": "[verified_2026] 2026 届全球平台于 2025 年 12 月 1 日开放普通参与者注册，各地站点还可另设本地登记或购票渠道，具体窗口并不统一。2026 届已经结束；官网预告 2027 届参与者注册将在 2026 年 12 月 1 日开放，截至 2026-08-09 尚未开放。",
+    "state": "unknown",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-12-01",
+    "end": "2026-12-31",
+    "months": [
+      12
+    ],
+    "inferred": "month",
+    "website": "https://globalgamejam.org/"
+  },
+  "B+-44": {
+    "note": "[historical] 当前没有面向新参赛者的开放报名。第九届全国统一通知和有效入口尚未发布；往届参考为第八届作品征集及网上提交窗口2025-05-21至10-15，现已截止。第八届允许个人或团队自荐、高校推荐、省级教育行政部门推荐，同一作品只能选择一种路径。",
+    "state": "unknown",
+    "status": "awaiting_announcement",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-05-01",
+    "end": "2025-10-31",
+    "months": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "inferred": "month",
+    "website": "https://dxs.moe.gov.cn/zx/hd/wlwhj/"
+  },
+  "B+-45": {
+    "note": "[verified_2026] 2026年普通新参赛者先报名区域联赛。主办方4月7日通知给出的三个赛道统一窗口为4月10日至5月20日；算法精英赛道技术支持页显示该赛道截至5月27日23:59，不能外推为测试开发或网络安全运维同步延期。赛道规则允许学校组织报名，算法精英和网络安全运维还明确允许个人自行报名；三个赛道的竞赛单位均为个人。报名信息应在缴费前核对修改，当前所有普通报名窗口均已截止。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-04-01",
+    "end": "2026-05-31",
+    "months": [
+      4,
+      5
+    ],
+    "inferred": "month",
+    "website": "https://ccf.org.cn/cat2026"
+  },
+  "B+-46": {
+    "note": "[verified_2026] 2026报名已结束（5月6日—6月26日11:59）",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-05-01",
+    "end": "2026-06-30",
+    "months": [
+      5,
+      6
+    ],
+    "inferred": "month",
+    "website": "https://cti.baidu.com/"
+  },
+  "B+-47": {
+    "note": "[historical] 往届报送参考：2024全国届次普通参赛选手报名及组队窗口为3月18日至4月30日；该窗口已结束，2026尚未发布。",
+    "state": "closed",
+    "status": "continuity_uncertain",
+    "sourceYear": "2024",
+    "source": "teacher-api",
+    "start": "2024-03-01",
+    "end": "2024-04-30",
+    "months": [
+      3,
+      4
+    ],
+    "inferred": "month"
+  },
+  "B+-48": {
+    "note": "[historical] 往届报送参考：第十六届于2024年9月在官网报名组队；截至2026-08-09未见第十七届或2026届信息，当前报名已结束。",
+    "state": "closed",
+    "status": "awaiting_announcement",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-09-01",
+    "end": "2025-09-30",
+    "months": [
+      9
+    ],
+    "inferred": "month",
+    "website": "https://www.cmat.org.cn/"
+  },
+  "B+-49": {
+    "note": "[verified_2026] 2026已核实，报名已结束",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-05-31",
+    "months": [
+      3,
+      4,
+      5
+    ],
+    "inferred": "month",
+    "website": "https://www.idtrade.cn/User/Contest"
+  },
+  "B+-50": {
+    "note": "[verified_2026] 2026年普通新队预报名已于7月1日截止；已完成预报名的队伍可于8月30日前确认报名，参赛视频于9月30日前上传。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-07-01",
+    "end": "2026-07-31",
+    "months": [
+      7
+    ],
+    "inferred": "month",
+    "website": "https://h5.ccachina.net/cca-h5/dist/news-detail?id=1163"
+  },
+  "B+-51": {
+    "note": "[verified_2026] 主口径采用 Product Design 2027 当前官方赛历，普通报名为2026年9月14日至2027年1月15日，2026年8月9日核验时尚未开放。BCD 2026 的报名期为2026年1月26日至5月8日，Design Concept 2026 的投稿期为2025年12月1日至2026年4月29日，两项均已结束，只作为各自独立竞赛的状态说明，不并入主口径月份。",
+    "state": "unknown",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-01-01",
+    "end": "2026-12-31",
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      9,
+      10,
+      11,
+      12
+    ],
+    "inferred": "month",
+    "website": "https://www.red-dot.org/award"
+  },
+  "B+-52": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2026-08-31 结束；请以核实说明与主办方当届通知为准。 2026 已核实，院校组 3 月 10 日—4 月 20 日，社会组 3 月 10 日—8 月 20 日；截至 2026-08-09 仅社会组开放。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-08-31",
+    "months": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "inferred": "month",
+    "website": "https://pk2026.hwbim.com/view/index.html",
+    "regUrl": "https://pk2026.hwbim.com/signup",
+    "originalState": "open"
+  },
+  "B+-53": {
+    "note": "[verified_2026] 2026已核实，报名已结束",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-01-01",
+    "end": "2026-03-31",
+    "months": [
+      1,
+      2,
+      3
+    ],
+    "inferred": "month",
+    "website": "https://www.cgn.net.cn/cms/news/100000/0000000021/00b661c64d82400ea4ac8b4e321d73ab.shtml"
+  },
+  "B+-54": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2026-08-31 结束；请以核实说明与主办方当届通知为准。 2026 已核实（仅作黑龙江省赛参考）：7 月 15 日至 8 月 10 日；广东赛区和全国普通新队伍当届窗口待发布。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-07-01",
+    "end": "2026-08-31",
+    "months": [
+      7,
+      8
+    ],
+    "inferred": "month",
+    "website": "http://www.zsyun.net.cn/",
+    "regUrl": "https://www.gonghangbei.com/login.html",
+    "originalState": "open"
+  },
+  "B+-55": {
+    "note": "[verified_2026] 2026已核实（报名已结束）",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-03-31",
+    "months": [
+      3
+    ],
+    "inferred": "month",
+    "website": "https://www.ibizsim.cn/"
+  },
+  "B+-56": {
+    "note": "[historical] 2025往届报送参考：省级申报材料规定学校统一报送时间为9月15日至25日。广东职业技术学院和华南理工大学分别设置了9月23日、9月24日的校内节点，普通学生须参加本校组织的征集并以本校更早截止为准，不能直接向省级承办方报送。2026新一轮通知尚未找到，最近确认窗口已结束。",
+    "state": "closed",
+    "status": "awaiting_announcement",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-09-01",
+    "end": "2025-09-30",
+    "months": [
+      9
+    ],
+    "inferred": "month",
+    "website": "https://www.gdpt.edu.cn/a_7/1467"
+  },
+  "B+-57": {
+    "note": "[historical] 往届报送参考：第五届校内征集集中在2025年11月，当前已结束。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-11-01",
+    "end": "2025-11-30",
+    "months": [
+      11
+    ],
+    "inferred": "month",
+    "website": "https://www.gtcfla.edu.cn/info/1422/66105.htm"
+  },
+  "B+-58": {
+    "note": "[verified_2026] 省厅规定 2026 年 6—8 月为广东省第八届大艺展的校级展演阶段；广东职业技术学院的正式通知进一步显示，该校艺术表演、艺术作品和工作坊分别在 7 月 10 日、8 月 15 日、8 月 20 日前校内提交，这些具体日期只可作为广东高校执行参考。第十六届“百歌颂中华”已经结束，广州华立学院 2025 年 10 月发布、11 月 6 日截止的窗口也只代表该校当届节奏。校内是否征集及何时截止须等待本校通知。",
+    "state": "school",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-06-01",
+    "end": "2026-08-31",
+    "months": [
+      6,
+      7,
+      8
+    ],
+    "inferred": "month",
+    "website": "https://img.gdpt.edu.cn/down/27996"
+  },
+  "B+-59": {
+    "note": "[historical] 可核验的 2025 年校内征集发生在 9 月，校赛通知要求参赛队伍在 9 月 25 日前把作品及报送表交至指定教师邮箱，再由学校统一使用省级系统报送。该窗口已经结束，2026 新通知尚未发布；准备参赛的学生应等待创意设计学院或学校新的校赛通知。",
+    "state": "closed",
+    "status": "awaiting_announcement",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-09-01",
+    "end": "2025-09-30",
+    "months": [
+      9
+    ],
+    "inferred": "month"
+  },
+  "B+-60": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2026-09-30 结束；请以核实说明与主办方当届通知为准。 2026中山大学校内报名截至9月13日23:59，各校窗口不同。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-09-01",
+    "end": "2026-09-30",
+    "months": [
+      9
+    ],
+    "inferred": "month",
+    "website": "https://ucc.fltrp.com/",
+    "regUrl": "https://stu-ucc.fltrp.com/uchallenge/signUp.html",
+    "originalState": "open"
+  },
+  "B+-61": {
+    "note": "[verified_2026] 2026第九届报名于6月4日18:00截止；截至2026年8月9日已经结束，正式通知未公布全国统一报名起始日。",
+    "state": "closed",
+    "status": "renamed_or_merged",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-06-01",
+    "end": "2026-06-30",
+    "months": [
+      6
+    ],
+    "inferred": "month",
+    "website": "https://lab.jiecl.com/web/page/contest/home.html"
+  },
+  "B+-62": {
+    "note": "[historical] 往届报送参考：第十九届由学校组织报名，普通学生先参加本校选拔，不能绕过学校直接报送。广东外语外贸大学日语语言文化学院要求本校学生于2025年8月31日23:59前提交演讲稿；西北赛区由学校完成校内选拔后，于2025年10月15日24:00前统一上传材料。前者是单校学生首次报名历史参考，后者是学校报送节点，当前均已截止，后续届次须等待所在学校或赛区的新通知。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-08-01",
+    "end": "2025-08-31",
+    "months": [
+      8
+    ],
+    "inferred": "month"
+  },
+  "B+-63": {
+    "note": "[historical] 往届报送参考：2025年主体赛于9月10日至10月31日开放首次报名；2026报名尚未公布。",
+    "state": "unknown",
+    "status": "awaiting_announcement",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-09-01",
+    "end": "2025-10-31",
+    "months": [
+      9,
+      10
+    ],
+    "inferred": "month",
+    "website": "https://www.mooctest.org/"
+  },
+  "B+-64": {
+    "note": "[verified_2026] 全国和广东通知均要求按赛区、学校流程办理，但没有给出普通学生全国统一的首次报名日期。2026年北京理工大学（珠海）的校级参考窗口为6月16日至6月24日23:00，只说明部分学校会较早组织选拔和报名；校内学生应以本校当届通知为准，不能把该校日期外推为广东或全国截止日。",
+    "state": "school",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-06-01",
+    "end": "2026-06-30",
+    "months": [
+      6
+    ],
+    "inferred": "month",
+    "website": "https://www.cms.org.cn/Home/comp/comp/cid/16.html"
+  },
+  "B-1": {
+    "note": "[historical] 2025届往届参考：作品征集从2024年11月开始，至2025年7月10日截止。2025届已结束；截至2026年8月9日未见2026报名窗口。",
+    "state": "closed",
+    "status": "awaiting_announcement",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-01-01",
+    "end": "2025-12-31",
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      11,
+      12
+    ],
+    "inferred": "month",
+    "website": "https://www.zgbzcysjds.com/?ref=link.packpack.cn"
+  },
+  "B-2": {
+    "note": "[historical] 往届报名参考：2025年9月15日至10月17日；2026届尚未公布。",
+    "state": "closed",
+    "status": "renamed_or_merged",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-09-01",
+    "end": "2025-10-31",
+    "months": [
+      9,
+      10
+    ],
+    "inferred": "month",
+    "website": "https://www.catticenter.com/qgfyds"
+  },
+  "B-3": {
+    "note": "[verified_2026] 2026已核实：第九届各赛道7月29日开放，分赛道于11月18日或11月23日截止；截至8月9日平台显示报名中。",
+    "state": "closed",
+    "status": "renamed_or_merged",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-07-01",
+    "end": "2026-11-30",
+    "months": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "inferred": "month",
+    "website": "https://www.boxuegu.com/match/"
+  },
+  "B-4": {
+    "note": "[verified_2026] 2026年度第十届：学生组、在职组注册报名时间均为2026年8月10日至11月13日。",
+    "state": "open",
+    "status": "awaiting_announcement",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-08-01",
+    "end": "2026-11-30",
+    "months": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "inferred": "month",
+    "website": "https://kjds.52jingsai.com/",
+    "regUrl": "https://kjds.52jingsai.com/myinfo1.html"
+  },
+  "B-5": {
+    "note": "[historical] 报名月份暂未明确，请以赛事主办方当届通知为准。",
+    "state": "closed",
+    "status": "awaiting_announcement",
+    "sourceYear": "2025",
+    "source": "teacher-api"
+  },
+  "B-6": {
+    "note": "[verified_2026] 2026已核实：团体赛报名为3月20日至5月8日，现已结束；学生个人赛报名计划为8月24日至12月7日，截至8月9日尚未开放。",
+    "state": "closed",
+    "status": "renamed_or_merged",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-12-31",
+    "months": [
+      3,
+      4,
+      5,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "inferred": "month"
+  },
+  "B-7": {
+    "note": "[historical] 2025往届报名参考：9月已启动网上报名；2026报名尚未发布，当前不可报名。",
+    "state": "closed",
+    "status": "awaiting_announcement",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-09-01",
+    "end": "2025-09-30",
+    "months": [
+      9
+    ],
+    "inferred": "month"
+  },
+  "B-8": {
+    "note": "[historical] 2025年第四届报名仅作往届参考：省级通知于6月3日公开，文件落款为5月13日并明确自通知之日起报名，各地市在初赛前截止。7月25日延期通知将原定7月31日24:00的截止时间延长至8月15日24:00。该届已结束，2026年新一届尚未公布。",
+    "state": "closed",
+    "status": "awaiting_announcement",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-05-01",
+    "end": "2025-08-31",
+    "months": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "inferred": "month",
+    "website": "https://service.dva.gd.gov.cn/tyjrJycy/mvc/cyds/cIndex"
+  },
+  "B-9": {
+    "note": "[verified_2026] 2026春季官方通知显示：3月30日晚24:00开放上传，作品于2026年5月30日17:00截止；2026秋季官方细则（2026年9月9日更新）明确10月开放上传，截止时间暂定为2026年11月20日17:00，未给出10月具体开放日。",
+    "state": "unknown",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-11-30",
+    "months": [
+      3,
+      4,
+      5,
+      10,
+      11
+    ],
+    "inferred": "month",
+    "website": "https://xyj.5iidea.com/xyj"
+  },
+  "B-10": {
+    "note": "[historical] 往届单位报送参考：2024届由参赛单位统一选拔和报送，窗口为9月12—30日；2026尚无锁定主办方正式报名窗口，当前不可报名。",
+    "state": "closed",
+    "status": "continuity_uncertain",
+    "sourceYear": "2024",
+    "source": "teacher-api",
+    "start": "2024-09-01",
+    "end": "2024-09-30",
+    "months": [
+      9
+    ],
+    "inferred": "month"
+  },
+  "B-11": {
+    "note": "[historical] 往届报送参考：2022年第三届由教师在4月20日前统一提交知识考试名单，学生个人考试合格后再组队参加技能赛。这是历史届次的学校统一报送节点，不代表2026正在报名。",
+    "state": "closed",
+    "status": "continuity_uncertain",
+    "sourceYear": "2022",
+    "source": "teacher-api",
+    "start": "2022-04-01",
+    "end": "2022-04-30",
+    "months": [
+      4
+    ],
+    "inferred": "month",
+    "website": "https://www.bjysoft.com/BSDoor/html/index.html?v=20260817210051698"
+  },
+  "B-12": {
+    "note": "[verified_2026] 2026报名窗口已核实，现已结束。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-05-31",
+    "months": [
+      3,
+      4,
+      5
+    ],
+    "inferred": "month",
+    "website": "http://www.qingxinsai.com/"
+  },
+  "B-13": {
+    "note": "[verified_2026] 2026高校执行通知参考：个税赛项由院校教师统一报名，窗口为3月16日至4月26日；税务预警赛项窗口为5月4日至5月31日，两项均已截止。智慧税务分支也由院系教师统一组织，普通学生应联系本校教师。",
+    "state": "school",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-05-31",
+    "months": [
+      3,
+      4,
+      5
+    ],
+    "inferred": "month",
+    "website": "http://zhsw.gssrz.com/home"
+  },
+  "B-14": {
+    "note": "[historical] 2025河北科技大学教务处通知转述第十一届大赛报名期为9月1日至10月9日，该校另设9月20日前入群的本校组织截止，两者不能混用。2022组委会规程提到的公众号活动报名也是历史路径，不能作为当前入口。2026尚无明确窗口或开放入口，学生应等待组委会新通知和本校选拔／报送安排。",
+    "state": "unknown",
+    "status": "awaiting_announcement",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-09-01",
+    "end": "2025-10-31",
+    "months": [
+      9,
+      10
+    ],
+    "inferred": "month"
+  },
+  "B-15": {
+    "note": "[historical] 最近正式届次第十届于2025年3月开始网上报名，6月13日截止，该窗口已经结束。2026年为周期未到，截至2026-08-09没有新报名安排。",
+    "state": "closed",
+    "status": "cycle_not_due",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-03-01",
+    "end": "2025-06-30",
+    "months": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "inferred": "month",
+    "website": "https://cusprpc2025.cipra.org.cn/index.html"
+  },
+  "B-16": {
+    "note": "[verified_2026] 2026 已核实：报名截至 7 月 15 日 24 时；截至 2026-08-09 已结束。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-07-01",
+    "end": "2026-07-31",
+    "months": [
+      7
+    ],
+    "inferred": "month",
+    "website": "https://www.ciid.com.cn/prize/prize_list?pt_id=7"
+  },
+  "B-17": {
+    "note": "[historical] 赛事通常由院校统一组织参赛，暂未找到2026届统一报名页面。",
+    "state": "closed",
+    "status": "continuity_uncertain",
+    "sourceYear": "2024",
+    "source": "teacher-api",
+    "start": "2024-10-01",
+    "end": "2024-11-30",
+    "months": [
+      10,
+      11
+    ],
+    "inferred": "month",
+    "website": "https://www.cnzszj.cn/hyzx_detail/114.html"
+  },
+  "B-18": {
+    "note": "[verified_2026] 往届报送参考：2026年南京财经大学红山学院学生须在6月30日前进入该校培训和报名确认流程；这是校级日期，不是全国统一窗口。当前全国报名未确认，学生应等待本校通知。",
+    "state": "school",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-06-01",
+    "end": "2026-06-30",
+    "months": [
+      6
+    ],
+    "inferred": "month",
+    "website": "http://111.230.195.235:8087/qgsjds/"
+  },
+  "B-19": {
+    "note": "[historical] 2024年第二届赛事在下半年组织，全国总决赛于11月完成；2026届时间待确认。",
+    "state": "closed",
+    "status": "continuity_uncertain",
+    "sourceYear": "2024",
+    "source": "teacher-api",
+    "start": "2024-08-01",
+    "end": "2024-10-31",
+    "months": [
+      8,
+      9,
+      10
+    ],
+    "inferred": "month",
+    "website": "https://www.zcst.edu.cn/2024/1202/c89a180094/page.htm"
+  },
+  "B-20": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2026-09-30 结束；请以核实说明与主办方当届通知为准。 2026年1月至9月，个人在线参赛截至9月25日",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-01-01",
+    "end": "2026-09-30",
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "inferred": "month",
+    "website": "http://cj.52jingsai.com/",
+    "regUrl": "http://cj.52jingsai.com/",
+    "originalState": "open"
+  },
+  "B-21": {
+    "note": "[historical] 往届报名参考：第28届普通报名截至2020年10月31日；最近第32届已结束，2026尚未开放。",
+    "state": "closed",
+    "status": "awaiting_announcement",
+    "sourceYear": "2020",
+    "source": "teacher-api",
+    "start": "2020-10-01",
+    "end": "2020-10-31",
+    "months": [
+      10
+    ],
+    "inferred": "month"
+  },
+  "B-22": {
+    "note": "[verified_2026] 2026已核实",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-04-01",
+    "end": "2026-05-31",
+    "months": [
+      4,
+      5
+    ],
+    "inferred": "month",
+    "website": "http://www.hrc.hrdchina.org/"
+  },
+  "B-23": {
+    "note": "[historical] 2023第二届资料显示7月—12月",
+    "state": "closed",
+    "status": "continuity_uncertain",
+    "sourceYear": "2023",
+    "source": "teacher-api",
+    "start": "2023-07-01",
+    "end": "2023-12-31",
+    "months": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "inferred": "month",
+    "website": "https://www.saikr.com/vse/algorithm/tsinghua/2023"
+  },
+  "B-24": {
+    "note": "[verified_2026] 2026 已核实：校内赛和全国选拔赛报名均从 3 月 16 日开始，分别于 4 月 9 日和 4 月 19 日截止；截至核验日均已结束。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-04-30",
+    "months": [
+      3,
+      4
+    ],
+    "inferred": "month",
+    "website": "https://www.netinnet.cn/match/"
+  },
+  "B-25": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2026-09-30 结束；请以核实说明与主办方当届通知为准。 2026 年中文组、日文组均于 6 月 20 日至 9 月 30 日征稿，截至 8 月 9 日仍开放。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-06-01",
+    "end": "2026-09-30",
+    "months": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "inferred": "month",
+    "website": "https://www.jss.or.jp/itn/kouryu/sakubun/book/",
+    "regUrl": "https://www.jss.or.jp/itn/kouryu/sakubun/book/",
+    "originalState": "open"
+  },
+  "B-26": {
+    "note": "[verified_2026] 2026年第十一届正赛报名窗口为6月1—18日，当前已结束。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-06-01",
+    "end": "2026-06-30",
+    "months": [
+      6
+    ],
+    "inferred": "month",
+    "website": "https://www.ncevc.com/"
+  },
+  "B-27": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2025-12-31 结束；请以核实说明与主办方当届通知为准。 往届报名参考：2025年第四届主办方通知于8月7日发布并写明“即日起—12月6日”，赛氪平台登记窗口为8月14日—12月6日。该届已结束，2026新届尚未发布，当前不可报名。",
+    "state": "closed",
+    "status": "awaiting_announcement",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-08-01",
+    "end": "2025-12-31",
+    "months": [
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "inferred": "month",
+    "website": "https://www.saikr.com/vse/bett/vocabulary/5?ces=XB40116",
+    "regUrl": "https://new.saikr.com/vse/bett/vocabulary/5?ces=XB40116",
+    "originalState": "open"
+  },
+  "B-28": {
+    "note": "[historical] 2024 往届报名参考；当前已结束。",
+    "state": "closed",
+    "status": "continuity_uncertain",
+    "sourceYear": "2024",
+    "source": "teacher-api",
+    "start": "2024-05-01",
+    "end": "2024-06-30",
+    "months": [
+      5,
+      6
+    ],
+    "inferred": "month"
+  },
+  "B-29": {
+    "note": "[historical] 2025 往届注册并提交研究论文的截止参考为 6 月 10 日；截至 2026-08-08 未确认 2026 报名安排，当前无可执行入口。",
+    "state": "closed",
+    "status": "paused",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-06-01",
+    "end": "2025-06-30",
+    "months": [
+      6
+    ],
+    "inferred": "month",
+    "website": "https://www.m2ct.org/"
+  },
+  "B-30": {
+    "note": "[verified_2026] 2026年河北赛区正式通知的学生报名窗口为4月14—30日，广东工业大学4月27日校内通知也明确学生于4月30日截止；两份当届材料共同支持“4月报名”，但不把河北的4月14日写成全国统一起始日。截至2026-08-08，本届普通学生报名已结束。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-04-01",
+    "end": "2026-04-30",
+    "months": [
+      4
+    ],
+    "inferred": "month",
+    "website": "https://cclpps.shisu.edu.cn/qgdxsyychnlds/list.htm"
+  },
+  "B-31": {
+    "note": "[verified_2026] 2026已核实：第六届普通报名窗口覆盖3—7月，现已结束；协会实施方案计划第七届于9—12月报名，但截至2026年8月8日尚未开放，也没有可执行入口。",
+    "state": "unknown",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-07-31",
+    "months": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "inferred": "month",
+    "website": "https://new.saikr.com/vse/algorithm2026"
+  },
+  "B-32": {
+    "note": "[verified_2026] 2026年第五届报名及预约窗口为4月15日00:00至5月15日12:00；截至2026-08-08已结束。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-04-01",
+    "end": "2026-05-31",
+    "months": [
+      4,
+      5
+    ],
+    "inferred": "month",
+    "website": "https://heep.fltrp.com/contents/503864575888855040?type=1"
+  },
+  "B-33": {
+    "note": "[verified_2026] 2026第五届报名期为3月12日至7月27日，现已结束。",
+    "state": "closed",
+    "status": "renamed_or_merged",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-07-31",
+    "months": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "inferred": "month",
+    "website": "https://m.saikr.com/2026NCSET"
+  },
+  "B-34": {
+    "note": "[historical] 往届报送参考：2025年9月2日至12月10日（该窗口已结束）",
+    "state": "closed",
+    "status": "awaiting_announcement",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-09-01",
+    "end": "2025-12-31",
+    "months": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "inferred": "month",
+    "website": "https://www.saikr.com/vse/netc/2025"
+  },
+  "B-35": {
+    "note": "[verified_2026] 2026团体赛普通新队伍正式报名窗口为3月20日—5月8日，现已截止。个人赛仅公布8—12月赛事计划和微信公众号报名方式，尚无明确的首次报名起止日。",
+    "state": "unknown",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-05-31",
+    "months": [
+      3,
+      4,
+      5
+    ],
+    "inferred": "month",
+    "website": "https://www.baidee.org/#/Home"
+  },
+  "B-36": {
+    "note": "[verified_2026] 2026已核实：数字运营、数字营销的普通首次报名为3月1日至4月30日；跨境电商报名随赛事延期，新日期未公布。",
+    "state": "unknown",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-04-30",
+    "months": [
+      3,
+      4
+    ],
+    "inferred": "month",
+    "website": "http://dbdm.jcjyet.com/"
+  },
+  "B-37": {
+    "note": "[verified_2026] 广东省大学生专项体育赛事分项目全年陆续举行，由学校体育部门按各单项规程报名。",
+    "state": "unknown",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-04-01",
+    "end": "2026-12-31",
+    "months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "inferred": "month",
+    "website": "https://www.gdssa.com/a/daxueshengtiyu/"
+  },
+  "B-38": {
+    "note": "[verified_2026] 2026已核实：五个赛项正在报名，普通报名窗口从7月延续至11月，各赛项截止日不同。",
+    "state": "open",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-07-01",
+    "end": "2026-11-30",
+    "months": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "inferred": "month",
+    "website": "https://www.ncccu.org.cn/",
+    "regUrl": "https://www.ncccu.org.cn/index/Login/login.html"
+  },
+  "B-39": {
+    "note": "[verified_2026] 2026已核实：总通知安排4—6月报名，组委会后来把总体截止延至7月20日；不同分赛项窗口不同，其中当前可执行的“教育数字化信创解决方案赛”报名截止为2026-08-16 23:59。该入口现已进入比赛阶段，详情页仍可访问不代表仍可新报名。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-04-01",
+    "end": "2026-08-31",
+    "months": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "inferred": "month",
+    "website": "https://eic.caet.org.cn/portal/home"
+  },
+  "B-40": {
+    "note": "[historical] 2025年首届赛事已完成；2026年第二届的报名时间、入口和独立赛事官网尚待主办方发布。2025届秋冬赛程仅作往届参考，不作为当前报名依据。",
+    "state": "unknown",
+    "status": "awaiting_announcement",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-07-01",
+    "end": "2025-11-30",
+    "months": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "inferred": "month"
+  },
+  "B-41": {
+    "note": "[historical] 往届报送参考：2025年三项专项赛均在5月由高校组织报送，省级截止均为5月26日17:00；截至2026年8月9日未找到2026同名系列竞赛报名通知，当前不是开放报名。",
+    "state": "unknown",
+    "status": "awaiting_announcement",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-05-01",
+    "end": "2025-05-31",
+    "months": [
+      5
+    ],
+    "inferred": "month"
+  },
+  "B-42": {
+    "note": "[verified_2026] 2026已核实：官方报名从3月6日开始，窗口覆盖3—7月，现已截止。协会同域列表与详情对单日截止的显示不一致，因此不向学生展示具体截止日。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-07-31",
+    "months": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "inferred": "month",
+    "website": "https://www.cca135.com/"
+  },
+  "B-43": {
+    "note": "[historical] 第一届赛事初赛安排在4—7月并设地面与网络赛区；长期未找到更新届次，2026年不开放报名按钮。",
+    "state": "closed",
+    "status": "continuity_uncertain",
+    "sourceYear": "2014",
+    "source": "teacher-api",
+    "start": "2014-04-01",
+    "end": "2014-07-31",
+    "months": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "inferred": "month"
+  },
+  "B-44": {
+    "note": "[historical] 无明确报名月份。2025年第九届仅作为最近赛事参考节点；学生通常须通过学校或所属单位参加，具体报送月份和安排以校内及主办方下一届通知为准。",
+    "state": "closed",
+    "status": "cycle_not_due",
+    "sourceYear": "2025",
+    "source": "teacher-api"
+  },
+  "B-45": {
+    "note": "[historical] 最近可核实届次在2024年8月启动，赛事按剧种和赛区组织，通常由专业院团或文化单位统一报送。8月只作往届启动月份参考，目前没有面向学生个人的2026报名入口。",
+    "state": "closed",
+    "status": "continuity_uncertain",
+    "sourceYear": "2024",
+    "source": "teacher-api",
+    "start": "2024-08-01",
+    "end": "2024-08-31",
+    "months": [
+      8
+    ],
+    "inferred": "month",
+    "website": "https://www.gdwyw.cn/gdwywportal/ArticleDetail.aspx?ColID=95965634f9f444489e4395c9832b7880&id=63ef09880bdf49ba815d55d8f34e7254"
+  },
+  "B-46": {
+    "note": "[historical] 赛事一般由学校体育部门组队并通过中国学生体育联合会体系报名，个人不能直接代表学校参赛。2025年比赛在7月举行，但这不是报名时间；2026届报名月份仍待正式规程。",
+    "state": "closed",
+    "status": "awaiting_announcement",
+    "sourceYear": "2025",
+    "source": "teacher-api"
+  },
+  "C-1": {
+    "note": "[verified_2026] 2026年各单项分别报名，已核实的主要首次报名/报送月份为4—5月，例如五人制足球4月30日12:00、街舞5月18日12:00、田径接力5月26日12:00；跆拳道补充通知载初始截止5月11日17:00，官方指定系统当前显示4月29日至5月15日且已报名结束。另有仅限8所受邀高校的篮球超级联赛计划9—12月比赛，但报名截止待定，不能据比赛月推定报名月。各项均由学校或代表队组织，学生应联系本校体育部门。",
+    "state": "school",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-04-01",
+    "end": "2026-05-31",
+    "months": [
+      4,
+      5
+    ],
+    "inferred": "month",
+    "website": "https://www.gdssa.com/a/daxueshengtiyu/"
+  },
+  "C-2": {
+    "note": "[historical] 最近正式批次第一阶段个人申请期为2025年9月中至12月5日，现已截止；截至2026年8月9日未找到2026新一批申请通知。",
+    "state": "closed",
+    "status": "renamed_or_merged",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-09-01",
+    "end": "2025-12-31",
+    "months": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "inferred": "month",
+    "website": "https://www.cyberport.hk/zh-cn/entrepreneurship/ccmf_cyberport_greater_bay_area_young_entrepreneurship_programme/"
+  },
+  "C-3": {
+    "note": "[verified_2026] 学生组报名截止：2026年8月20日24:00；作品上传截止：2026年8月30日。",
+    "state": "closed",
+    "status": "renamed_or_merged",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-08-01",
+    "end": "2026-08-31",
+    "months": [
+      8
+    ],
+    "inferred": "month",
+    "website": "https://www.idea-king.org.cn/"
+  },
+  "C-4": {
+    "note": "[historical] 往届报送参考：第五届由各高校自行组织初赛，并在 2022 年 12 月 30 日 20:00 前统一报送推荐名单和作品。第六届已结束，第七届尚未发布报名通知，当前无可用入口。",
+    "state": "closed",
+    "status": "cycle_not_due",
+    "sourceYear": "2022",
+    "source": "teacher-api",
+    "start": "2022-12-01",
+    "end": "2022-12-31",
+    "months": [
+      12
+    ],
+    "inferred": "month"
+  },
+  "C-5": {
+    "note": "[historical] 2025 往届报名参考为 9 月 1—30 日；截至核验日，2026 尚未开放。",
+    "state": "closed",
+    "status": "awaiting_announcement",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-09-01",
+    "end": "2025-09-30",
+    "months": [
+      9
+    ],
+    "inferred": "month",
+    "website": "https://cse.sysu.edu.cn/gdhpcs/"
+  },
+  "C-6": {
+    "note": "[verified_2026] 2026已核实，报名已结束",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-02-01",
+    "end": "2026-04-30",
+    "months": [
+      2,
+      3,
+      4
+    ],
+    "inferred": "month",
+    "website": "https://www.tipdm.org:10010/#/competition/2011245275770961920/introduce"
+  },
+  "C-7": {
+    "note": "[verified_2026] 第十四届赛事已发布四类赛项，作品由二级学院或系统一组织并提交组委会，具体校内截止以学院通知为准。",
+    "state": "school",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-06-30",
+    "months": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "inferred": "month",
+    "website": "https://www.founderfx.cn/contest/index.jhtml"
+  },
+  "C-8": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2025-09-30 结束；请以核实说明与主办方当届通知为准。 往届报名参考：2025年6—9月征片，现已结束；2026时间待通知。",
+    "state": "closed",
+    "status": "awaiting_announcement",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-06-01",
+    "end": "2025-09-30",
+    "months": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "inferred": "month",
+    "website": "https://aniwow.cuc.edu.cn/",
+    "regUrl": "https://filmfreeway.com/Aniwow2026",
+    "originalState": "open"
+  },
+  "C-9": {
+    "note": "[verified_2026] 2026 已核实；主赛区普通新参赛者可于 4 月 18 日 16:00 至 9 月 15 日 23:59 在官网完成在线报名并提交作品，截至 2026-08-10 仍开放。",
+    "state": "closed",
+    "status": "renamed_or_merged",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-04-01",
+    "end": "2026-09-30",
+    "months": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "inferred": "month",
+    "website": "https://gameinstitute.qq.com/awards2026"
+  },
+  "C-10": {
+    "note": "[verified_2026] 2026 年第八届已核实：报名投稿窗口为 4 月 2 日至 6 月 2 日；当前结果已公布，报名已经结束。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-04-01",
+    "end": "2026-06-30",
+    "months": [
+      4,
+      5,
+      6
+    ],
+    "inferred": "month",
+    "website": "https://www.hkad.hk/"
+  },
+  "C-11": {
+    "note": "[verified_2026] 2026已核实：中山大学校内选拔通知于3月发布并宣布启动，初赛于4月19日截止；承办校的本校窗口为4月16—27日。各校安排不同，本届已结束。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-04-30",
+    "months": [
+      3,
+      4
+    ],
+    "inferred": "month",
+    "website": "https://www.pigai.org/zt/html/lianmengbei2026/"
+  },
+  "C-12": {
+    "note": "[historical] 第一届通知于2023年2月1日发布，报名自通知发布之日起至4月16日截止，参赛译文须在4月17日前上传；2026届是否续办待确认。",
+    "state": "closed",
+    "status": "continuity_uncertain",
+    "sourceYear": "2023",
+    "source": "teacher-api",
+    "start": "2023-02-01",
+    "end": "2023-04-30",
+    "months": [
+      2,
+      3,
+      4
+    ],
+    "inferred": "month",
+    "website": "https://www.imacauiar.org/sys-nd/379.html"
+  },
+  "C-13": {
+    "note": "[verified_2026] 2026 已核实，普通新项目报名期为 4 月至 6 月 30 日 18:00，当前已结束。",
+    "state": "closed",
+    "status": "renamed_or_merged",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-04-01",
+    "end": "2026-06-30",
+    "months": [
+      4,
+      5,
+      6
+    ],
+    "inferred": "month",
+    "website": "https://rsj.gz.gov.cn/ywzt/jycy/gxbys/cyds/index.html"
+  },
+  "C-14": {
+    "note": "[historical] 往届报名参考（南国商学院校内执行口径）：2025年10月至11月；2026年报名时间尚未公布。",
+    "state": "closed",
+    "status": "awaiting_announcement",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-10-01",
+    "end": "2025-11-30",
+    "months": [
+      10,
+      11
+    ],
+    "inferred": "month",
+    "website": "http://www.yxielts.com/yxbyy.html"
+  },
+  "C-15": {
+    "note": "[historical] 往届报送参考：2025年第五届9—12月，当前已结束。",
+    "state": "closed",
+    "status": "renamed_or_merged",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-09-01",
+    "end": "2025-12-31",
+    "months": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "inferred": "month",
+    "website": "https://www.gbafestivals.com/"
+  },
+  "C-16": {
+    "note": "[verified_2026] 2026已核实：报名期为5月15日11:00至6月15日23:59，现已结束。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-05-01",
+    "end": "2026-06-30",
+    "months": [
+      5,
+      6
+    ],
+    "inferred": "month",
+    "website": "https://act.3839.com/n/hykb/jinhaitun/phase1/wap/index.php"
+  },
+  "C-17": {
+    "note": "[verified_2026] 2026已核实，报名已结束",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-01-01",
+    "end": "2026-01-31",
+    "months": [
+      1
+    ],
+    "inferred": "month",
+    "website": "https://www.gusto.cn/"
+  },
+  "C-18": {
+    "note": "[verified_2026] 2026已核实，报名已结束",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-03-01",
+    "end": "2026-06-30",
+    "months": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "inferred": "month",
+    "website": "https://fzs.newoe.cn/"
+  },
+  "C-19": {
+    "note": "[historical] 2024年增城区文化馆于5月30日发布征集启事，面向区内单位、机构、团队或个人征集并联系报名；5月仅作为增城区选送阶段的往届参考，2026届及全市统一截止时间待新通知。",
+    "state": "closed",
+    "status": "awaiting_announcement",
+    "sourceYear": "2024",
+    "source": "teacher-api",
+    "start": "2024-05-01",
+    "end": "2024-05-31",
+    "months": [
+      5
+    ],
+    "inferred": "month"
+  },
+  "C-20": {
+    "note": "[verified_2026] 2026已核实，报名已结束",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-02-01",
+    "end": "2026-06-30",
+    "months": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "inferred": "month",
+    "website": "https://syzg.saikr.com/"
+  },
+  "C-21": {
+    "note": "[verified_2026] 2026报名已截止：高校参赛回执须于6月30日前提交，学生信息表及官网注册须于7月31日前完成。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-06-01",
+    "end": "2026-07-31",
+    "months": [
+      6,
+      7
+    ],
+    "inferred": "month",
+    "website": "https://www.cnhru.cn/"
+  },
+  "C-22": {
+    "note": "[historical] 2026报名尚未发布，当前不可报名。最近可核的普通新参赛者窗口来自常州大学怀德学院2025院赛：通知于9月19日发布，学生须在9月23日前加入该校赛事组织群并填写报名表，随后参加个人院赛。该日期只用于理解一所学校的历史校内选拔节奏，不是全国统一截止日。",
+    "state": "closed",
+    "status": "awaiting_announcement",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-09-01",
+    "end": "2025-09-30",
+    "months": [
+      9
+    ],
+    "inferred": "month",
+    "website": "http://dybmt.occupationedu.com/Competition"
+  },
+  "C-23": {
+    "note": "[verified_2026] 校级报名参考（2026）：安徽科技学院手工账务处理校内选拔于5月15日至18日接收学生报名，学生提交报名表，学校选拔后报送后续赛事；该窗口现已截止。日期来自高校校级通知，只作为普通新参赛者首次进入赛事流程的参考，不是全国统一报名时间。",
+    "state": "closed",
+    "status": "awaiting_announcement",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-05-01",
+    "end": "2026-05-31",
+    "months": [
+      5
+    ],
+    "inferred": "month",
+    "website": "https://s.caijielx.com/"
+  },
+  "C-24": {
+    "note": "[verified_2026] 2026年第九届已经结束；玉林职业技术学院当届校内方案显示，该校学生于4月15日至30日报名，学校至5月6日完成组队和全国线上报名，仅作2026高校执行参考。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-04-01",
+    "end": "2026-04-30",
+    "months": [
+      4
+    ],
+    "inferred": "month",
+    "website": "http://www.nvsc.com.cn/yx/"
+  },
+  "C-25": {
+    "note": "[historical] 往届报送参考：2024本科组普通报名窗口跨3—4月；专题页和赛事列表的日级起止日期不一致，不作为统一日级时间。该届已结束，2026暂无已核实的报名安排。",
+    "state": "closed",
+    "status": "continuity_uncertain",
+    "sourceYear": "2024",
+    "source": "teacher-api",
+    "start": "2024-03-01",
+    "end": "2024-04-30",
+    "months": [
+      3,
+      4
+    ],
+    "inferred": "month"
+  },
+  "C-26": {
+    "note": "[historical] 2025年往届报名参考为7月16日至9月30日；2026年暂无正式报名通知。",
+    "state": "closed",
+    "status": "awaiting_announcement",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-07-01",
+    "end": "2025-09-30",
+    "months": [
+      7,
+      8,
+      9
+    ],
+    "inferred": "month",
+    "website": "https://www.cogscarld.com/"
+  },
+  "C-27": {
+    "note": "[verified_2026] 2026广州地市赛于5—6月开放报名，6月15日截止；全国报名截止日为7月10日，当前报名已结束。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-05-01",
+    "end": "2026-06-30",
+    "months": [
+      5,
+      6
+    ],
+    "inferred": "month",
+    "website": "https://www.cnmaker.org.cn/"
+  },
+  "C-28": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2026-08-31 结束；请以核实说明与主办方当届通知为准。 2026已核实，三场报名均已截止",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-01-01",
+    "end": "2026-08-31",
+    "months": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "inferred": "month",
+    "website": "http://www.ncetac.com/",
+    "regUrl": "http://www.ncetac.com/",
+    "originalState": "open"
+  },
+  "C-29": {
+    "note": "[verified_2026] 2026 年报名窗口为 2 月 11 日至 6 月 22 日，现已截止。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-02-01",
+    "end": "2026-06-30",
+    "months": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "inferred": "month",
+    "website": "https://new.saikr.com/vse/QCTranslation2026?ces=XB33948"
+  },
+  "C-30": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2025-12-31 结束；请以核实说明与主办方当届通知为准。 往届报送参考",
+    "state": "closed",
+    "status": "awaiting_announcement",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-08-01",
+    "end": "2025-12-31",
+    "months": [
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "inferred": "month",
+    "website": "https://new.saikr.com/vse/WOWTtranslation2026",
+    "regUrl": "https://new.saikr.com/vse/WOWTtranslation2026",
+    "originalState": "open"
+  },
+  "C-31": {
+    "note": "[verified_2026] 2026已核实：5月8日—31日，当前已截止",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-05-01",
+    "end": "2026-05-31",
+    "months": [
+      5
+    ],
+    "inferred": "month",
+    "website": "http://duan.jp/jp/index.htm"
+  },
+  "C-32": {
+    "note": "[verified_2026] 2026已核实：6月30日官方报名、模拟练习和初赛通道已开，第一场11月5日截止，第二场12月31日截止。",
+    "state": "open",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-06-01",
+    "end": "2026-12-31",
+    "months": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "inferred": "month",
+    "website": "https://pth.52jingsai.com/",
+    "regUrl": "https://pth.52jingsai.com/"
+  },
+  "C-33": {
+    "note": "[verified_2026] 2026已核实：7月21日09:00至12月11日16:00报名，截至2026年8月11日仍在报名窗口内。",
+    "state": "unknown",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-07-01",
+    "end": "2026-12-31",
+    "months": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "inferred": "month",
+    "website": "https://www.spsspro.com/contest/"
+  },
+  "C-34": {
+    "note": "[historical] 往届报送参考",
+    "state": "closed",
+    "status": "awaiting_announcement",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-02-01",
+    "end": "2025-04-30",
+    "months": [
+      2,
+      3,
+      4
+    ],
+    "inferred": "month",
+    "website": "https://www.bmglpt.com/OrgProfile/EnrollMatch?matchid=4936"
+  },
+  "C-35": {
+    "note": "[verified_2026] 2026已核实：学校/单位网上报名窗口在5月，5月18日12:00截止，现已结束。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2026",
+    "source": "teacher-api",
+    "start": "2026-05-01",
+    "end": "2026-05-31",
+    "months": [
+      5
+    ],
+    "inferred": "month",
+    "website": "https://gdssa.com/a/daxueshengtiyu/qita/tongzhi/2026/0417/4204.html"
+  },
+  "C-36": {
+    "note": "[状态已按日期修正] 老师赛事库(2026-08-02快照)标记为可报名，但其报名月份范围已于 2025-09-30 结束；请以核实说明与主办方当届通知为准。 2026 普通报名尚未公布；2025 大众选手首次报名窗口为 9 月 23 日 10:00 至 9 月 28 日 18:00，提交报名后等待抽签，中签者另行缴费。",
+    "state": "closed",
+    "status": "confirmed",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-09-01",
+    "end": "2025-09-30",
+    "months": [
+      9
+    ],
+    "inferred": "month",
+    "website": "https://www.guangzhou-marathon.com/",
+    "regUrl": "https://www.guangzhou-marathon.com/",
+    "originalState": "open"
+  },
+  "C-37": {
+    "note": "[historical] 2026报名尚未公布；2025往届普通预报名参考为10月30日10:00至11月2日17:00。",
+    "state": "unknown",
+    "status": "awaiting_announcement",
+    "sourceYear": "2025",
+    "source": "teacher-api",
+    "start": "2025-10-01",
+    "end": "2025-11-30",
+    "months": [
+      10,
+      11
+    ],
+    "inferred": "month",
+    "website": "http://shenzhenmarathon.org.cn/"
+  }
+}
