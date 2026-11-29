@@ -88,15 +88,15 @@ code{background:#f0f3f9;padding:1px 5px;border-radius:4px;font-size:12px}
       <div><b id="dNow">—</b><span>今天（北京时间）</span></div>
       <div><b id="wNow">—</b><span>星期</span></div>
       <div><b id="tNow">—</b><span>当前时间</span></div>
-      <div><b id="cCount">—</b><span>进行中的竞赛</span></div>
+      <div><b id="cCount">—</b><span>报名中或即将截止</span></div>
     </div>
   </div>
 </header>
 
 <div class="wrap">
   <div class="tip">
-    <b>关于日期：</b>日期来自老师赛事库（版本 2026-08-02）。已修正 30 项「快照标可报名但报名月份已过」的矛盾——
-    它们现在显示为已截止。<b>当前可报名 8 项</b>均附官网和报名直链。<b>月份范围</b>为推断值，<b>核实说明</b>为官网原文——最终以主办方当届通知为准。
+    <b>关于状态：</b>本站显示的是报名状态，不代表比赛正在举办。报名截止日期过后会显示「报名已截止」，并隐藏报名入口。
+    赛事库日期来自 2026-08-02 快照；其中月份范围为推断值，不是精确日期。请以主办方当届通知为准。
   </div>
 
   <div class="toolbar">
@@ -114,8 +114,8 @@ code{background:#f0f3f9;padding:1px 5px;border-radius:4px;font-size:12px}
 
   <div class="tabs" id="tabs">
     <div class="tab on" data-f="all">全部</div>
-    <div class="tab" data-f="live">🔥 当前可报名</div>
-    <div class="tab" data-f="soon">⏰ 即将截止</div>
+    <div class="tab" data-f="live">🔥 报名中</div>
+    <div class="tab" data-f="soon">⏰ 报名即将截止</div>
     <div class="tab" data-f="school">🏫 校内报名</div>
     <div class="tab" data-f="nodate">未设日期</div>
   </div>
@@ -137,7 +137,7 @@ code{background:#f0f3f9;padding:1px 5px;border-radius:4px;font-size:12px}
 </div>
 
 <footer>
-  数据版本 2026 · 日期由使用者自行维护，本网站不内置任何未经核实的报名日期<br>
+  数据版本 2026 · 报名时间不等同于比赛举办时间<br>
   <span class="mut">纯静态页面 · 可部署到 GitHub Pages 永久免费开放</span>
 </footer>
 
@@ -170,38 +170,47 @@ async function loadPublicDates(){
 }
 
 function todayStr(){
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone:'Asia/Shanghai', year:'numeric', month:'2-digit', day:'2-digit'
+  }).formatToParts(new Date());
+  const p = Object.fromEntries(parts.map(x => [x.type, x.value]));
+  return `${p.year}-${p.month}-${p.day}`;
 }
 function daysBetween(a, b){
-  const da = new Date(a + 'T00:00:00'), db = new Date(b + 'T00:00:00');
-  return Math.round((db - da) / 86400000);
+  const toUtcDay = value => {
+    const [y,m,d] = value.split('-').map(Number);
+    return Date.UTC(y, m - 1, d);
+  };
+  return Math.round((toUtcDay(b) - toUtcDay(a)) / 86400000);
 }
 function stateOf(c){
   const r = merged(c.id);
-  // 优先采用老师网站核实的真实报名状态
+  const t = todayStr();
+  // 截止日期优先于快照状态，防止已过期的校内/公开报名仍显示可报名。
+  if(r && r.end && t > r.end) return 'past';
+  if(r && r.start && t < r.start && r.state !== 'closed') return 'future';
+  // 这里判断的是报名状态；赛事举办阶段需要单独的赛事日期数据。
   if(r && r.state){
     if(r.state === 'open') {
-      if(r.end && daysBetween(todayStr(), r.end) <= 7) return 'soon';
+      if(r.end && daysBetween(t, r.end) <= 7) return 'soon';
       return 'live';
     }
     if(r.state === 'school') return 'school';
     if(r.state === 'closed') return 'past';
   }
   if(!r || (!r.start && !r.end)) return 'nodate';
-  const t = todayStr();
   if(r.start && t < r.start) return 'future';
   if(r.end && t > r.end) return 'past';
-  if(r.end && daysBetween(t, r.end) <= 7) return 'soon';
+  if(r.end && daysBetween(t, r.end) <= 7 && daysBetween(t, r.end) >= 0) return 'soon';
   return 'live';
 }
-const stateText = {live:'🔥 可报名', soon:'⏰ 即将截止', school:'🏫 校内报名', future:'未开始', past:'已截止', nodate:'未设置日期'};
+const stateText = {live:'🔥 报名中', soon:'⏰ 报名即将截止', school:'🏫 校内报名', future:'报名尚未开始', past:'报名已截止', nodate:'报名日期待核实'};
 
 function updateClock(){
   const d = new Date();
-  $('dNow').textContent = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  $('wNow').textContent = WEEK[d.getDay()];
-  $('tNow').textContent = d.toLocaleTimeString('zh-CN',{hour12:false});
+  $('dNow').textContent = todayStr();
+  $('wNow').textContent = new Intl.DateTimeFormat('zh-CN',{weekday:'long',timeZone:'Asia/Shanghai'}).format(d);
+  $('tNow').textContent = d.toLocaleTimeString('zh-CN',{hour12:false,timeZone:'Asia/Shanghai'});
   const live = competitions.filter(c => ['live','soon'].includes(stateOf(c))).length;
   $('cCount').textContent = live;
 }
@@ -211,9 +220,9 @@ function renderStats(){
   competitions.forEach(c => s[stateOf(c)]++);
   $('stats').innerHTML = `
     <div class="stat"><span>竞赛总数</span><b>${competitions.length}</b></div>
-    <div class="stat"><span>🔥 当前可报名</span><b style="color:var(--ok)">${s.live+s.soon}</b></div>
+    <div class="stat"><span>🔥 报名中 / 即将截止</span><b style="color:var(--ok)">${s.live+s.soon}</b></div>
     <div class="stat"><span>🏫 校内报名</span><b style="color:#5b4bb8">${s.school}</b></div>
-    <div class="stat"><span>已截止</span><b class="mut">${s.past}</b></div>`;
+    <div class="stat"><span>报名已截止</span><b class="mut">${s.past}</b></div>`;
 }
 
 function render(){
@@ -244,12 +253,13 @@ function render(){
 
   $('grid').innerHTML = list.map(c => {
     const st = stateOf(c), r = merged(c.id);
-    let dateLine = '<div class="nodate">未设置日期 — 点「管理日期」录入真实报名/截止日期</div>';
+    let dateLine = '<div class="nodate">报名日期待核实 — 可在「管理日期」中录入报名开始/截止日期</div>';
     if(r && (r.start || r.end)){
       let txt = '';
-      if(r.start && r.end) txt = `月份范围：${r.start} → ${r.end}`;
-      else if(r.start) txt = `开始：${r.start}`;
-      else txt = `截止：${r.end}`;
+      const manuallySet = dates[c.id] && (dates[c.id].start || dates[c.id].end);
+      if(r.start && r.end) txt = `${r.inferred === 'month' && !manuallySet ? '报名月份估算' : '报名时间'}：${r.start} → ${r.end}`;
+      else if(r.start) txt = `报名开始：${r.start}`;
+      else txt = `报名截止：${r.end}`;
       // 未截止的显示倒计时
       if(r.end && ['live','soon'].includes(st)){
         const left = daysBetween(todayStr(), r.end);
@@ -265,7 +275,7 @@ function render(){
     let linkLine = '';
     if(r && (r.regUrl || r.website)){
       linkLine = '<div class="links">';
-      if(r.regUrl) linkLine += `<a class="reg" href="${escapeHtml(r.regUrl)}" target="_blank" rel="noopener">立即报名 ↗</a>`;
+      if(r.regUrl && st !== 'past') linkLine += `<a class="reg" href="${escapeHtml(r.regUrl)}" target="_blank" rel="noopener">立即报名 ↗</a>`;
       if(r.website) linkLine += `<a href="${escapeHtml(r.website)}" target="_blank" rel="noopener">比赛官网 ↗</a>`;
       linkLine += '</div>';
     }
@@ -295,14 +305,14 @@ function openManage(){
 function renderManage(){
   const q = $('mQ').value.trim().toLowerCase();
   const list = competitions.filter(c => !q || c.name.toLowerCase().includes(q)).slice(0, 60);
-  $('mList').innerHTML = list.map(c => {
+  $('mList').innerHTML = '<p class="mut" style="font-size:12px;margin:0 0 10px">这里填写的是报名开始和截止日期，不是比赛举办日期。月份估算请以主办方通知为准。</p>' + list.map(c => {
     const r = merged(c.id);
     const src = dates[c.id] ? '个人覆盖' : (publicDates[c.id] ? '公共日期' : '未设置');
     return `<div class="item" style="margin-bottom:10px">
       <h3 style="font-size:13px">${escapeHtml(c.name)} <span class="mut" style="font-size:11px;font-weight:400">（${src}）</span></h3>
       <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-        <input type="date" value="${r.start||''}" data-id="${c.id}" data-k="start" title="开始日期">
-        <input type="date" value="${r.end||''}" data-id="${c.id}" data-k="end" title="截止日期">
+        <input type="date" value="${r.start||''}" data-id="${c.id}" data-k="start" title="报名开始日期">
+        <input type="date" value="${r.end||''}" data-id="${c.id}" data-k="end" title="报名截止日期">
       </div>
     </div>`;
   }).join('') || '<div class="mut">没有匹配的比赛</div>';
