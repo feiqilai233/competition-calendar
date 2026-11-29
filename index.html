@@ -64,6 +64,12 @@ input:focus,select:focus{outline:2px solid #c9d8ff;border-color:var(--brand)}
 .verified{font-size:12px;color:#3a5a8c;background:#f4f8ff;border-left:3px solid var(--brand);
   padding:7px 10px;margin-top:8px;border-radius:0 6px 6px 0;line-height:1.5}
 .nodate{color:#a0a8b5;font-size:12px;margin-top:8px}
+.activity-section{margin:38px 0 10px;padding-top:24px;border-top:1px solid var(--line)}
+.activity-section h2{font-size:21px;margin-bottom:4px}
+.activity-intro{font-size:13px;color:var(--sub);margin-bottom:14px}
+.activity-schedule{font-size:12px;line-height:1.7;color:var(--ink);margin-top:8px;padding-left:18px}
+.activity-note{font-size:12px;color:#8a5b00;background:#fff8e6;border-radius:6px;padding:8px 10px;margin-top:8px}
+.activity-type{background:var(--brand)}
 .empty{text-align:center;color:var(--sub);padding:50px 20px;background:#fff;border-radius:12px;border:1px solid var(--line)}
 .dialog{position:fixed;inset:0;background:rgba(15,25,45,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
 .dialog.show{display:flex}
@@ -123,6 +129,25 @@ code{background:#f0f3f9;padding:1px 5px;border-radius:4px;font-size:12px}
   <div class="stats" id="stats"></div>
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty" style="display:none">没有符合条件的竞赛。试试换个筛选条件，或为比赛录入日期。</div>
+
+  <section class="activity-section" id="activitySection">
+    <h2>广软校园活动</h2>
+    <p class="activity-intro">按发布来源、活动类型和时间筛选。推文内容由人工整理，报名与举办阶段分别显示。</p>
+    <div class="toolbar">
+      <select id="activitySourceFilter" aria-label="按发布来源筛选">
+        <option value="">全部来源</option><option value="school">学校</option><option value="department">职能部门</option><option value="college">学院</option><option value="student-org">学生组织</option>
+      </select>
+      <select id="activityTypeFilter" aria-label="按活动类型筛选">
+        <option value="">全部活动类型</option><option>学科竞赛</option><option>讲座培训</option><option>志愿公益</option><option>文体活动</option><option>就业创业</option><option>其他</option>
+      </select>
+      <select id="activityStatusFilter" aria-label="按活动状态筛选">
+        <option value="">全部时间状态</option><option value="registration-open">报名中</option><option value="registration-today">截止今天</option><option value="registration-ended">报名已截止</option><option value="event-upcoming">活动尚未开始</option><option value="event-live">活动周期进行中</option><option value="event-ended">活动已结束</option>
+      </select>
+      <input id="activityQ" type="search" placeholder="搜索活动 / 发布单位…" style="flex:1;min-width:190px">
+    </div>
+    <div class="grid" id="activityGrid"></div>
+    <div class="empty" id="activityEmpty" style="display:none">当前筛选下没有活动。可以换筛选条件，或等待公众号发布新推文。</div>
+  </section>
 </div>
 
 <div class="dialog" id="dlg">
@@ -144,8 +169,10 @@ code{background:#f0f3f9;padding:1px 5px;border-radius:4px;font-size:12px}
 <script>
 const DATA_URL = 'data/competitions.json';
 const PUBLIC_URL = 'data/dates.json';
+const ACTIVITIES_URL = 'data/activities.json';
 const LS_KEY = 'gzstc_dates_v1';
 let competitions = [];
+let activities = [];
 let dates = {};
 let publicDates = {};
 let filter = 'all';
@@ -294,6 +321,52 @@ function render(){
   renderStats(); updateClock();
 }
 
+function getActivityPhase(activity){
+  const today = todayStr();
+  if(today < activity.eventStart) return 'event-upcoming';
+  if(today > activity.eventEnd) return 'event-ended';
+  return 'event-live';
+}
+function getActivityRegistration(activity){
+  if(!activity.registrationEnd) return 'registration-unknown';
+  const today = todayStr();
+  if(today < activity.registrationEnd) return 'registration-open';
+  if(today === activity.registrationEnd) return 'registration-today';
+  return 'registration-ended';
+}
+function renderActivities(){
+  const source = $('activitySourceFilter').value;
+  const type = $('activityTypeFilter').value;
+  const status = $('activityStatusFilter').value;
+  const q = $('activityQ').value.trim().toLowerCase();
+  const list = activities.filter(a => {
+    if(source && a.sourceTier !== source) return false;
+    if(type && a.type !== type) return false;
+    if(status && status !== getActivityPhase(a) && status !== getActivityRegistration(a)) return false;
+    if(q && ![a.title,a.sourceName,a.sourceAccount,a.organizer,a.summary].join(' ').toLowerCase().includes(q)) return false;
+    return true;
+  }).sort((a,b) => a.eventStart.localeCompare(b.eventStart));
+
+  $('activityGrid').innerHTML = list.map(a => {
+    const phase = getActivityPhase(a);
+    const registration = getActivityRegistration(a);
+    const phaseText = { 'event-upcoming':'活动尚未开始', 'event-live':'活动周期进行中', 'event-ended':'活动已结束' }[phase];
+    const registrationText = { 'registration-open':`报名中 · 截止 ${a.registrationEnd}`, 'registration-today':`截止今天 · ${a.registrationEnd}`, 'registration-ended':`报名已截止 · ${a.registrationEnd}`, 'registration-unknown':'报名日期待核实' }[registration];
+    const schedule = (a.schedule || []).map(item => `<li><b>${escapeHtml(item.date)}${item.time ? ' ' + escapeHtml(item.time) : ''}</b>：${escapeHtml(item.title)}</li>`).join('');
+    return `<article class="item">
+      <div class="badges"><span class="state ${phase === 'event-live' ? 'live' : ''}">${phaseText}</span><span class="state ${registration === 'registration-open' ? 'live' : registration === 'registration-today' ? 'soon' : ''}">${registrationText}</span><span class="badge activity-type">${escapeHtml(a.type)}</span></div>
+      <h3>${escapeHtml(a.title)}</h3>
+      <div class="host">来源：${escapeHtml(a.sourceName)} · ${escapeHtml(a.sourceAccount)}</div>
+      <div class="host">主办：${escapeHtml(a.organizer)}${a.audience ? ' · ' + escapeHtml(a.audience) : ''}</div>
+      ${a.summary ? `<p class="host">${escapeHtml(a.summary)}</p>` : ''}
+      ${schedule ? `<ul class="activity-schedule">${schedule}</ul>` : ''}
+      ${a.registrationNote ? `<div class="activity-note">${escapeHtml(a.registrationNote)}</div>` : ''}
+      <div class="links"><a href="${escapeHtml(a.articleUrl)}" target="_blank" rel="noopener">查看公众号推文 ↗</a></div>
+    </article>`;
+  }).join('');
+  $('activityEmpty').style.display = list.length ? 'none' : 'block';
+}
+
 function escapeHtml(s){
   return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 }
@@ -346,8 +419,13 @@ async function init(){
     $('grid').innerHTML = '<div class="empty">数据加载失败。请通过本地服务器打开本页（不要直接双击 HTML 文件），或检查 data/competitions.json 是否存在。</div>';
     return;
   }
+  try{
+    const res = await fetch(ACTIVITIES_URL);
+    if(res.ok) activities = await res.json();
+  }catch(e){ activities = []; }
   $('totalTop').textContent = competitions.length;
   render();
+  renderActivities();
 }
 
 $('q').addEventListener('input', render);
@@ -372,6 +450,10 @@ $('fileInput').addEventListener('change', async e => {
   }catch(err){ alert('导入失败：文件格式不正确'); }
   e.target.value = '';
 });
+$('activitySourceFilter').addEventListener('change', renderActivities);
+$('activityTypeFilter').addEventListener('change', renderActivities);
+$('activityStatusFilter').addEventListener('change', renderActivities);
+$('activityQ').addEventListener('input', renderActivities);
 
 setInterval(updateClock, 1000);
 init();

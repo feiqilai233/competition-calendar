@@ -1,0 +1,24 @@
+[
+  {
+    "id": "qiaodu-ip-elite-cup-2026",
+    "title": "2026年“侨都IP菁英杯”江门市高校专利信息检索分析利用技能大赛",
+    "sourceTier": "college",
+    "sourceName": "学院",
+    "sourceAccount": "经管青语",
+    "type": "学科竞赛",
+    "organizer": "江门市知识产权保护中心",
+    "audience": "校内自由组队，每队2人；由学校指导老师统一报名",
+    "summary": "面向高校学生的专利信息检索与分析比赛，包含线上初赛、实务培训和线下决赛。",
+    "articleUrl": "https://mp.weixin.qq.com/s/zTYKsNXCX8nx-hl810RBbg",
+    "registrationEnd": "2026-11-29",
+    "registrationNote": "推文一处写“11月29日报名截止”，另一处写“11月29日之前”交名单，未注明具体时刻；请向校内指导老师核实。学校汇总后于11月30日统一提交。",
+    "eventStart": "2026-12-02",
+    "eventEnd": "2026-12-19",
+    "schedule": [
+      {"date": "2026-12-02", "title": "专利信息检索与分析基础培训"},
+      {"date": "2026-12-05", "time": "15:00—17:00", "title": "线上初赛"},
+      {"date": "2026-12-09", "title": "实务培训并公布决赛路演题目"},
+      {"date": "2026-12-19", "title": "线下决赛与颁奖"}
+    ]
+  }
+]
