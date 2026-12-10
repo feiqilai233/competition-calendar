@@ -38,9 +38,9 @@ input:focus,select:focus{outline:2px solid #c9d8ff;border-color:var(--brand)}
 .stat{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .stat b{display:block;font-size:22px;margin-top:3px}
 .stat span{font-size:12px;color:var(--sub)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
 .item{background:var(--card);border:1px solid var(--line);border-left-width:5px;border-radius:12px;
-  padding:15px 16px;box-shadow:0 1px 3px rgba(20,40,80,.04);position:relative}
+  padding:15px 16px;box-shadow:0 1px 3px rgba(20,40,80,.04);position:relative;min-width:0;overflow-wrap:anywhere}
 .star-btn{position:absolute;top:10px;right:12px;font-size:20px;line-height:1;cursor:pointer;
   background:none;border:none;padding:2px 4px;color:#c9cfd8;transition:transform .12s,color .12s}
 .star-btn:hover{transform:scale(1.18);color:#f5c518}
@@ -67,22 +67,47 @@ input:focus,select:focus{outline:2px solid #c9d8ff;border-color:var(--brand)}
 .state.past,.state.nodate,.state.school{background:var(--grey)}
 .host{font-size:12px;color:var(--sub);margin-top:8px;line-height:1.5}
 .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.links a{font-size:12px;padding:4px 10px;border-radius:6px;text-decoration:none;border:1px solid var(--brand);color:var(--brand)}
+.links a,.links button{background:#fff;cursor:pointer;font-size:12px;padding:4px 10px;border-radius:6px;text-decoration:none;border:1px solid var(--brand);color:var(--brand)}
+.links [data-del]{color:#b43434;border-color:#bc5050}
 .links a.reg{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
 .dates{font-size:12px;color:var(--ink);margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
 .countdown{display:inline-block;background:#fff1de;color:#a25c00;font-weight:700;font-size:12px;
-  padding:2px 8px;border-radius:6px;margin-left:6px}
+  padding:2px 8px;border-radius:6px;margin-top:6px}
 .verified{font-size:12px;color:#3a5a8c;background:#f4f8ff;border-left:3px solid var(--brand);
   padding:7px 10px;margin-top:8px;border-radius:0 6px 6px 0;line-height:1.5}
 .nodate{color:#a0a8b5;font-size:12px;margin-top:8px}
 .empty{text-align:center;color:var(--sub);padding:50px 20px;background:#fff;border-radius:12px;border:1px solid var(--line)}
 .dialog{position:fixed;inset:0;background:rgba(15,25,45,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
 .dialog.show{display:flex}
-.panel{background:#fff;border-radius:14px;padding:22px;max-width:560px;width:100%;max-height:88vh;overflow:auto}
+.panel{background:#fff;border-radius:14px;padding:22px;max-width:560px;width:100%;max-height:88vh;max-height:88dvh;min-width:0;overflow:auto;overflow-wrap:anywhere}
 .panel h2{font-size:18px;margin-bottom:14px}
+#addDlg .panel{display:flex;flex-direction:column;overflow:hidden}
+#addDlg .form-body{min-height:0;overflow:auto;padding:2px}
+#addDlg .actions{flex:none;margin-top:12px}
 .form-row{margin-bottom:12px}
 .form-row label{display:block;font-size:12px;color:var(--sub);margin-bottom:4px}
-.form-row input{width:100%}
+.form-row input,.form-row textarea{width:100%;min-width:0}
+.form-row textarea{padding:9px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;resize:vertical}
+.inline-fields,.date-fields{display:flex;gap:8px;flex-wrap:wrap}
+.inline-fields input{flex:1 1 170px;width:auto}
+.date-fields label{display:block;flex:1 1 130px;min-width:0;font-size:12px;color:var(--sub)}
+.date-fields input{display:block;width:100%;min-width:0}
+.form-row .opt-in{display:flex;gap:6px;align-items:center;margin:7px 0 0}
+.opt-in input{width:auto}
+.hint,.form-status{color:var(--sub);font-size:13px;overflow-wrap:anywhere}
+.form-status{margin:7px 0}
+.form-status:empty{display:none}
+.manage-card{border-left-width:1px;margin:0 2px 9px}
+.manage-card h3{font-size:13px}
+.nodate,.state.nodate{color:#58657a}
+.state.nodate{background:#e5eaf2}
+@media(max-width:400px){
+  .wrap{padding:0 14px}
+  .clock{gap:10px 16px}
+  .dialog{padding:12px}
+  .panel{padding:15px}
+  .toolbar input[type=search]{flex-basis:100%;min-width:0}
+}
 .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
 footer{text-align:center;color:var(--sub);font-size:12px;padding:34px 0 26px}
 .mut{color:#a0a8b5}
@@ -112,7 +137,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:34px 0 26px}
   </div>
 
   <div class="toolbar">
-    <input id="q" type="search" placeholder="搜索比赛名称 / 主办方…" style="flex:1;min-width:200px">
+    <input id="q" type="search" placeholder="搜索比赛名称 / 主办方…" style="flex:1 1 200px">
     <select id="lv">
       <option value="">全部级别</option>
       <option value="A+">A+ 级</option><option value="A">A 级</option>
@@ -123,54 +148,60 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:34px 0 26px}
   </div>
 
   <div class="tabs" id="tabs">
-    <div class="tab on" data-f="all">全部</div>
-    <div class="tab" data-f="live">🟢 可报名</div>
-    <div class="tab" data-f="soon">🟠 即将截止</div>
-    <div class="tab" data-f="future">🔴 未开放</div>
-    <div class="tab" data-f="past">已截止</div>
-    <div class="tab" data-f="star">⭐ 星标收藏</div>
-    <div class="tab" data-f="manual">✏️ 手动添加</div>
+    <button type="button" class="tab on" data-f="all" aria-pressed="true">全部</button>
+    <button type="button" class="tab" data-f="live" aria-pressed="false">🟢 可报名</button>
+    <button type="button" class="tab" data-f="soon" aria-pressed="false">🟠 即将截止</button>
+    <button type="button" class="tab" data-f="future" aria-pressed="false">🔴 未开放</button>
+    <button type="button" class="tab" data-f="past" aria-pressed="false">已截止</button>
+    <button type="button" class="tab" data-f="star" aria-pressed="false">⭐ 星标收藏</button>
+    <button type="button" class="tab" data-f="manual" aria-pressed="false">✏️ 手动添加</button>
   </div>
 
   <div class="stats" id="stats"></div>
+  <p class="form-status" id="storageStatus" role="status"></p>
   <div class="grid" id="grid"></div>
-  <div class="empty" id="empty" style="display:none">没有符合条件的竞赛。</div>
+  <div class="empty" id="empty" hidden><span id="emptyMessage" role="status"></span>
+    <button type="button" class="btn ghost" id="resetFilters" hidden>清除搜索和级别</button>
+  </div>
 </div>
 
 <div class="dialog" id="dlg">
-  <div class="panel">
-    <h2>管理比赛日期</h2>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="manageTitle">
+    <h2 id="manageTitle">管理比赛日期</h2>
     <div class="form-row"><label>搜索比赛（填写报名起止日期，覆盖公共数据）</label><input id="mQ" placeholder="输入比赛名称关键词"></div>
+    <p class="form-status" id="manageStatus" role="status"></p>
     <div id="mList" style="max-height:52vh;overflow:auto"></div>
     <div class="actions"><button class="btn ghost" id="mClose">关闭</button></div>
   </div>
 </div>
 
 <div class="dialog" id="addDlg">
-  <div class="panel">
-    <h2>添加校外活动</h2>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+    <h2 id="addTitle">添加校外活动</h2>
+    <div class="form-body">
     <div class="form-row">
-      <label>活动链接（老师给的网址）</label>
-      <div style="display:flex;gap:8px">
-        <input id="aUrl" placeholder="https://..." style="flex:1">
-        <button class="btn ghost" id="aFetch" style="white-space:nowrap">⚡ 自动解析</button>
+      <label for="aText">活动通知正文（可选）</label>
+      <textarea id="aText" rows="3" placeholder="粘贴通知后从正文提取，也可以直接填写下面的字段"></textarea>
+      <button type="button" class="btn" id="aParseText">从正文提取</button>
+    </div>
+    <div class="form-row"><label for="aTitle">活动名称 *</label><input id="aTitle" placeholder="例：2026 某某杯大赛"></div>
+    <div class="form-row date-fields">
+      <label for="aStart">报名开始<input id="aStart" type="date"></label>
+      <label for="aEnd">报名截止<input id="aEnd" type="date"></label>
+    </div>
+    <div class="form-row"><label for="aPlace">报名 / 举办地点</label><input id="aPlace" placeholder="例：图书馆206报告厅"></div>
+    <div class="form-row"><label for="aHost">主办方（可选）</label><input id="aHost" placeholder="主办单位"></div>
+    <div class="form-row"><label for="aNote">备注（可选）</label><input id="aNote" placeholder="如：需学校统一报名"></div>
+    <div class="form-row">
+      <label for="aUrl">活动链接（可选）</label>
+      <div class="inline-fields">
+        <input id="aUrl" type="url" placeholder="https://…">
+        <button type="button" class="btn ghost" id="aFetch">从链接提取</button>
       </div>
-      <div id="aStatus" style="font-size:12px;color:var(--sub);margin-top:5px;min-height:16px"></div>
-      <div id="aHelperHint" style="font-size:11px;color:#a25c00;margin-top:3px">提示：首次使用请先双击项目文件夹里的「启动抓取助手.bat」，保持窗口开着，自动解析才可用。</div>
+      <label class="opt-in"><input type="checkbox" id="aHelper">网页读不到时，尝试已启动的本地助手</label>
     </div>
-    <div class="form-row">
-      <label>或粘贴活动通知正文（链接读不到时，复制正文后点「提取」）</label>
-      <textarea id="aText" rows="3" placeholder="把老师发的通知文字整段粘贴到这里…" style="width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:13px"></textarea>
-      <button class="btn ghost" id="aParseText" style="margin-top:6px;font-size:12px;padding:5px 10px">🔍 从正文提取</button>
+    <p class="form-status" id="aStatus" role="status"></p>
     </div>
-    <div class="form-row"><label>活动名称 *</label><input id="aTitle" placeholder="例：2026 某某杯大赛"></div>
-    <div class="form-row" style="display:flex;gap:10px">
-      <div style="flex:1"><label>报名开始</label><input id="aStart" type="date"></div>
-      <div style="flex:1"><label>报名截止</label><input id="aEnd" type="date"></div>
-    </div>
-    <div class="form-row"><label>报名 / 举办地点</label><input id="aPlace" placeholder="自动提取或手填，如：图书馆206报告厅"></div>
-    <div class="form-row"><label>主办方（可选）</label><input id="aHost" placeholder="主办单位"></div>
-    <div class="form-row"><label>备注（可选）</label><input id="aNote" placeholder="如：需学校统一报名"></div>
     <div class="actions">
       <button class="btn ghost" id="aCancel">取消</button>
       <button class="btn" id="aSave">保存活动</button>
@@ -5128,458 +5159,639 @@ const KNOWN_EVENTS = [
     start:'', end:'', place:'线上',
     note:'该推文为图片型正文，静态抓取读不到文字，且未查到公开确切截止日。请打开原文确认时间后手动填写。奖品含 iPhone Duo。' }
 ];
-const LS_KEY = 'gzstc_dates_v1';
-const ACT_KEY = 'gzstc_custom_activities_v1';
-let competitions = INLINE_COMPETITIONS;
-let publicDates = INLINE_PUBLIC_DATES;
-let dates = {};
-let customActivities = [];
-let editingActId = null;
-let filter = 'all';
+const DATE_FIELDS=['start','end'];
+const SHANGHAI='Asia/Shanghai';
+const shanghaiDate=new Intl.DateTimeFormat('en-CA',{timeZone:SHANGHAI,year:'numeric',month:'2-digit',day:'2-digit'});
+const shanghaiWeekday=new Intl.DateTimeFormat('zh-CN',{timeZone:SHANGHAI,weekday:'long'});
+const shanghaiTime=new Intl.DateTimeFormat('zh-CN',{timeZone:SHANGHAI,hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const LS_KEY='gzstc_dates_v1', ACT_KEY='gzstc_custom_activities_v1', STAR_KEY='gzstc_starred_v1';
+const competitions=INLINE_COMPETITIONS, publicDates=INLINE_PUBLIC_DATES;
+const competitionIds=new Set(competitions.map(c=>c.id));
+const noteDates=new Map();
+let dates={}, customActivities=[], starred={};
+let editingActId=null, lookupVersion=0, filter='all', renderedDay='';
 
-const $ = id => document.getElementById(id);
-const levelName = {'A+':'A+ 级','A':'A 级','B+':'B+ 级','B':'B 级','C':'C 级'};
+const $=id=>document.getElementById(id);
+const levelName={'A+':'A+ 级','A':'A 级','B+':'B+ 级','B':'B 级','C':'C 级'};
+const stateText={live:'🟢 可报名',soon:'🟠 即将截止',future:'🔴 未开放',past:'已截止',nodate:'待核实'};
 
-function todayStr(){
-  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
-  const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));
-  return `${p.year}-${p.month}-${p.day}`;
+function todayStr(now=new Date()){
+  const p=Object.fromEntries(shanghaiDate.formatToParts(now).map(x=>[x.type,x.value]));
+  return p.year+'-'+p.month+'-'+p.day;
 }
 function daysBetween(a,b){
-  const u=v=>{const [y,m,d]=v.split('-').map(Number);return Date.UTC(y,m-1,d);};
-  return Math.round((u(b)-u(a))/86400000);
+  return Math.round((Date.parse(b)-Date.parse(a))/86400000);
 }
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
-function loadDates(){try{dates=JSON.parse(localStorage.getItem(LS_KEY)||'{}')||{};}catch(e){dates={};}}
-function saveDates(){localStorage.setItem(LS_KEY,JSON.stringify(dates));}
-function loadCustom(){try{customActivities=JSON.parse(localStorage.getItem(ACT_KEY)||'[]')||[];}catch(e){customActivities=[];}}
-function saveCustom(){try{localStorage.setItem(ACT_KEY,JSON.stringify(customActivities));return true;}catch(e){alert('本机存储失败，无法保存活动。');return false;}}
-const STAR_KEY='gzstc_starred_v1';
-let starred={};
-function loadStarred(){try{starred=JSON.parse(localStorage.getItem(STAR_KEY)||'{}')||{};}catch(e){starred={};}}
-function saveStarred(){localStorage.setItem(STAR_KEY,JSON.stringify(starred));}
-function isStarred(id){return !!starred[id];}
-function toggleStar(id){starred[id]=!starred[id];if(!starred[id])delete starred[id];saveStarred();render();}
-function merged(id){return Object.assign({},publicDates[id]||{},dates[id]||{});}
+function validDate(value){
+  if(typeof value!=='string'||!/^20\d\d-\d\d-\d\d$/.test(value)) return '';
+  const d=new Date(value+'T00:00:00Z');
+  return Number.isFinite(+d)&&d.toISOString().slice(0,10)===value?value:'';
+}
+function isoDate(year,month,day){
+  return validDate(year+'-'+month.padStart(2,'0')+'-'+day.padStart(2,'0'));
+}
+function asObject(value){return value&&typeof value==='object'&&!Array.isArray(value);}
+function asText(value){return typeof value==='string'?value:'';}
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+function externalUrl(value){
+  try{
+    const u=new URL(asText(value).trim());
+    return /^https?:$/.test(u.protocol)&&!u.username&&!u.password?u.href:'';
+  }catch{return '';}
+}
+function activityUrlKey(value){
+  const url=externalUrl(value);
+  if(!url) return '';
+  const u=new URL(url);
+  if(!/^#!?\//.test(u.hash)) u.hash='';
+  for(const key of [...u.searchParams.keys()]) if(/^utm_/i.test(key)) u.searchParams.delete(key);
+  u.searchParams.sort();
+  return u.origin+u.pathname.replace(/\/+$/,'')+u.search+u.hash;
+}
 
-// 从核实说明里尽力提取真实报名日期（如「报名时间为5月30日至6月30日」「8月10日开放，9月25日截止」）
-function realDatesFromNote(note){
-  const text=String(note||'').replace(/^\s*\[[^\]]+\]\s*/,'');
-  const registration=/报名|提交|开放|截止|截至|启动|征集|申报|报送|投稿|注册/;
-  if(!registration.test(text)) return null;
-
-  const yearPattern=/(20\d{2})\s*年/g;
-  let year=(text.match(yearPattern)||[])[0]?.slice(0,4)||todayStr().slice(0,4);
-  const dates=[];
-  let range, registrationRange, revisedEnd;
-  let publication, explicitStart, explicitEnd, firstEnd;
-
-  for(const match of text.matchAll(/[^。；;，,]+/g)){
-    const clause=match[0].trim();
-    const found=[...clause.matchAll(/(?:(20\d{2})\s*年\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日/g)];
-    if(!found.length){
-      const years=clause.match(yearPattern);
-      if(years) year=years.at(-1).slice(0,4);
-      continue;
-    }
-    const values=found.map(date=>{
-      const preceding=clause.slice(0,date.index).match(yearPattern);
-      year=date[1]||preceding?.at(-1)?.slice(0,4)||year;
-      const month=Number(date[2]), day=Number(date[3]);
-      if(month<1||month>12||day<1||day>new Date(Date.UTC(Number(year),month,0)).getUTCDate()) return null;
-      return {
-        label:year+'年'+month+'月'+day+'日',
-        key:Number(year)*10000+month*100+day,
-        index:date.index,
-        endIndex:date.index+date[0].length
-      };
-    }).filter(Boolean);
-    if(!values.length) continue;
-
-    const first=values[0], last=values.at(-1);
-    const prefix=clause.slice(0,first.index);
-    const suffix=clause.slice(last.endIndex);
-    // “截至某日仍开放”记录的是查询时点，不是报名截止日。
-    if(/^(?:截至|截止到|截止至|截止)/.test(clause)&&/仍|尚|已|均|目前|当前|未|没有/.test(suffix)) continue;
-    if(/^(?:原定|原截止|原报名截止|第一轮原写)/.test(clause)) continue;
-    if(/^(?:决赛|复赛|评审|颁奖|随后)/.test(clause)&&!registration.test(clause)) continue;
-
-    const between=clause.slice(first.endIndex,last.index);
-    const isRange=values.length===2&&/^\s*(?:\d{1,2}(?::\d{2}|时(?:\d{1,2}分)?)\s*)?(?:至|到|—+|–|[-~～－])\s*$/.test(between);
-    const release=/^(?:\s*(?:正式|对外))?\s*(?:发布|公布)/.test(suffix)&&!isRange;
-    if(release){
-      publication=first;
-      continue;
-    }
-    if(isRange&&last.key>=first.key){
-      range||=[first,last];
-      if(/报名|注册/.test(clause)) registrationRange||=[first,last];
-    }
-    if(/延长至|延期至|延至|推迟至|延长到|延期到/.test(prefix)) revisedEnd=last;
-    if(/开始报名|启动报名|起报名|开放报名|起开放|日起|开始|开放|启动/.test(clause)&&
-       !/尚未|未开放|不开|不开设/.test(clause)) explicitStart||=first;
-    if(!isRange&&/最终.{0,6}(?:截至|截止)|最终报名/.test(clause)) explicitEnd=last;
-    if(!isRange&&/截止|截至|关闭|日前|日之前|日[0-9:：时]+前/.test(clause)) firstEnd||=last;
-    dates.push(...values);
+function readStorage(key,fallback){
+  try{return JSON.parse(localStorage.getItem(key))??fallback;}
+  catch{return fallback;}
+}
+function writeStorage(key,value){
+  try{localStorage.setItem(key,JSON.stringify(value));return true;}
+  catch{return false;}
+}
+function storageError(){
+  $('storageStatus').textContent='浏览器无法保存改动。请检查存储权限或空间后重试。';
+}
+function loadDates(){
+  const saved=readStorage(LS_KEY,{});
+  if(!asObject(saved)) return;
+  for(const [id,record] of Object.entries(saved)){
+    if(!competitionIds.has(id)||!asObject(record)) continue;
+    const bounds=Object.fromEntries(DATE_FIELDS.map(k=>[k,validDate(record[k])]).filter(([,v])=>v));
+    if(Object.keys(bounds).length) dates[id]=bounds;
   }
-  const unique=[...new Map(dates.map(date=>[date.key,date])).values()];
-  if(!unique.length) return null;
-  const best=registrationRange||range;
-  const start=registrationRange?.[0]||
-    (/(?:从|自)发布日/.test(text)?publication:null)||explicitStart||best?.[0]||unique[0];
-  const end=revisedEnd||explicitEnd||best?.[1]||firstEnd||unique.at(-1);
-  if(end.key>start.key) return start.label+' 至 '+end.label;
-  return start.label+'起（详见核实说明）';
+}
+function loadCustom(){
+  const saved=readStorage(ACT_KEY,[]);
+  if(!Array.isArray(saved)) return;
+  const ids=new Set(competitionIds);
+  for(const c of saved){
+    if(!asObject(c)||typeof c.id!=='string'||!c.id.trim()||ids.has(c.id)) continue;
+    const url=externalUrl(c.url);
+    // 兼容旧版自动添加时没有写入名称的记录。
+    const name=asText(c.name).trim()||(url?KNOWN_EVENTS.find(k=>k.match.test(url))?.name||new URL(url).hostname:'');
+    if(!name) continue;
+    ids.add(c.id);
+    customActivities.push({
+      id:c.id,_custom:true,name,url,level:'C',
+      start:validDate(c.start),end:validDate(c.end),
+      host:asText(c.host),place:asText(c.place),note:asText(c.note)
+    });
+  }
+}
+function loadStarred(){
+  const saved=readStorage(STAR_KEY,{});
+  if(!asObject(saved)) return;
+  const ids=new Set(allItems().map(c=>c.id));
+  starred=Object.fromEntries(Object.entries(saved).filter(([id,value])=>ids.has(id)&&value===true));
+  if(Object.keys(saved).length!==Object.keys(starred).length) writeStorage(STAR_KEY,starred);
+}
+function isStarred(id){return Object.hasOwn(starred,id)&&starred[id]===true;}
+function toggleStar(id){
+  const next={...starred};
+  if(isStarred(id)) delete next[id];
+  else next[id]=true;
+  if(!writeStorage(STAR_KEY,next)){storageError();return;}
+  starred=next;
+  $('storageStatus').textContent='';
+  render();
+  [...$('grid').querySelectorAll('[data-star]')].find(b=>b.dataset.star===id)?.focus({preventScroll:true});
 }
 
-// 自定义活动的日期直接取自活动自身字段，不是从 dates 里取
-function recordOf(c){
-  if(c._custom) return {start:c.start||'',end:c.end||'',place:c.place||'',note:c.note||'',website:c.url||'',regUrl:c.url||''};
-  return merged(c.id);
+function withoutNoteTag(note){return asText(note).replace(/^\s*\[[^\]]+\]\s*/,'');}
+
+// 报名区间仅取通知中有报名语义的日期，按出现顺序继承年份。
+function registrationDates(raw,defaultYear,strict=false){
+  const registration=/报名|注册|申报|报送|投稿|征集|参赛登记/;
+  const closedWording=/报名(?:窗口|通道|系统)?(?:现|都|均|已经|已|现已)(?:截止|结束|关闭|停止)|(?:目前|当前|现已)(?:报名)?(?:全部|均)?(?:已)?(?:结束|关闭)/;
+  const source=withoutNoteTag(raw).replace(/老师赛事库[^。]*快照[^。]*。/g,'');
+  const dateToken=/(?:(20\d{2})\s*年\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日|(?<![\d])(?:(20\d{2})\s*[-/.]\s*)?(\d{1,2})\s*[-/.]\s*(\d{1,2})(?!\d)/g;
+  const time='(?:[0-9]{1,2}(?::[0-9]{2}(?::[0-9]{2})?|时(?:[0-9]{1,2}分)?))?';
+  const connector=new RegExp('^\\s*'+time+'\\s*(?:至|到|—+|–|~|～|－|-)\\s*$');
+  const timing=new RegExp('^\\s*'+time+'\\s*');
+  const ranges=[], openings=[], deadlines=[];
+  let year=defaultYear, published='', revised='', finalEnd='', previousLabel='', closed=false;
+  for(const line of source.split(/[。；;，,、\n！？!?]+/)){
+    const clause=line.trim();
+    if(!clause) continue;
+    const label=previousLabel;
+    const labelled=registration.test(clause)||registration.test(label);
+    previousLabel=registration.test(clause)&&/[:：]$/.test(clause)?clause:'';
+    const tokens=[...clause.matchAll(dateToken)].map(m=>{
+      const prefix=clause.slice(0,m.index);
+      const years=[...prefix.matchAll(/(20\d{2})\s*年/g)];
+      year=m[1]||m[4]||years.at(-1)?.[1]||year;
+      return {iso:isoDate(year,m[2]||m[5],m[3]||m[6]),index:m.index,end:m.index+m[0].length};
+    }).filter(d=>d.iso);
+    if(!tokens.length){
+      year=clause.match(/(20\d{2})\s*年/)?.[1]||year;
+      if(closedWording.test(clause)&&!/(?:未|尚未|还未|并未|未到|尚无|不代表).{0,9}(?:结束|关闭|截止)/.test(clause)) closed=true;
+      continue;
+    }
+    const first=tokens[0], last=tokens.at(-1);
+    const before=clause.slice(0,first.index), after=clause.slice(last.end).replace(timing,'');
+    if(/^(?:截至|截止到|截止至|截止)\s*$/.test(before)&&/仍|尚|已|均|目前|当前|未|没有/.test(after)){
+      if(closedWording.test(after)) closed=true;
+      continue;
+    }
+    if(/原(?:定|截止|报名截止)|第一轮原写/.test(before)) continue;
+    if(/(?:截止|报名).{0,10}(?:延长|延至|延到|延期|延后|推迟)/.test(before)){
+      revised=last.iso;
+      continue;
+    }
+    if(/(?:延长|延期|延后|推迟)(?:至|到)$/.test(before)&&labelled){
+      revised=last.iso;
+      continue;
+    }
+    if(/^(?:正式|对外)?(?:发布|公布)/.test(after)&&tokens.length===1){
+      published=first.iso;
+      continue;
+    }
+    // 无报名语义的比赛、颁奖与作品节点不参与报名区间。
+    if(!labelled&&/(?:初赛|复赛|决赛|评审|公示|颁奖|作品|展示|答辩|方案)/.test(clause)) continue;
+    if(/不(?:属于|计入|是|包含)|仅(?:供|面向)?(?:已|晋级)|均排除/.test(clause)) continue;
+    if(!strict||labelled){
+      for(let i=0;i<tokens.length-1;i++){
+        const a=tokens[i], b=tokens[i+1];
+        if(connector.test(clause.slice(a.end,b.index))&&a.iso<=b.iso){
+          ranges.push({start:a.iso,end:b.iso,labelled});
+          i++;
+        }
+      }
+    }
+    for(const [i,date] of tokens.entries()){
+      const lead=(i===0?label:'')+clause.slice(tokens[i-1]?.end??0,date.index);
+      const follow=clause.slice(date.end,tokens[i+1]?.index??clause.length).replace(timing,'');
+      if(/^(?:尚未|未|不)(?:开放|开始|启动)/.test(follow)) continue;
+      const endAfter=/^(?:报名)?(?:截止|结束|关闭|前(?:完成|提交|报名)?)/.test(follow);
+      const startAfter=/^(?:报名|注册)?(?:起|开放|开始|启动)/.test(follow);
+      const endBefore=/(?:截止|截至|关闭)(?:日期|时间|日)?(?:是|为|到|至)?[：:\s]*$|(?:报名|申报).{0,6}(?:到|至)$/.test(lead);
+      const startBefore=/(?:开放|开始|启动)(?:报名)?(?:时间|日期)?(?:是|为|于)?[：:\s]*$|(?:报名|注册).{0,8}(?:自|从)$/.test(lead);
+      // 紧邻日期之后的动作优先，避免把“开放9月25日截止”当作开放日。
+      if(endAfter||(!startAfter&&endBefore)){
+        deadlines.push({iso:date.iso,labelled});
+        if(/最终.{0,9}(?:截至|截止)|最终报名/.test(lead)) finalEnd=date.iso;
+        }else if(startAfter||startBefore){
+        openings.push({iso:date.iso,labelled});
+      }
+    }
+    if(/(?:从|自)发布日/.test(clause)&&published){
+      openings.push({iso:published,labelled:true});
+    }
+  }
+  const preferred=items=>items.some(x=>x.labelled)?items.filter(x=>x.labelled):items;
+  const unique=values=>[...new Set(values)];
+  const bestRanges=preferred(ranges);
+  const startDates=unique(bestRanges.length?bestRanges.map(x=>x.start):preferred(openings).map(x=>x.iso));
+  const endDates=unique(bestRanges.length?bestRanges.map(x=>x.end):preferred(deadlines).map(x=>x.iso));
+  const start=startDates[0]||'', end=revised||finalEnd||endDates[0]||'';
+  if(startDates.length>1||(!revised&&!finalEnd&&endDates.length>1)||(start&&end&&start>end)){
+    return {start:'',end:'',ambiguous:true,closed:false};
+  }
+  return {start,end,ambiguous:false,closed};
+}
+function verifiedDateText(bounds){
+  const label=iso=>iso.replace(/-(\d\d)-(\d\d)$/,(m,month,day)=>'年'+Number(month)+'月'+Number(day)+'日');
+  if(bounds.start&&bounds.end) return label(bounds.start)+' 至 '+label(bounds.end);
+  if(bounds.end) return label(bounds.end)+' 截止';
+  return bounds.start?label(bounds.start)+' 起':'';
 }
 
-// 报名状态：截止日优先，防止过期仍显示可报名
-function stateOf(c){
-  const r=recordOf(c), t=todayStr();
-  if(r&&r.end&&t>r.end) return 'past';
-  if(r&&r.start&&t<r.start) return 'future';
-  if(!r||(!r.start&&!r.end)) return 'nodate';
-  if(r.end&&daysBetween(t,r.end)>=0&&daysBetween(t,r.end)<=7) return 'soon';
+function recordOf(c,day=todayStr()){
+  if(c._custom) return {...c,website:c.url,regUrl:c.url};
+  const source=publicDates[c.id]||{}, personal=dates[c.id]||{};
+  const estimated=source.inferred==='month';
+  const historical=/^\s*\[historic(?:al)?\]/i.test(asText(source.note));
+  let verified={};
+  if(estimated&&!historical){
+    const year=validDate(source.start)?.slice(0,4)||day.slice(0,4);
+    const key=c.id+'-'+year;
+    if(!noteDates.has(key)) noteDates.set(key,registrationDates(source.note,year,true));
+    verified=noteDates.get(key);
+  }
+  let start=personal.start||(estimated?verified.start:validDate(source.start))||'';
+  let end=personal.end||(estimated?verified.end:validDate(source.end))||'';
+  // 单项个人覆盖在与公共边界冲突时优先。
+  if(start&&end&&start>end&&!!personal.start!==!!personal.end){
+    if(personal.start) end='';
+    else start='';
+  }
+  return {
+    ...source,start,end,estimated,verified,estimateStart:validDate(source.start),estimateEnd:validDate(source.end),
+    uncertain:estimated&&!personal.start&&!personal.end,
+    historical
+  };
+}
+
+function stateOf(record,day=todayStr()){
+  const {start,end,uncertain,verified,historical}=record;
+  if(start&&end&&start>end) return 'nodate';
+  if(end&&day>end) return 'past';
+  if(start&&day<start) return 'future';
+  if(uncertain&&verified.closed&&!end) return 'past';
+  if(!start&&!end) return 'nodate';
+  // 截止日还没到、但无法确定是否已经开放时，不能报“可报名”。
+  if(uncertain&&(historical||!start||!end)) return 'nodate';
+  if(end&&daysBetween(day,end)<=7) return 'soon';
   return 'live';
 }
-const stateText={live:'🟢 可报名',soon:'🟠 即将截止',school:'🏫 校内报名',future:'🔴 未开放',past:'已截止',nodate:'日期待核实'};
-
-function updateClock(){
-  const d=new Date();
-  $('dNow').textContent=todayStr();
-  $('wNow').textContent=new Intl.DateTimeFormat('zh-CN',{weekday:'long',timeZone:'Asia/Shanghai'}).format(d);
-  $('tNow').textContent=d.toLocaleTimeString('zh-CN',{hour12:false,timeZone:'Asia/Shanghai'});
-  $('cCount').textContent=allItems().filter(c=>['live','soon'].includes(stateOf(c))).length;
-}
 function allItems(){return customActivities.concat(competitions);}
-
-function renderStats(){
-  const s={live:0,soon:0,school:0,future:0,past:0,nodate:0};
-  allItems().forEach(c=>s[stateOf(c)]++);
-  $('stats').innerHTML=`
-    <div class="stat"><span>竞赛总数</span><b>${competitions.length}</b></div>
-    <div class="stat"><span>🟢 可报名</span><b style="color:var(--green)">${s.live+s.school}</b></div>
-    <div class="stat"><span>🟠 即将截止</span><b style="color:var(--orange)">${s.soon}</b></div>
-    <div class="stat"><span>🔴 未开放</span><b style="color:var(--red)">${s.future}</b></div>
-    <div class="stat"><span>已截止</span><b class="mut">${s.past}</b></div>`;
+function updateClock(){
+  const now=new Date(), day=todayStr(now);
+  if(day!==renderedDay){render(day);return;}
+  $('dNow').textContent=day;
+  $('wNow').textContent=shanghaiWeekday.format(now);
+  $('tNow').textContent=shanghaiTime.format(now);
 }
-function render(){
-  const q=$('q').value.trim().toLowerCase(), lv=$('lv').value;
-  const list=allItems().filter(c=>{
-    const st=stateOf(c);
-    if(filter==='live'&&!['live','school'].includes(st)) return false;
-    if(filter==='soon'&&st!=='soon') return false;
-    if(filter==='future'&&st!=='future') return false;
-    if(filter==='past'&&st!=='past') return false;
+function renderStats(rows){
+  const s={live:0,soon:0,future:0,past:0,nodate:0};
+  for(const row of rows) s[row.state]++;
+  $('stats').innerHTML=[
+    ['竞赛总数',competitions.length,''],['🟢 可报名',s.live,'var(--green)'],
+    ['🟠 即将截止',s.soon,'var(--orange)'],['🔴 未开放',s.future,'var(--red)'],
+    ['已截止',s.past,'var(--sub)'],['待核实',s.nodate,'var(--sub)']
+  ].map(([label,value,color])=>'<div class="stat"><span>'+label+'</span><b style="color:'+color+'">'+value+'</b></div>').join('');
+  $('cCount').textContent=s.live+s.soon;
+}
+
+function cardLinks(record,state,custom){
+  const registration=externalUrl(record.regUrl), website=externalUrl(record.website);
+  const active=state==='live'||state==='soon';
+  const links=[];
+  const link=(url,label,main=false)=>'<a'+(main?' class="reg"':'')+' href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>';
+  if(custom){
+    if(registration||website) links.push(link(registration||website,state==='past'?'查看活动':'活动链接',active));
+  }else{
+    if(registration&&active) links.push(link(registration,'立即报名',true));
+    if(website) links.push(link(website,'比赛官网'));
+    else if(registration&&!active) links.push(link(registration,'比赛页面'));
+  }
+  return links.length?'<div class="links">'+links.join('')+'</div>':'';
+}
+
+function dateRange(start,end){
+  if(start&&end) return start+' → '+end;
+  if(start) return start+' 起';
+  return end?end+' 截止':'';
+}
+
+function renderEmpty(rows,hasMatches){
+  const el=$('empty');
+  el.hidden=hasMatches;
+  $('resetFilters').hidden=true;
+  if(hasMatches) return;
+  const message=$('emptyMessage');
+  if(filter==='star'&&!rows.some(({c})=>isStarred(c.id))){
+    message.textContent='还没有收藏。打开「全部」，点卡片右上角的星星即可收藏。';
+  }else if(filter==='manual'&&!customActivities.length){
+    message.textContent='还没有手动活动。点「添加活动」，可粘贴通知正文或直接填写活动名称。';
+  }else if($('q').value.trim()||$('lv').value){
+    message.textContent='没有符合当前条件的活动。';
+    $('resetFilters').hidden=false;
+  }else{
+    message.textContent='这个分类下暂无活动。可切换到「全部」查看。';
+  }
+}
+
+function render(day=todayStr()){
+  renderedDay=day;
+  const q=$('q').value.trim().toLowerCase(), level=$('lv').value;
+  const rows=allItems().map(c=>{
+    const record=recordOf(c,day);
+    return {c,record,state:stateOf(record,day)};
+  });
+  const results=rows.filter(({c,state})=>{
     if(filter==='star'&&!isStarred(c.id)) return false;
     if(filter==='manual'&&!c._custom) return false;
-    if(lv&&c.level!==lv) return false;
-    if(q&&!((c.name+' '+(c.host||'')).toLowerCase().includes(q))) return false;
-    return true;
+    if(!['all','star','manual'].includes(filter)&&state!==filter) return false;
+    return (!level||c.level===level)&&(!q||(c.name+' '+(c.host||'')).toLowerCase().includes(q));
   });
-  // 星标/手动置顶，再按状态与截止时间
-  const priority=c=>(isStarred(c.id)?-100000:0)+(c._custom?-10000:0);
-  const order={live:0,soon:0,school:1,future:2,nodate:3,past:4};
-  const left=c=>{const e=recordOf(c).end;if(!e)return 9999;const v=daysBetween(todayStr(),e);return v<0?9999:v;};
-  list.sort((a,b)=>(priority(a)-priority(b))||(order[stateOf(a)]-order[stateOf(b)])||(left(a)-left(b))||((a.level||'Z').localeCompare(b.level||'Z'))||((a.seq||0)-(b.seq||0)));
-  $('grid').innerHTML=list.map(c=>{
-    const st=stateOf(c), r=recordOf(c), custom=!!c._custom;
-    let dateLine='<div class="nodate">报名日期待核实 — 可在「管理日期」中录入</div>';
-    if(r&&(r.start||r.end)){
-      let txt='';
-      const est=(r.inferred==='month'&&!custom);
-      const label=est?'报名月份估算':'报名时间';
-      if(r.start&&r.end) txt=`${label}：${r.start} → ${r.end}`;
-      else if(r.start) txt=`${label}：${r.start} 起`;
-      else txt=`${label}：${r.end} 截止`;
-      if(r.end&&['live','soon'].includes(st)){const d=daysBetween(todayStr(),r.end);if(d>=0)txt+=`<span class="countdown">剩 ${d} 天</span>`;}
-      dateLine=`<div class="dates">${txt}${est?'<span class="est-note">（估算，非精确日期）</span>':''}</div>`;
+  const priority=c=>(isStarred(c.id)?-2:0)+(c._custom?-1:0);
+  const order={live:0,soon:0,future:1,nodate:2,past:3};
+  const remaining=record=>record.end&&record.end>=day?daysBetween(day,record.end):Infinity;
+  results.sort((a,b)=>priority(a.c)-priority(b.c)||order[a.state]-order[b.state]||
+    remaining(a.record)-remaining(b.record)||(a.c.level||'Z').localeCompare(b.c.level||'Z')||
+    (a.c.seq||0)-(b.c.seq||0));
+  $('grid').innerHTML=results.map(({c,record:r,state:st})=>{
+    const custom=!!c._custom, starred=isStarred(c.id);
+    const exact=dateRange(r.start,r.end);
+    const estimate=r.estimated?dateRange(r.estimateStart,r.estimateEnd):'';
+    const verified=r.verified?verifiedDateText(r.verified):'';
+    const personal=!custom&&Object.hasOwn(dates,c.id);
+    const countdown=r.end&&(st==='live'||st==='soon')?daysBetween(day,r.end):null;
+    const countdownText=countdown===null?'':countdown===0?'今天截止':'剩 '+countdown+' 天';
+    const dateLines=[];
+    if(estimate) dateLines.push('<div class="dates">报名月份估算：'+esc(estimate)+' <span class="est-note">（非精确日期）</span></div>');
+    if(exact&&(!r.estimated||personal)){
+      dateLines.push('<div class="dates">'+(personal?'个人报名时间：':'报名时间：')+esc(exact)+'</div>');
     }
-    // 核实说明里若有更精确的报名日期，单独高亮显示
-    const real=!custom?realDatesFromNote(r&&r.note):null;
-    if(real) dateLine+=`<div class="real-dates">📅 核实报名期：${esc(real)}</div>`;
-    if(r&&r.note) dateLine+=`<div class="verified">${custom?'备注':'核实说明'}：${esc(String(r.note).replace(/^\[[^\]]+\]\s*/,''))}</div>`;
-    let links='';
-    if(r&&(r.regUrl||r.website)){
-      links='<div class="links">';
-      if(r.regUrl&&st!=='past') links+=`<a class="reg" href="${esc(r.regUrl)}" target="_blank" rel="noopener">${custom?'活动链接 ↗':'立即报名 ↗'}</a>`;
-      if(r.website&&!custom) links+=`<a href="${esc(r.website)}" target="_blank" rel="noopener">比赛官网 ↗</a>`;
-      links+='</div>';
+    if(verified) dateLines.push('<div class="real-dates">📅 核实报名期：'+esc(verified)+'</div>');
+    if(countdownText) dateLines.push('<span class="countdown">'+countdownText+'</span>');
+    if(st==='nodate'){
+      dateLines.push('<div class="nodate">'+(custom?'报名日期待核实，可编辑补充。':'报名日期待核实，请查看主办方通知或在「管理日期」中补充。')+'</div>');
     }
-    let badge=custom
-      ? `<span class="badge manual">✏️ 手动</span>`
-      : `<span class="badge lv-${c.level.replace('+','\\+')}">${levelName[c.level]||c.level}</span>`;
-    const starred=isStarred(c.id);
-    if(starred) badge+=`<span class="badge star-tag">⭐ 已收藏</span>`;
-    let ops=custom?`<div class="links" style="margin-top:10px">
-        <a href="javascript:void 0" data-edit="${esc(c.id)}" style="cursor:pointer;color:var(--brand)">编辑</a>
-        <a href="javascript:void 0" data-del="${esc(c.id)}" style="cursor:pointer;color:var(--red)">删除</a>
-      </div>`:'';
-    return `<article class="item st-${st}${starred?' starred':''}">
-      <button class="star-btn${starred?' on':''}" data-star="${esc(c.id)}" title="${starred?'取消收藏':'收藏这个活动'}">${starred?'★':'☆'}</button>
-      <div class="badges">
-        ${badge}
-        <span class="state ${st}">${stateText[st]}</span>
-      </div>
-      <h3>${esc(c.name)}</h3>
-      ${c.host?`<div class="host">主办：${esc(c.host)}</div>`:''}
-      ${custom&&c.place?`<div class="host">📍 地点：${esc(c.place)}</div>`:''}
-      ${dateLine}
-      ${links}
-      ${ops}
-    </article>`;
+    if(r.note) dateLines.push('<div class="verified">'+(custom?'备注：':'核实说明：')+esc(withoutNoteTag(r.note))+'</div>');
+    let badges=custom
+      ? '<span class="badge manual">✏️ 手动</span>'
+      : '<span class="badge lv-'+esc(c.level)+'">'+esc(levelName[c.level]||c.level)+'</span>';
+    if(starred) badges+='<span class="badge star-tag">⭐ 已收藏</span>';
+    const operations=custom
+      ? '<div class="links"><button type="button" data-edit="'+esc(c.id)+'">编辑</button><button type="button" data-del="'+esc(c.id)+'">删除</button></div>'
+      : '';
+    return '<article class="item st-'+st+(starred?' starred':'')+'">'+
+      '<button type="button" class="star-btn'+(starred?' on':'')+'" data-star="'+esc(c.id)+'" aria-pressed="'+starred+'" aria-label="'+(starred?'取消收藏':'收藏这个活动')+'">'+(starred?'★':'☆')+'</button>'+
+      '<div class="badges">'+badges+'<span class="state '+st+'">'+stateText[st]+'</span></div>'+
+      '<h3>'+esc(c.name)+'</h3>'+
+      (c.host?'<div class="host">主办：'+esc(c.host)+'</div>':'')+
+      (custom&&c.place?'<div class="host">📍 地点：'+esc(c.place)+'</div>':'')+
+      dateLines.join('')+cardLinks(r,st,custom)+operations+'</article>';
   }).join('');
-  $('grid').querySelectorAll('[data-edit]').forEach(a=>a.addEventListener('click',()=>editCustom(a.dataset.edit)));
-  $('grid').querySelectorAll('[data-del]').forEach(a=>a.addEventListener('click',()=>delCustom(a.dataset.del)));
-  $('grid').querySelectorAll('[data-star]').forEach(button => {
-    button.addEventListener('click', () => toggleStar(button.dataset.star));
-  });
-  $('empty').style.display=list.length?'none':'block';
-  renderStats(); updateClock();
+  renderEmpty(rows,results.length>0);
+  renderStats(rows);
+  updateClock();
 }
 
-// —— 添加/编辑/删除自定义活动 ——
 function openAddAct(id){
-  editingActId=id||null;
-  ['aTitle','aUrl','aHost','aStart','aEnd','aPlace','aNote','aText'].forEach(k=>$(k).value='');
+  const c=customActivities.find(x=>x.id===id);
+  lookupVersion++;
+  editingActId=c?.id??null;
+  $('addTitle').textContent=c?'编辑校外活动':'添加校外活动';
+  const fields={aTitle:'name',aUrl:'url',aHost:'host',aStart:'start',aEnd:'end',aPlace:'place',aNote:'note'};
+  for(const [key,field] of Object.entries(fields)) $(key).value=c?.[field]||'';
+  $('aText').value='';
+  $('aHelper').checked=false;
+  $('aFetch').disabled=false;
   $('aStatus').textContent='';
-  if(id){const c=customActivities.find(x=>x.id===id);if(c){
-    $('aTitle').value=c.name||'';$('aUrl').value=c.url||'';$('aHost').value=c.host||'';
-    $('aStart').value=c.start||'';$('aEnd').value=c.end||'';$('aPlace').value=c.place||'';$('aNote').value=c.note||'';
-  }}
   $('addDlg').classList.add('show');
+  $('addDlg').querySelector('.form-body').scrollTop=0;
+  $(c?'aTitle':'aText').focus({preventScroll:true});
+}
+function closeAddAct(){
+  lookupVersion++;
+  editingActId=null;
+  $('addDlg').classList.remove('show');
+}
+function titleText(value){
+  return asText(value).replace(/\s+/g,' ').trim().replace(/^(?:活动名称|活动标题|标题)[：:]\s*/,'').slice(0,100);
+}
+function extractInfo(raw,url=''){
+  const input=asText(raw);
+  const markup=/<(?:html|head|body|main|article|h[1-6]|title|meta|p|div|br|span)\b/i.test(input);
+  let text=input, metadata={};
+  if(markup){
+    const template=document.createElement('template');
+    template.innerHTML=input;
+    const doc=template.content;
+    metadata={
+      title:doc.querySelector('title')?.textContent,
+      og:doc.querySelector('meta[property="og:title"],meta[name="og:title"]')?.content,
+      h1:doc.querySelector('h1')?.textContent,
+      note:doc.querySelector('meta[name="description"]')?.content
+    };
+    const body=doc.querySelector('#js_content,article,main')||doc;
+    body.querySelectorAll('head,title,meta,script,style,noscript,nav,footer,h1').forEach(node=>node.remove());
+    body.querySelectorAll('br,p,div,li,section,h2,h3').forEach(node=>node.after(document.createTextNode('\n')));
+    text=body.textContent;
+  }
+  const lines=text.split(/\r?\n/).map(line=>line.trim()).filter(Boolean);
+  const clean=line=>line.length>=4&&line.length<=85&&
+    !/^\s*(?:报名|截止|开放|时间|日程|决赛|初赛|地点|主办|承办|发布时间|来源|导航|首页|当前位置)/.test(line)&&
+    !/^(?:图片|通知公告|友情链接|活动通知|通知|更多详情)$/.test(line);
+  const keywords=/竞赛|大赛|活动|比赛|挑战杯|征集|评选|挑战|黑客松|训练营|讲座|工作坊/;
+  const bodyTitle=lines.find(line=>/^(?:活动名称|活动标题|标题)[：:]/.test(line))||
+    lines.slice(0,5).find(line=>clean(line)&&keywords.test(line)&&!/[。！？]/.test(line));
+  const short=lines.flatMap(line=>line.split(/[。！？；]/)).find(line=>clean(line)&&keywords.test(line));
+  const safe=externalUrl(url);
+  const title=[bodyTitle,metadata.title,metadata.og,metadata.h1,short,safe?new URL(safe).hostname:'']
+    .map(titleText).find(Boolean)||'';
+  const bounds=registrationDates(text,todayStr().slice(0,4));
+  const flat=text.replace(/\s+/g,' ');
+  const place=flat.match(/(?:地点[：:]?\s*|在)([\u4e00-\u9fa5A-Za-z0-9（）()·]{2,40}?(?:报告厅|会议室|教学楼|图书馆|体育馆|大礼堂|礼堂|操场|\d+室|\d+厅))/)?.[1]||'';
+  const host=flat.match(/(?:主办单位|主办|承办单位|承办)[：:]\s*([^，。；;\n]{2,35})/)?.[1]||'';
+  return {title,start:bounds.start,end:bounds.end,place,host,note:titleText(metadata.note),ambiguous:bounds.ambiguous};
 }
 
-// —— 从正文提取：标题 / 起止日期 / 地点 / 主办方 ——
-function cnDateToISO(y,m,d){return `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;}
-function extractInfo(raw){
-  const text=String(raw||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ');
-  const out={title:'',start:'',end:'',place:'',host:''};
-  // —— 日期：先找带年份的完整日期；再找 X月X日（继承最近年份）构成区间 ——
-  const fullRe=/(\d{4})\s*[年\-\/\.]\s*(\d{1,2})\s*[月\-\/\.]\s*(\d{1,2})\s*日?/g;
-  const shortRe=/(\d{1,2})\s*[月\-\/\.]\s*(\d{1,2})\s*日?/g;
-  let m, lastYear=new Date().getFullYear();
-  const hits=[];
-  while((m=fullRe.exec(text))!==null){
-    lastYear=m[1];
-    hits.push({iso:cnDateToISO(m[1],m[2],m[3]),year:m[1],raw:m[0],idx:m.index});
-  }
-  // 补抓“至8月20日”这种没写年份的
-  while((m=shortRe.exec(text))!==null){
-    const overlap=hits.some(h=>Math.abs(h.idx-m.index)<6);
-    if(!overlap) hits.push({iso:cnDateToISO(lastYear,m[1],m[2]),year:lastYear,raw:m[0],idx:m.index});
-  }
-  hits.sort((a,b)=>a.idx-b.idx);
-  if(hits.length){
-    // 优先报名/截止语义附近的日期作为起点，取其后最近日期为终点
-    const kw=/(报名|提交|申报|参赛|收集|截止|开始|起)/;
-    let picked=null;
-    for(let i=0;i<hits.length;i++){
-      const ctx=text.slice(Math.max(0,hits[i].idx-25),hits[i].idx+hits[i].raw.length+25);
-      if(kw.test(ctx)){picked=hits[i];break;}
-    }
-    if(picked){
-      const j=hits.findIndex(h=>h.idx>picked.idx+(picked.raw||'').length);
-      out.start=picked.iso;
-      out.end=(j>=0?hits[j]:picked).iso;
-    }else if(hits.length>=2){out.start=hits[0].iso;out.end=hits[1].iso;}
-    else{out.end=hits[0].iso;}
-  }
-  // —— 地点：贪婪抓到楼/厅/室/馆/场，允许中间数字与“国际/报告”等 ——
-  const pm=text.match(/(?:在|地点[:：]?\s*)([\u4e00-\u9fa5A-Za-z0-9（）()·]{2,40}?(?:报告厅|会议室|教学楼|图书馆|体育馆|大礼堂|礼堂|操场|\d+室|\d+厅|楼|厅|室|馆|场))/);
-  if(pm)out.place=pm[1];
-  if(!out.place){
-    const pm2=text.match(/([\u4e00-\u9fa5]{0,10}(?:报告厅|会议室|体育馆|大礼堂|教学楼)[\u4e00-\u9fa5A-Za-z0-9]{0,15})/);
-    if(pm2)out.place=pm2[1];
-  }
-  // —— 主办方：优先“主办/承办：X”或落款单位；排除标题开头“关于…” ——
-  const hostLabel=text.match(/(?:主办|承办|主办单位|团委|学生会)[:：]?\s*([\u4e00-\u9fa5A-Za-z0-9]{2,24}(?:委员会|团委|学生会|协会|学院|学校|办公室|宣传部|团委))/);
-  if(hostLabel)out.host=hostLabel[1];
-  else{
-    const all=text.match(/([\u4e00-\u9fa5A-Za-z0-9]{2,20}(?:委员会|学生会|协会|学院|学校|办公室|宣传部))/g)||[];
-    const clean=all.filter(s=>!/^关于/.test(s)&&!/^广州软件学院第十五届/.test(s));
-    if(clean.length)out.host=clean[clean.length-1];
-  }
-  // —— 标题：优先 <h1>/正文首行，去掉“关于…”前缀与导航词 ——
-  const lines=String(raw||'').replace(/<[^>]+>/g,'\n').split(/\n/).map(s=>s.trim()).filter(Boolean);
-  const cand=lines.find(l=>l.length>=8&&l.length<=70&&!/时间[:：]|浏览|当前位置|首页|通知公告|友情链接|新闻首页|主办[:：]/.test(l)&&/竞赛|大赛|活动|比赛|挑战杯|通知|公示|征集|评选|挑战|黑客松|赛/.test(l));
-  if(cand)out.title=cand.replace(/^(关于|通知[:：]?)/,'').slice(0,70);
-  // 兜底1：<title> 标签（JS 动态页正文抓不到时，标题通常还在）
-  if(!out.title){
-    const tt=String(raw||'').match(/<title[^>]*>([^<]{2,70})<\/title>/i);
-    if(tt)out.title=tt[1].trim();
-  }
-  // 兜底2：meta description 作为备注（SHEIN 这类页面只有 meta 有信息）
-  if(!out.place){
-    const md=String(raw||'').match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']{4,120})["']/i);
-    if(md)out.note=md[1].trim();
-  }
-  return out;
-}
 function applyExtract(info,source){
-  let n=0;
-  const set=(id,val)=>{if(val){$(id).value=val;n++;}};
-  set('aTitle',info.title);set('aStart',info.start);set('aEnd',info.end);
-  set('aPlace',info.place);set('aHost',info.host);
-  if(info.note&&!$('aNote').value)$('aNote').value=info.note;
-  const noDate=!info.start&&!info.end;
-  $('aStatus').textContent=noDate
-    ? `已从${source}读到名称${info.title?'「'+info.title+'」':''}，但该页为动态页面/未写日期，日期需手动补或粘贴正文提取`
-    : `已从${source}提取 ${n} 项（请核对，可手动改）`;
-  return noDate;
+  const fields={title:'aTitle',start:'aStart',end:'aEnd',place:'aPlace',host:'aHost',note:'aNote'};
+  let filled=0;
+  for(const [key,id] of Object.entries(fields)){
+    if(info[key]&&!$(id).value){$(id).value=info[key];filled++;}
+  }
+  let message=filled?'已从'+source+'补充 '+filled+' 项，请核对后保存。':'没有可补充的内容，可以直接填写表单。';
+  if(info.ambiguous) message+=' 有多个报名日期，请按原文填写起止时间。';
+  else if(!info.start&&!info.end) message+=' 日期也可留空，活动会标为「待核实」。';
+  $('aStatus').textContent=message;
 }
 function parseText(){
-  const txt=$('aText').value.trim();
-  if(!txt){$('aStatus').textContent='请先粘贴活动通知正文';return;}
-  applyExtract(extractInfo(txt),'正文');
+  const text=$('aText').value.trim();
+  if(!text){$('aStatus').textContent='请先粘贴活动通知正文。';return;}
+  lookupVersion++;
+  $('aFetch').disabled=false;
+  applyExtract(extractInfo(text),'正文');
 }
 
-// —— 给链接 → 抓取 → 自动提取 → 自动建活动 ——
-// 优先本地抓取助手（127.0.0.1:8891，服务端直接抓，绕开跨域，最可靠）
 const LOCAL_HELPER='http://127.0.0.1:8891';
-const PROXIES=[
-  u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),
-  u=>'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u)
-];
-async function fetchViaProxy(url){
-  // 1) 本地助手（若已启动）
+async function readActivityLink(url,useHelper){
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),useHelper?6000:3500);
   try{
-    const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),8000);
-    const r=await fetch(`${LOCAL_HELPER}/fetch?url=${encodeURIComponent(url)}`,{signal:ctl.signal});clearTimeout(t);
-    if(r.ok){const j=await r.json();if(j.ok&&j.html&&j.html.length>100)return j.html;}
-  }catch(e){/* 助手没开，走代理 */}
-  // 2) 公共代理兜底
-  for(const build of PROXIES){
-    try{
-      const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),9000);
-      const r=await fetch(build(url),{signal:ctl.signal});clearTimeout(t);
-      if(r.ok){const txt=await r.text();if(txt&&txt.length>100)return txt;}
-    }catch(e){/* 试下一个 */}
-  }
-  return null;
+    const target=useHelper?LOCAL_HELPER+'/fetch?url='+encodeURIComponent(url):url;
+    const response=await fetch(target,{signal:controller.signal,credentials:'omit'});
+    if(!response.ok) return '';
+    if(useHelper){
+      const data=await response.json();
+      return data.ok?asText(data.html):'';
+    }
+    return await response.text();
+  }catch{return '';}
+  finally{clearTimeout(timeout);}
 }
-function saveAutoActivity(url,info){
-  const obj={id:editingActId||('custom_'+Date.now()),_custom:true,
-    name:info.title,url:url,host:info.host||'',start:info.start||'',
-    end:info.end||'',place:info.place||'',note:info.note||'',level:'C'};
-  if(editingActId){const i=customActivities.findIndex(x=>x.id===editingActId);if(i>=0)customActivities[i]=obj;}
-  else customActivities.push(obj);
-  if(saveCustom()){$('addDlg').classList.remove('show');editingActId=null;render();}
+function duplicateActivity(url,id){
+  const key=activityUrlKey(url);
+  return key?customActivities.find(c=>c.id!==id&&activityUrlKey(c.url)===key):null;
+}
+function showDuplicate(existing){
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='btn ghost';
+  button.textContent='编辑已有活动';
+  button.addEventListener('click',()=>openAddAct(existing.id));
+  $('aStatus').replaceChildren(document.createTextNode('这个链接已保存为「'+existing.name+'」。 '),button);
 }
 async function autoFromLink(){
-  const url=$('aUrl').value.trim();
-  if(!/^https?:\/\//i.test(url)){$('aStatus').textContent='请输入以 http:// 或 https:// 开头的链接';return;}
-  // 1) 先查内置核实库：无需联网抓取，线上/本地都能用
+  const url=externalUrl($('aUrl').value);
+  if(!url){$('aStatus').textContent='请输入有效的 http:// 或 https:// 链接，或粘贴正文提取。';return;}
+  const duplicate=duplicateActivity(url,editingActId);
+  if(duplicate){showDuplicate(duplicate);return;}
   const known=KNOWN_EVENTS.find(k=>k.match.test(url));
-  if(known){
-    applyExtract({title:known.name,start:known.start,end:known.end,place:known.place,host:'',note:known.note},'核实库');
-    $('aStatus').textContent='已从内置核实库补全赛程（数据来自公开通知，以官网为准）';
-    setTimeout(()=>saveAutoActivity(url,known),500);
-    return;
-  }
-  // 2) 再尝试抓取网页（本地需助手，公网站点可能可用）
-  $('aStatus').textContent='正在读取链接并自动生成…（先试本地助手，再试公共代理）';
+  if(known){applyExtract({...known,title:known.name},'内置核实库');return;}
+  const attempt=++lookupVersion, useHelper=$('aHelper').checked;
+  $('aStatus').textContent='正在读取链接。你可以继续填写表单或粘贴正文。';
   $('aFetch').disabled=true;
-  const html=await fetchViaProxy(url);
+  const html=await readActivityLink(url,false)||(useHelper&&attempt===lookupVersion?await readActivityLink(url,true):'');
+  if(attempt!==lookupVersion) return;
   $('aFetch').disabled=false;
+  if(url!==externalUrl($('aUrl').value)) return;
   if(!html){
-    $('aStatus').innerHTML='⚠️ 自动读取失败。本页不在核实库，请先<b>双击「启动抓取助手.bat」</b>保持窗口开着再试；或把通知正文粘贴到下面框点「从正文提取」。';
+    applyExtract(extractInfo('',url),'链接域名');
+    $('aStatus').textContent='网页正文未能读取，可粘贴通知正文提取，或直接填写活动信息。';
     return;
   }
-  let info=extractInfo(html);
-  if(!info.title){
-    $('aStatus').textContent='读到了网页但没识别出活动名称，请手动填写或粘贴正文';
-    return;
-  }
-  const noDate=applyExtract(info,'链接');
-  if(noDate){
-    // 动态页且不在核实库：只填好名称/备注，让用户补日期后再保存
-    $('aStatus').innerHTML='⚠️ 已从页面读到名称，但这是动态页面，抓不到报名日期。<b>请手动填报名起止日期</b>（或粘贴正文点「从正文提取」），再点「保存活动」。';
-    return;
-  }
-  // 信息完整 → 自动生成活动并保存
-  setTimeout(()=>saveAutoActivity(url,{
-    title:$('aTitle').value.trim(),host:$('aHost').value.trim(),
-    start:$('aStart').value,end:$('aEnd').value,
-    place:$('aPlace').value.trim(),note:$('aNote').value.trim()
-  }),600);
+  applyExtract(extractInfo(html,url),'网页');
 }
 
 function saveAct(){
-  const title=$('aTitle').value.trim();
-  if(!title){alert('请填写活动名称（或点「自动解析」让系统识别）');return;}
-  const obj={
-    id:editingActId||('custom_'+Date.now()),
-    _custom:true,
-    name:title,
-    url:$('aUrl').value.trim(),
-    host:$('aHost').value.trim(),
-    start:$('aStart').value,
-    end:$('aEnd').value,
-    place:$('aPlace').value.trim(),
-    note:$('aNote').value.trim(),
-    level:'C'
+  const name=$('aTitle').value.trim();
+  const rawUrl=$('aUrl').value.trim(), url=externalUrl(rawUrl);
+  const start=validDate($('aStart').value), end=validDate($('aEnd').value);
+  if(!name){$('aStatus').textContent='请填写活动名称，或先从正文提取。';$('aTitle').focus();return;}
+  if(rawUrl&&!url){$('aStatus').textContent='活动链接需以 http:// 或 https:// 开头，也可以留空。';$('aUrl').focus();return;}
+  if(start&&end&&start>end){$('aStatus').textContent='报名截止日期不能早于开始日期。';$('aEnd').focus();return;}
+  const duplicate=duplicateActivity(url,editingActId);
+  if(duplicate){showDuplicate(duplicate);return;}
+  const id=editingActId||('custom_'+Date.now()+'_'+Math.random().toString(36).slice(2,9));
+  const item={
+    id,_custom:true,name,url,start,end,level:'C',
+    host:$('aHost').value.trim(),place:$('aPlace').value.trim(),note:$('aNote').value.trim()
   };
-  if(editingActId){const i=customActivities.findIndex(x=>x.id===editingActId);if(i>=0)customActivities[i]=obj;}
-  else customActivities.push(obj);
-  if(saveCustom()){$('addDlg').classList.remove('show');editingActId=null;render();}
+  const next=editingActId?customActivities.map(c=>c.id===id?item:c):[...customActivities,item];
+  if(!writeStorage(ACT_KEY,next)){
+    $('aStatus').textContent='浏览器无法保存活动。请检查存储权限或空间后重试。';
+    return;
+  }
+  customActivities=next;
+  $('storageStatus').textContent='';
+  closeAddAct();
+  render();
 }
-function editCustom(id){openAddAct(id);}
 function delCustom(id){
-  if(!confirm('删除这个活动？'))return;
-  customActivities=customActivities.filter(x=>x.id!==id);
-  saveCustom();render();
+  if(!confirm('删除这个活动？')) return;
+  const next=customActivities.filter(c=>c.id!==id);
+  if(!writeStorage(ACT_KEY,next)){storageError();return;}
+  customActivities=next;
+  $('storageStatus').textContent='';
+  if(isStarred(id)){
+    const nextStars={...starred};
+    delete nextStars[id];
+    starred=nextStars;
+    if(!writeStorage(STAR_KEY,nextStars)) storageError();
+  }
+  render();
 }
 
-function openManage(){$('dlg').classList.add('show');renderManage();}
+function openManage(){
+  $('dlg').classList.add('show');
+  renderManage();
+  $('dlg').querySelector('.panel').scrollTop=0;
+  $('mQ').focus({preventScroll:true});
+}
 function renderManage(){
   const q=$('mQ').value.trim().toLowerCase();
-  const list=competitions.filter(c=>!q||c.name.toLowerCase().includes(q)).slice(0,60);
+  const day=todayStr();
+  const list=competitions.filter(c=>!q||c.name.toLowerCase().includes(q));
   $('mList').innerHTML=list.map(c=>{
-    const r=merged(c.id),src=dates[c.id]?'个人覆盖':(publicDates[c.id]?'公共日期':'未设置');
-    return `<div class="item" style="border-left-width:0;margin-bottom:9px">
-      <h3 style="font-size:13px">${esc(c.name)} <span class="mut" style="font-size:11px;font-weight:400">（${src}）</span></h3>
-      <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap">
-        <input type="date" value="${esc(r.start||'')}" data-id="${esc(c.id)}" data-k="start" title="报名开始">
-        <input type="date" value="${esc(r.end||'')}" data-id="${esc(c.id)}" data-k="end" title="报名截止">
-      </div></div>`;
-  }).join('')||'<div class="mut">没有匹配的比赛</div>';
-  $('mList').querySelectorAll('input[type=date]').forEach(inp=>inp.addEventListener('change',e=>{
-    const id=e.target.dataset.id,k=e.target.dataset.k;dates[id]=dates[id]||{};
-    if(e.target.value)dates[id][k]=e.target.value;else delete dates[id][k];
-    if(!Object.keys(dates[id]).length)delete dates[id];
-    saveDates();render();
-  }));
+    const r=recordOf(c,day);
+    const source=Object.hasOwn(dates,c.id)?'个人覆盖':r.start||r.end?'公共日期':'待核实';
+    const inputs=DATE_FIELDS.map(k=>'<label>'+(k==='start'?'报名开始':'报名截止')+
+      '<input type="date" value="'+esc(r[k])+'" data-id="'+esc(c.id)+'" data-k="'+k+'"></label>');
+    return '<div class="item manage-card"><h3>'+esc(c.name)+' <span class="mut" data-date-source>（'+source+'）</span></h3>'+
+      '<div class="date-fields">'+inputs.join('')+'</div>'+'<div data-date-links>'+cardLinks(r,stateOf(r,day),false)+'</div></div>';
+  }).join('')||'<div class="mut">没有匹配的比赛。</div>';
+}
+function updatePersonalDate(e){
+  const {id,k}=e.target.dataset;
+  if(!competitionIds.has(id)||!DATE_FIELDS.includes(k)) return;
+  const personal={...dates[id]}, next={...dates};
+  const previous=recordOf({id});
+  const value=validDate(e.target.value);
+  if(value) personal[k]=value;
+  else delete personal[k];
+  if(personal.start&&personal.end&&personal.start>personal.end){
+    $('manageStatus').textContent='报名截止日期不能早于开始日期。';
+    e.target.value=previous[k];
+    return;
+  }
+  if(Object.keys(personal).length) next[id]=personal;
+  else delete next[id];
+  if(!writeStorage(LS_KEY,next)){
+    $('manageStatus').textContent='浏览器无法保存日期。请检查存储权限或空间后重试。';
+    e.target.value=previous[k];
+    return;
+  }
+  dates=next;
+  $('manageStatus').textContent='已保存个人日期。';
+  const current=recordOf({id});
+  const card=e.target.closest('.manage-card');
+  card.querySelector('[data-date-source]').textContent=Object.hasOwn(dates,id)?'（个人覆盖）':current.start||current.end?'（公共日期）':'（待核实）';
+  for(const input of card.querySelectorAll('[data-k]')) input.value=current[input.dataset.k];
+  card.querySelector('[data-date-links]').innerHTML=cardLinks(current,stateOf(current),false);
+  render();
 }
 
 function init(){
   loadDates();
-  loadStarred();
   loadCustom();
+  loadStarred();
   $('totalTop').textContent=competitions.length;
   render();
 }
-$('q').addEventListener('input',render);
-$('lv').addEventListener('change',render);
-$('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;
-  document.querySelectorAll('#tabs .tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');filter=t.dataset.f;render();});
+$('q').addEventListener('input',()=>render());
+$('lv').addEventListener('change',()=>render());
+$('tabs').addEventListener('click',e=>{
+  const tab=e.target.closest('.tab');
+  if(!tab) return;
+  for(const button of $('tabs').querySelectorAll('.tab')){
+    button.classList.toggle('on',button===tab);
+    button.setAttribute('aria-pressed',String(button===tab));
+  }
+  filter=tab.dataset.f;
+  render();
+});
+$('resetFilters').addEventListener('click',()=>{
+  $('q').value='';
+  $('lv').value='';
+  render();
+  $('q').focus();
+});
+$('grid').addEventListener('click',e=>{
+  const button=e.target.closest('button');
+  if(!button) return;
+  if(button.dataset.star) toggleStar(button.dataset.star);
+  else if(button.dataset.edit) openAddAct(button.dataset.edit);
+  else if(button.dataset.del) delCustom(button.dataset.del);
+});
 $('btnManage').addEventListener('click',openManage);
 $('mClose').addEventListener('click',()=>$('dlg').classList.remove('show'));
 $('mQ').addEventListener('input',renderManage);
-$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').classList.remove('show');});
+$('mList').addEventListener('change',updatePersonalDate);
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg')) $('dlg').classList.remove('show');});
 $('btnAddAct').addEventListener('click',()=>openAddAct(null));
-$('aCancel').addEventListener('click',()=>$('addDlg').classList.remove('show'));
+$('aCancel').addEventListener('click',closeAddAct);
 $('aSave').addEventListener('click',saveAct);
 $('aFetch').addEventListener('click',autoFromLink);
+$('aUrl').addEventListener('input',()=>{
+  if(!$('aFetch').disabled) return;
+  lookupVersion++;
+  $('aFetch').disabled=false;
+  $('aStatus').textContent='';
+});
 $('aParseText').addEventListener('click',parseText);
-$('addDlg').addEventListener('click',e=>{if(e.target===$('addDlg'))$('addDlg').classList.remove('show');});
-setInterval(updateClock,1000);
+$('addDlg').addEventListener('click',e=>{if(e.target===$('addDlg')) closeAddAct();});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape') return;
+  if($('addDlg').classList.contains('show')) closeAddAct();
+  else $('dlg').classList.remove('show');
+});
 init();
+setInterval(updateClock,1000);
 </script>
 </body>
 </html>
