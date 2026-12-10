@@ -40,13 +40,23 @@ input:focus,select:focus{outline:2px solid #c9d8ff;border-color:var(--brand)}
 .stat span{font-size:12px;color:var(--sub)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
 .item{background:var(--card);border:1px solid var(--line);border-left-width:5px;border-radius:12px;
-  padding:15px 16px;box-shadow:0 1px 3px rgba(20,40,80,.04)}
+  padding:15px 16px;box-shadow:0 1px 3px rgba(20,40,80,.04);position:relative}
+.star-btn{position:absolute;top:10px;right:12px;font-size:20px;line-height:1;cursor:pointer;
+  background:none;border:none;padding:2px 4px;color:#c9cfd8;transition:transform .12s,color .12s}
+.star-btn:hover{transform:scale(1.18);color:#f5c518}
+.star-btn.on{color:#f5c518}
+.badge.manual{background:#5b6b8c}
+.badge.star-tag{background:#f5c518;color:#5a4300}
+.real-dates{font-size:12px;color:#0b7a52;background:#eefaf3;border-left:3px solid #1f9d63;
+  padding:6px 10px;margin-top:6px;border-radius:0 6px 6px 0;line-height:1.5}
+.est-note{font-size:11px;color:#a25c00}
 .item.st-live{border-left-color:var(--green)}
 .item.st-soon{border-left-color:var(--orange)}
 .item.st-future{border-left-color:var(--red)}
 .item.st-past,.item.st-nodate,.item.st-school{border-left-color:var(--grey)}
+.item.starred{border-color:#f5c518;border-left-width:5px;box-shadow:0 2px 10px rgba(245,197,24,.22)}
 .item h3{font-size:15px;line-height:1.45;margin-bottom:8px}
-.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;padding-right:28px}
 .badge{font-size:11px;padding:2px 8px;border-radius:6px;color:#fff;font-weight:600}
 .lv-A\+{background:#c0392b}.lv-A{background:#d35400}.lv-B\+{background:#8e44ad}
 .lv-B{background:#2980b9}.lv-C{background:#27ae60}
@@ -118,6 +128,8 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:34px 0 26px}
     <div class="tab" data-f="soon">🟠 即将截止</div>
     <div class="tab" data-f="future">🔴 未开放</div>
     <div class="tab" data-f="past">已截止</div>
+    <div class="tab" data-f="star">⭐ 星标收藏</div>
+    <div class="tab" data-f="manual">✏️ 手动添加</div>
   </div>
 
   <div class="stats" id="stats"></div>
@@ -5142,7 +5154,83 @@ function loadDates(){try{dates=JSON.parse(localStorage.getItem(LS_KEY)||'{}')||{
 function saveDates(){localStorage.setItem(LS_KEY,JSON.stringify(dates));}
 function loadCustom(){try{customActivities=JSON.parse(localStorage.getItem(ACT_KEY)||'[]')||[];}catch(e){customActivities=[];}}
 function saveCustom(){try{localStorage.setItem(ACT_KEY,JSON.stringify(customActivities));return true;}catch(e){alert('本机存储失败，无法保存活动。');return false;}}
+const STAR_KEY='gzstc_starred_v1';
+let starred={};
+function loadStarred(){try{starred=JSON.parse(localStorage.getItem(STAR_KEY)||'{}')||{};}catch(e){starred={};}}
+function saveStarred(){localStorage.setItem(STAR_KEY,JSON.stringify(starred));}
+function isStarred(id){return !!starred[id];}
+function toggleStar(id){starred[id]=!starred[id];if(!starred[id])delete starred[id];saveStarred();render();}
 function merged(id){return Object.assign({},publicDates[id]||{},dates[id]||{});}
+
+// 从核实说明里尽力提取真实报名日期（如「报名时间为5月30日至6月30日」「8月10日开放，9月25日截止」）
+function realDatesFromNote(note){
+  const text=String(note||'').replace(/^\s*\[[^\]]+\]\s*/,'');
+  const registration=/报名|提交|开放|截止|截至|启动|征集|申报|报送|投稿|注册/;
+  if(!registration.test(text)) return null;
+
+  const yearPattern=/(20\d{2})\s*年/g;
+  let year=(text.match(yearPattern)||[])[0]?.slice(0,4)||todayStr().slice(0,4);
+  const dates=[];
+  let range, registrationRange, revisedEnd;
+  let publication, explicitStart, explicitEnd, firstEnd;
+
+  for(const match of text.matchAll(/[^。；;，,]+/g)){
+    const clause=match[0].trim();
+    const found=[...clause.matchAll(/(?:(20\d{2})\s*年\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日/g)];
+    if(!found.length){
+      const years=clause.match(yearPattern);
+      if(years) year=years.at(-1).slice(0,4);
+      continue;
+    }
+    const values=found.map(date=>{
+      const preceding=clause.slice(0,date.index).match(yearPattern);
+      year=date[1]||preceding?.at(-1)?.slice(0,4)||year;
+      const month=Number(date[2]), day=Number(date[3]);
+      if(month<1||month>12||day<1||day>new Date(Date.UTC(Number(year),month,0)).getUTCDate()) return null;
+      return {
+        label:year+'年'+month+'月'+day+'日',
+        key:Number(year)*10000+month*100+day,
+        index:date.index,
+        endIndex:date.index+date[0].length
+      };
+    }).filter(Boolean);
+    if(!values.length) continue;
+
+    const first=values[0], last=values.at(-1);
+    const prefix=clause.slice(0,first.index);
+    const suffix=clause.slice(last.endIndex);
+    // “截至某日仍开放”记录的是查询时点，不是报名截止日。
+    if(/^(?:截至|截止到|截止至|截止)/.test(clause)&&/仍|尚|已|均|目前|当前|未|没有/.test(suffix)) continue;
+    if(/^(?:原定|原截止|原报名截止|第一轮原写)/.test(clause)) continue;
+    if(/^(?:决赛|复赛|评审|颁奖|随后)/.test(clause)&&!registration.test(clause)) continue;
+
+    const between=clause.slice(first.endIndex,last.index);
+    const isRange=values.length===2&&/^\s*(?:\d{1,2}(?::\d{2}|时(?:\d{1,2}分)?)\s*)?(?:至|到|—+|–|[-~～－])\s*$/.test(between);
+    const release=/^(?:\s*(?:正式|对外))?\s*(?:发布|公布)/.test(suffix)&&!isRange;
+    if(release){
+      publication=first;
+      continue;
+    }
+    if(isRange&&last.key>=first.key){
+      range||=[first,last];
+      if(/报名|注册/.test(clause)) registrationRange||=[first,last];
+    }
+    if(/延长至|延期至|延至|推迟至|延长到|延期到/.test(prefix)) revisedEnd=last;
+    if(/开始报名|启动报名|起报名|开放报名|起开放|日起|开始|开放|启动/.test(clause)&&
+       !/尚未|未开放|不开|不开设/.test(clause)) explicitStart||=first;
+    if(!isRange&&/最终.{0,6}(?:截至|截止)|最终报名/.test(clause)) explicitEnd=last;
+    if(!isRange&&/截止|截至|关闭|日前|日之前|日[0-9:：时]+前/.test(clause)) firstEnd||=last;
+    dates.push(...values);
+  }
+  const unique=[...new Map(dates.map(date=>[date.key,date])).values()];
+  if(!unique.length) return null;
+  const best=registrationRange||range;
+  const start=registrationRange?.[0]||
+    (/(?:从|自)发布日/.test(text)?publication:null)||explicitStart||best?.[0]||unique[0];
+  const end=revisedEnd||explicitEnd||best?.[1]||firstEnd||unique.at(-1);
+  if(end.key>start.key) return start.label+' 至 '+end.label;
+  return start.label+'起（详见核实说明）';
+}
 
 // 自定义活动的日期直接取自活动自身字段，不是从 dates 里取
 function recordOf(c){
@@ -5188,24 +5276,33 @@ function render(){
     if(filter==='soon'&&st!=='soon') return false;
     if(filter==='future'&&st!=='future') return false;
     if(filter==='past'&&st!=='past') return false;
+    if(filter==='star'&&!isStarred(c.id)) return false;
+    if(filter==='manual'&&!c._custom) return false;
     if(lv&&c.level!==lv) return false;
     if(q&&!((c.name+' '+(c.host||'')).toLowerCase().includes(q))) return false;
     return true;
   });
+  // 星标/手动置顶，再按状态与截止时间
+  const priority=c=>(isStarred(c.id)?-100000:0)+(c._custom?-10000:0);
   const order={live:0,soon:0,school:1,future:2,nodate:3,past:4};
   const left=c=>{const e=recordOf(c).end;if(!e)return 9999;const v=daysBetween(todayStr(),e);return v<0?9999:v;};
-  list.sort((a,b)=>(order[stateOf(a)]-order[stateOf(b)])||(left(a)-left(b))||((a.level||'Z').localeCompare(b.level||'Z'))||((a.seq||0)-(b.seq||0)));
+  list.sort((a,b)=>(priority(a)-priority(b))||(order[stateOf(a)]-order[stateOf(b)])||(left(a)-left(b))||((a.level||'Z').localeCompare(b.level||'Z'))||((a.seq||0)-(b.seq||0)));
   $('grid').innerHTML=list.map(c=>{
     const st=stateOf(c), r=recordOf(c), custom=!!c._custom;
     let dateLine='<div class="nodate">报名日期待核实 — 可在「管理日期」中录入</div>';
     if(r&&(r.start||r.end)){
       let txt='';
-      if(r.start&&r.end) txt=`报名时间：${r.start} → ${r.end}`;
-      else if(r.start) txt=`报名开始：${r.start}`;
-      else txt=`报名截止：${r.end}`;
+      const est=(r.inferred==='month'&&!custom);
+      const label=est?'报名月份估算':'报名时间';
+      if(r.start&&r.end) txt=`${label}：${r.start} → ${r.end}`;
+      else if(r.start) txt=`${label}：${r.start} 起`;
+      else txt=`${label}：${r.end} 截止`;
       if(r.end&&['live','soon'].includes(st)){const d=daysBetween(todayStr(),r.end);if(d>=0)txt+=`<span class="countdown">剩 ${d} 天</span>`;}
-      dateLine=`<div class="dates">${txt}</div>`;
+      dateLine=`<div class="dates">${txt}${est?'<span class="est-note">（估算，非精确日期）</span>':''}</div>`;
     }
+    // 核实说明里若有更精确的报名日期，单独高亮显示
+    const real=!custom?realDatesFromNote(r&&r.note):null;
+    if(real) dateLine+=`<div class="real-dates">📅 核实报名期：${esc(real)}</div>`;
     if(r&&r.note) dateLine+=`<div class="verified">${custom?'备注':'核实说明'}：${esc(String(r.note).replace(/^\[[^\]]+\]\s*/,''))}</div>`;
     let links='';
     if(r&&(r.regUrl||r.website)){
@@ -5215,13 +5312,16 @@ function render(){
       links+='</div>';
     }
     let badge=custom
-      ? `<span class="badge" style="background:#5b6b8c">自定义</span>`
+      ? `<span class="badge manual">✏️ 手动</span>`
       : `<span class="badge lv-${c.level.replace('+','\\+')}">${levelName[c.level]||c.level}</span>`;
+    const starred=isStarred(c.id);
+    if(starred) badge+=`<span class="badge star-tag">⭐ 已收藏</span>`;
     let ops=custom?`<div class="links" style="margin-top:10px">
         <a href="javascript:void 0" data-edit="${esc(c.id)}" style="cursor:pointer;color:var(--brand)">编辑</a>
         <a href="javascript:void 0" data-del="${esc(c.id)}" style="cursor:pointer;color:var(--red)">删除</a>
       </div>`:'';
-    return `<article class="item st-${st}">
+    return `<article class="item st-${st}${starred?' starred':''}">
+      <button class="star-btn${starred?' on':''}" data-star="${esc(c.id)}" title="${starred?'取消收藏':'收藏这个活动'}">${starred?'★':'☆'}</button>
       <div class="badges">
         ${badge}
         <span class="state ${st}">${stateText[st]}</span>
@@ -5236,6 +5336,9 @@ function render(){
   }).join('');
   $('grid').querySelectorAll('[data-edit]').forEach(a=>a.addEventListener('click',()=>editCustom(a.dataset.edit)));
   $('grid').querySelectorAll('[data-del]').forEach(a=>a.addEventListener('click',()=>delCustom(a.dataset.del)));
+  $('grid').querySelectorAll('[data-star]').forEach(button => {
+    button.addEventListener('click', () => toggleStar(button.dataset.star));
+  });
   $('empty').style.display=list.length?'none':'block';
   renderStats(); updateClock();
 }
@@ -5456,6 +5559,7 @@ function renderManage(){
 
 function init(){
   loadDates();
+  loadStarred();
   loadCustom();
   $('totalTop').textContent=competitions.length;
   render();
