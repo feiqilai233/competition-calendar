@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>广州软件学院 · 大学生竞赛日历</title>
+<title>广州软件学院 · 大学生竞赛日历（简洁版）</title>
 <style>
 :root{
   --bg:#f5f7fb;--card:#fff;--ink:#1f2733;--sub:#6b7688;--line:#e5eaf2;
@@ -33,7 +33,12 @@ input:focus,select:focus{outline:2px solid #c9d8ff;border-color:var(--brand)}
 .btn.ghost{background:#fff;color:var(--brand);border-color:var(--brand)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .tab{padding:7px 14px;border-radius:20px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--sub)}
-.views{display:flex;gap:8px;margin-bottom:12px}
+.views{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.archive-option{margin-left:auto;font-size:13px;color:#52627b;cursor:pointer}
+.archive-option input{vertical-align:middle;margin-right:5px}
+.month-reference{color:#687386;font-size:12px;margin:0 0 5px}
+.state.school{background:#4c63a8;color:white}
+.item.st-school{border-left-color:#4c63a8}
 .views [aria-pressed="true"]{background:var(--brand);color:#fff}
 .item.st-today{border-left-color:var(--red)}
 .state.today{background:var(--red)}
@@ -50,9 +55,49 @@ input:focus,select:focus{outline:2px solid #c9d8ff;border-color:var(--brand)}
 .timeline-group h2{font-size:17px;margin:0 0 8px}
 .timeline-group .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .timeline-group h2 small{margin-left:8px;font-size:12px;color:#64738a}
+.month-panel{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.month-tools,.month-controls,.month-key,.agenda-title{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.month-tools{justify-content:space-between;padding:16px}
+.month-controls h2{font-size:18px;min-width:112px;text-align:center;font-variant-numeric:tabular-nums}
+.month-controls button,.agenda-title button{cursor:pointer;padding:5px 10px;color:var(--brand)}
+.month-key{font-size:12px;color:#485670;gap:14px}
+.month-key span:before{content:'';display:inline-block;width:8px;height:8px;border-radius:100%;margin-right:5px;background:var(--tone)}
+.cal-open{--tone:#147c52;--tint:#e4f6ef}
+.cal-close{--tone:#b6312b;--tint:#ffedeb}
+.cal-event{--tone:#2556b7;--tint:#eaf1ff}
+.month-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.month-weekday,.month-pad{background:#f5f7fb;color:var(--sub);text-align:center;font-size:12px;padding:7px 0}
+.cal-day{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:80px;padding:6px;
+  border:0;border-radius:0;cursor:pointer;overflow:hidden;text-align:left;font-variant-numeric:tabular-nums}
+.cal-day:hover{background:#f5f8ff}
+.cal-day[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--brand);background:#f0f5ff}
+.cal-day b{display:grid;place-items:center;min-width:24px;height:24px;border-radius:50%;font-weight:500}
+.cal-day[aria-current="date"] b{background:var(--brand);color:white;font-weight:700}
+.cal-mark{max-width:100%;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:var(--tone);background:var(--tint);border-radius:4px;padding:2px 5px}
+.cal-more{font-size:11px;color:#52627b}
+.agenda-title{margin:18px 0 10px;font-size:16px}
+.agenda-title small{font-weight:400;color:var(--sub)}
+.agenda-item{min-width:0}
+.agenda-label{font-size:13px;font-weight:600;color:#365486;margin-bottom:6px;overflow-wrap:anywhere}
+.month-refs{margin:16px 0}
+.month-refs summary{cursor:pointer;color:#405678;font-size:14px;margin-bottom:10px}
+.month-refs .grid{margin-top:8px}
+[hidden]{display:none!important}
+@media(max-width:700px){
+  .month-tools{padding:12px;gap:12px}
+  .month-controls{width:100%;justify-content:space-between;gap:4px}
+  .month-controls h2{font-size:16px;min-width:auto}
+  .cal-day{min-height:57px;align-items:center;flex-flow:row wrap;align-content:flex-start;justify-content:center;gap:3px;padding:5px 1px}
+  .cal-day b{margin:0 calc(50% - 12px) 3px}
+  .cal-mark{font-size:0;border-radius:50%;background:var(--tone);width:7px;height:7px;padding:0}
+  .cal-more{font-size:10px;line-height:1}
+  .stat{padding:8px 10px;flex-basis:95px}
+  .stats{gap:7px}
+}
 .tab.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
 .stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.stat{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat{flex:1 1 138px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .stat b{display:block;font-size:22px;margin-top:3px}
 .stat span{font-size:12px;color:var(--sub)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
@@ -70,7 +115,7 @@ input:focus,select:focus{outline:2px solid #c9d8ff;border-color:var(--brand)}
 .item.st-live{border-left-color:var(--green)}
 .item.st-soon{border-left-color:var(--orange)}
 .item.st-future{border-left-color:var(--red)}
-.item.st-past,.item.st-nodate,.item.st-school{border-left-color:var(--grey)}
+.item.st-past,.item.st-nodate{border-left-color:var(--grey)}
 .item.starred{border-color:#f5c518;border-left-width:5px;box-shadow:0 2px 10px rgba(245,197,24,.22)}
 .item h3{font-size:15px;line-height:1.45;margin-bottom:8px}
 .badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;padding-right:28px}
@@ -81,7 +126,7 @@ input:focus,select:focus{outline:2px solid #c9d8ff;border-color:var(--brand)}
 .state.live{background:var(--green)}
 .state.soon{background:var(--orange)}
 .state.future{background:var(--red)}
-.state.past,.state.nodate,.state.school{background:var(--grey)}
+.state.past,.state.nodate{background:var(--grey)}
 .host{font-size:12px;color:var(--sub);margin-top:8px;line-height:1.5}
 .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .links a,.links button{background:#fff;cursor:pointer;font-size:12px;padding:4px 10px;border-radius:6px;text-decoration:none;border:1px solid var(--brand);color:var(--brand)}
@@ -141,7 +186,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:34px 0 26px}
       <div><b id="tNow">—</b><span>当前时间</span></div>
       <div><b id="cToday">—</b><span>今日截止</span></div>
       <div><b id="cWeek">—</b><span>本周截止</span></div>
-      <div><b id="cPast">—</b><span>已截止</span></div>
+      <div><b id="cPast">—</b><span>已截止（含往期）</span></div>
     </div>
   </div>
 </header>
@@ -171,6 +216,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:34px 0 26px}
     <button type="button" class="tab" data-f="live" aria-pressed="false">🟢 可报名</button>
     <button type="button" class="tab" data-f="today" aria-pressed="false">今日截止</button>
     <button type="button" class="tab" data-f="soon" aria-pressed="false">🟠 即将截止</button>
+    <button type="button" class="tab" data-f="school" aria-pressed="false">校内报名</button>
     <button type="button" class="tab" data-f="future" aria-pressed="false">🔴 未开放</button>
     <button type="button" class="tab" data-f="past" aria-pressed="false">已截止</button>
     <button type="button" class="tab" data-f="star" aria-pressed="false">⭐ 星标收藏</button>
@@ -180,11 +226,14 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:34px 0 26px}
   <div class="views" aria-label="视图">
     <button type="button" class="btn ghost" id="cardsView" aria-pressed="true">卡片</button>
     <button type="button" class="btn ghost" id="timelineView" aria-pressed="false">时间轴</button>
+    <button type="button" class="btn ghost" id="calendarView" aria-pressed="false">月历</button>
+    <label id="archiveOption" class="archive-option" hidden><input type="checkbox" id="showArchive">显示截止已过一个月的活动</label>
   </div>
   <div class="stats" id="stats"></div>
   <p class="form-status" id="storageStatus" role="status"></p>
   <div class="grid" id="grid"></div>
   <div id="timeline" hidden></div>
+  <section id="calendar" aria-label="活动月历" hidden></section>
   <div class="empty" id="empty" hidden><span id="emptyMessage" role="status"></span>
     <button type="button" class="btn ghost" id="resetFilters" hidden>清除搜索和级别</button>
   </div>
@@ -567,11 +616,12 @@ const noteDates=new Map();
 let dates={}, customActivities=[], campusActivities=[], starred={};
 let editingActId=null, lookupVersion=0, filter='all', renderedDay='', nextRenderAt=Infinity;
 let activeView='cards', draftTiming=null;
+let calendarMonth='', selectedDay='';
 const editedTimeFields=new Set();
 
 const $=id=>document.getElementById(id);
 const levelName={'A+':'A+ 级','A':'A 级','B+':'B+ 级','B':'B 级','C':'C 级'};
-const stateText={today:'今日截止',live:'🟢 可报名',soon:'🟠 即将截止',future:'🔴 未开放',past:'已截止',nodate:'时间待核实'};
+const stateText={today:'今日截止',live:'🟢 可报名',soon:'🟠 即将截止',school:'校内报名',future:'🔴 未开放',past:'已截止',nodate:'时间待核实'};
 
 function todayStr(now=new Date()){return TimeEngine.shanghaiDay(now);}
 
@@ -639,9 +689,8 @@ function loadCustom(){
 function loadStarred(){
   const saved=readStorage(STAR_KEY,{});
   if(!asObject(saved)) return;
-  const ids=new Set(allItems().map(c=>c.id));
-  starred=Object.fromEntries(Object.entries(saved).filter(([id,value])=>ids.has(id)&&value===true));
-  if(Object.keys(saved).length!==Object.keys(starred).length) writeStorage(STAR_KEY,starred);
+  // 活动可能暂时从数据源消失，等同一编号再次出现时恢复收藏。
+  starred=Object.fromEntries(Object.entries(saved).filter(([,value])=>value===true));
 }
 function isStarred(id){return Object.hasOwn(starred,id)&&starred[id]===true;}
 function toggleStar(id){
@@ -652,7 +701,8 @@ function toggleStar(id){
   starred=next;
   $('storageStatus').textContent='';
   render();
-  [...$(activeView==='cards'?'grid':'timeline').querySelectorAll('[data-star]')].find(b=>b.dataset.star===id)?.focus({preventScroll:true});
+  const container=$(activeView==='cards'?'grid':activeView);
+  [...container.querySelectorAll('[data-star]')].find(b=>b.dataset.star===id)?.focus({preventScroll:true});
 }
 
 function withoutNoteTag(note){return asText(note).replace(/^\s*\[[^\]]+\]\s*/,'');}
@@ -671,7 +721,12 @@ function parsePublicTiming(source,id){
   let timing={};
   if(note&&!historical){
     const year=/^20\d{2}$/.test(source.sourceYear)?source.sourceYear:DATA_YEAR;
-    timing=TimeEngine.acceptance(note,{year,closed:true,notBeforeYear:2026});
+    // 赛事库的“截至某日，仍在报名”记录的是核查日。保留真正的“报名截至某日”。
+    const signupText=note.replace(/(^|[。；，,;]\s*|\]\s*)截至\s*(?:20\d{2}\s*[年./-]\s*)?\d{1,2}\s*[月./-]\s*\d{1,2}\s*日?\s*(?=[，,].{0,22}(?:已|尚|只有|可新|核验|仍)|正在|处于|平台|官网|仅|尚|仍|没有|已|未)/g,'$1');
+    timing=TimeEngine.acceptance(signupText,{year,closed:true,allowRange:true,notBeforeYear:2026});
+    if(source.state==='school'&&/往届报送参考|只适用于|不是全国统一窗口|只是.{1,12}的校级/.test(note)){
+      timing.start=timing.end=null;
+    }
   }
   const reference={
     label:source.sourceLabel||'老师赛事库（核实说明）',
@@ -705,7 +760,7 @@ function campusEntries(){
     const key=activityUrlKey(item.articleUrl);
     if(key) existingSource.set(key,item.id);
     entries.set(item.id,{id:item.id,name:item.title,host:item.organizer||'',summary:item.summary||'',
-      url:item.articleUrl||'',campus:item.campus||'unknown',_campus:true,sources:[source]});
+      url:item.articleUrl||'',campus:item.campus||'unknown',_campus:true,schedule,sources:[source]});
   }
   for(const item of INLINE_CRAWLED){
     const primary=item.sources?.[0];
@@ -723,6 +778,14 @@ function campusEntries(){
     }
   }
   return [...entries.values()].map(item=>({...item,publicTiming:TimeEngine.reconcile(item.sources)}));
+}
+function referenceMonths(start,end){
+  if(!start||!end||start>end) return '';
+  const month=date=>Number(date.slice(5,7))+'月';
+  if(start.slice(0,4)!==end.slice(0,4)){
+    return start.slice(0,4)+'年'+month(start)+'—'+end.slice(0,4)+'年'+month(end);
+  }
+  return month(start)===month(end)?month(start):month(start)+'—'+month(end);
 }
 function recordOf(c, day=todayStr()){
   if(c._custom){
@@ -743,11 +806,42 @@ function recordOf(c, day=todayStr()){
   if(personal.start) delete conflicts.start;
   if(personal.end) delete conflicts.end;
   const ambiguous=Object.keys(conflicts).length>0 || (verified.issues.length>0 && !(personal.start&&personal.end));
-  const timing={...verified,start,end,conflicts,ambiguous,confirmedEndOnly:hasOverride};
-  return {...source,start:start?.date||'',end:end?.date||'',timing,estimated:source.inferred==='month',hasOverride};
+  const timing={...verified,start,end,conflicts,ambiguous,confirmedEndOnly:hasOverride||source.state==='open'};
+  const monthStart=validDate(source.start), monthEnd=validDate(source.end);
+  const monthLabel=(!end||ambiguous)&&source.source!=='official-notice'?referenceMonths(monthStart,monthEnd):'';
+  return {...source,start:start?.date||'',end:end?.date||'',timing,monthStart,monthEnd,monthLabel,hasOverride};
 }
 function stateOf(record,now=new Date()){
-  return TimeEngine.status(record.timing,now);
+  const {timing,state,monthEnd}=record;
+  const exact=TimeEngine.status(timing,now);
+  if(record._custom||record._campus){
+    // 没有报名截止日的活动，也能按已确认的举办结束时间归档。
+    if(exact==='nodate'&&!timing.end&&+now>=TimeEngine.boundary(timing.eventEnd,true)) return 'past';
+    return exact;
+  }
+  if(record.hasOverride) return exact;
+  if(state==='closed') return 'past';
+  if(!timing.ambiguous&&(timing.end||timing.start)&&exact!=='nodate') return exact;
+  if(state==='school') return 'school';
+  if(state==='open'&&monthEnd) return monthEnd<todayStr(now)?'past':'live';
+  return 'nodate';
+}
+function shiftMonth(month,offset){
+  const [year,number]=month.split('-').map(Number);
+  return new Date(Date.UTC(year,number-1+offset,1)).toISOString().slice(0,7);
+}
+function archiveAt(record,state){
+  if(state!=='past') return Infinity;
+  const timing=record.timing;
+  const end=timing.end&&!timing.ambiguous?timing.end:timing.eventEnd;
+  const date=end?.date||record.monthEnd;
+  if(!date) return Infinity;
+  // 保留一个自然月，月末遇到短月时取该月最后一天。
+  const month=shiftMonth(date.slice(0,7),1);
+  const lastDay=new Date(shiftMonth(month,1)+'-01T00:00:00Z');
+  lastDay.setUTCDate(0);
+  const target=Math.min(Number(date.slice(8)),lastDay.getUTCDate());
+  return TimeEngine.boundary({...end,date:month+'-'+String(target).padStart(2,'0')},true);
 }
 function isRegistrationOpen(state){
   return state==='today'||state==='soon'||state==='live';
@@ -819,16 +913,17 @@ function updateClock(){
   $('tNow').textContent=shanghaiTime.format(now);
 }
 function renderStats(rows,day){
-  const s={live:0,soon:0,today:0,future:0,past:0,nodate:0};
+  const s={live:0,soon:0,today:0,school:0,future:0,past:0,nodate:0};
   const weekDay=(new Date(day+'T00:00:00Z').getUTCDay()+6)%7;
   for(const row of rows) s[row.state]++;
   const week=rows.filter(({record,state})=>{
     const end=record.timing.end?.date;
-    return end&&state!=='past'&&state!=='nodate'&&TimeEngine.dayDistance(day,end)>=0&&TimeEngine.dayDistance(day,end)<=6-weekDay;
+    return end&&!record.timing.ambiguous&&state!=='past'&&state!=='nodate'&&TimeEngine.dayDistance(day,end)>=0&&TimeEngine.dayDistance(day,end)<=6-weekDay;
   }).length;
   $('stats').innerHTML=[
     ['竞赛目录',competitions.length,''],['校内活动',campusActivities.length,''],['🟢 可报名',s.today+s.soon+s.live,'var(--green)'],
-    ['🟠 即将截止',s.soon,'var(--orange)'],['🔴 未开放',s.future,'var(--red)'],['时间待核实',s.nodate,'var(--sub)']
+    ['🟠 即将截止',s.soon+s.today,'var(--orange)'],['校内报名',s.school,'#4c63a8'],
+    ['🔴 未开放',s.future,'var(--red)'],['时间待核实',s.nodate,'var(--sub)']
   ].map(([label,value,color])=>'<div class="stat"><span>'+label+'</span><b style="color:'+color+'">'+value+'</b></div>').join('');
   $('cToday').textContent=s.today;
   $('cWeek').textContent=week;
@@ -864,7 +959,9 @@ function renderEmpty(rows,hasMatches){
   $('resetFilters').hidden=true;
   if(hasMatches) return;
   const message=$('emptyMessage');
-  if(filter==='star'&&!rows.some(({c})=>isStarred(c.id))){
+  if(filter==='star'&&rows.some(({c})=>isStarred(c.id))&&rows.every(row=>!isStarred(row.c.id)||row.archived)){
+    message.textContent='收藏的活动已截止超过一个月。星标已保留，同一比赛更新报名期后会重新出现。';
+  }else if(filter==='star'&&!rows.some(({c})=>isStarred(c.id))){
     message.textContent='还没有收藏。打开「全部」，点卡片右上角的星星即可收藏。';
   }else if(filter==='manual'&&!customActivities.length){
     message.textContent='还没有手动活动。点「添加活动」，可粘贴通知正文或直接填写活动名称。';
@@ -876,21 +973,100 @@ function renderEmpty(rows,hasMatches){
   }
 }
 
+function calendarEvents(row){
+  const {c,record}=row, t=record.timing;
+  const events=[];
+  function add(date,kind,label,time=''){
+    if(validDate(date)) events.push({date,kind,label,time});
+  }
+  if(!t.ambiguous){
+    add(t.start?.date,'open','报名开始',t.start?.time);
+    add(t.end?.date,'close',t.end?.exclusive&&!t.end.time?'此前截止':'报名截止',t.end?.time);
+  }
+  if(c.schedule?.length){
+    for(const item of c.schedule) add(item.date,'event',item.title,item.time);
+  }else{
+    add(t.eventStart?.date,'event','举办开始',t.eventStart?.time);
+    add(t.eventEnd?.date,'event','举办结束',t.eventEnd?.time);
+  }
+  return events.sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time));
+}
+
+function renderCalendar(rows,day,renderCard){
+  const showReferences=$('calendar').querySelector('.month-refs')?.open;
+  if(!calendarMonth) calendarMonth=day.slice(0,7);
+  const month=calendarMonth;
+  const [year,number]=month.split('-').map(Number);
+  const length=new Date(Date.UTC(year,number,0)).getUTCDate();
+  const offset=(new Date(Date.UTC(year,number-1,1)).getUTCDay()+6)%7;
+  const daily=new Map(), agenda=[], references=[];
+  for(const row of rows){
+    const r=row.record;
+    const events=calendarEvents(row).filter(event=>event.date.startsWith(month));
+    for(const event of events){
+      if(!daily.has(event.date)) daily.set(event.date,[]);
+      daily.get(event.date).push({...event,name:row.c.name});
+    }
+    const matches=selectedDay?events.filter(event=>event.date===selectedDay):events;
+    const first=selectedDay||month+'-01', last=selectedDay||month+'-'+length;
+    const during=!r.timing.ambiguous&&r.start&&r.end&&r.start<=last&&r.end>=first&&
+      !(r.timing.end.exclusive&&!r.timing.end.time&&r.end===first);
+    if(matches.length||during) agenda.push({row,matches});
+    if(r.monthLabel&&r.monthStart<=last&&r.monthEnd>=first) references.push(row);
+  }
+  const days=Array.from('一二三四五六日',name=>'<div class="month-weekday">周'+name+'</div>');
+  const pad='<div class="month-pad" aria-hidden="true"></div>';
+  days.push(pad.repeat(offset));
+  for(let n=1;n<=length;n++){
+    const date=month+'-'+String(n).padStart(2,'0');
+    const entries=daily.get(date)||[];
+    const marks=entries.slice(0,2).map(event=>
+      '<span class="cal-mark cal-'+event.kind+'">'+esc(event.label)+' · '+esc(event.name)+'</span>').join('');
+    const more=entries.length>2?'<span class="cal-more">+'+(entries.length-2)+'</span>':'';
+    const description=entries.map(event=>event.label+' '+event.name).join('，');
+    days.push('<button type="button" class="cal-day" data-day="'+date+'" aria-pressed="'+(date===selectedDay)+'" '+
+      (date===day?'aria-current="date" ':'')+'aria-label="'+esc(date+' '+description)+'"><b>'+n+'</b>'+marks+more+'</button>');
+  }
+  days.push(pad.repeat((7-(offset+length)%7)%7));
+  const title=selectedDay?number+'月'+Number(selectedDay.slice(8))+'日':'本月日程';
+  const info=selectedDay?'<button type="button" data-day="">查看整月</button>':'';
+  agenda.sort((a,b)=>(a.matches[0]?.date||'9999').localeCompare(b.matches[0]?.date||'9999'));
+  const cards=agenda.map(({row,matches})=>{
+    const label=matches.map(event=>number+'月'+Number(event.date.slice(8))+'日 '+event.time+' '+event.label).join('、');
+    const period=selectedDay?'当天在报名期内':'报名期覆盖本月';
+    return '<div class="agenda-item"><div class="agenda-label">'+esc(label||period)+'</div>'+renderCard(row)+'</div>';
+  }).join('');
+  const refList=references.length&&!selectedDay?'<details class="month-refs"'+(showReferences?' open':'')+'><summary>报名参考月份包含本月 · '+references.length+
+    ' 项（未排入具体日期）</summary><div class="grid">'+references.map(renderCard).join('')+'</div></details>':'';
+  $('calendar').innerHTML='<div class="month-panel"><div class="month-tools"><div class="month-controls">'+
+    '<button type="button" data-month-step="-1" aria-label="上个月">‹</button><h2 aria-live="polite">'+year+' 年 '+number+' 月</h2>'+
+    '<button type="button" data-month-step="1" aria-label="下个月">›</button><button type="button" data-current-month>回到本月</button></div>'+
+    '<div class="month-key"><span class="cal-open">报名开始</span><span class="cal-close">报名截止</span><span class="cal-event">活动日程</span></div></div>'+
+    '<div class="month-days">'+days.join('')+'</div></div>'+
+    '<h2 class="agenda-title">'+title+' <small>'+agenda.length+' 项</small>'+info+'</h2>'+
+    (cards?'<div class="grid">'+cards+'</div>':rows.length?'<p class="hint">所选时间暂无已确认的日程。</p>':'')+refList;
+}
+
 function render(now=new Date()){
   const day=todayStr(now);
   renderedDay=day;
   const q=$('q').value.trim().toLowerCase(), level=$('lv').value;
   const rows=allItems().map(c=>{
     const record=recordOf(c,day);
-    return {c,record,state:stateOf(record,now)};
+    const state=stateOf(record,now);
+    const hideAt=archiveAt(record,state);
+    return {c,record,state,hideAt,archived:+now>=hideAt};
   });
   nextRenderAt=Infinity;
-  for(const {record} of rows){
-    for(const at of [TimeEngine.boundary(record.timing.start,false),TimeEngine.boundary(record.timing.end,true)]){
+  for(const {record,hideAt} of rows){
+    for(const at of [hideAt,TimeEngine.boundary(record.timing.start,false),TimeEngine.boundary(record.timing.end,true)]){
       if(at>+now&&at<nextRenderAt) nextRenderAt=at;
     }
   }
-  const results=rows.filter(({c,state})=>{
+  $('archiveOption').hidden=filter!=='past';
+  const includeArchive=filter==='past'&&$('showArchive').checked;
+  const results=rows.filter(({c,state,archived})=>{
+    if(archived&&!includeArchive) return false;
     if(filter==='star'&&!isStarred(c.id)) return false;
     if(filter==='manual'&&!c._custom) return false;
     const matchesState=filter==='live'?isRegistrationOpen(state):
@@ -903,23 +1079,30 @@ function render(now=new Date()){
   function rank(row){
     if(row.state==='today') return 0;
     if(row.state==='soon') return TimeEngine.dayDistance(day,row.record.timing.end.date)<=3?1:2;
-    return {live:3,future:4,past:5,nodate:6}[row.state];
+    return {live:3,school:4,future:5,past:6,nodate:7}[row.state];
   }
-  const cutoff=row=>row.record.timing.end?TimeEngine.boundary(row.record.timing.end,true):Infinity;
+  const cutoff=row=>row.record.timing.end&&!row.record.timing.ambiguous?TimeEngine.boundary(row.record.timing.end,true):Infinity;
   results.sort((a,b)=>{
-    const deadlineOrder=rank(a)-rank(b)||cutoff(a)-cutoff(b);
+    const byDate=a.state==='past'&&b.state==='past'?
+      (Number.isFinite(b.hideAt)?b.hideAt:0)-(Number.isFinite(a.hideAt)?a.hideAt:0):cutoff(a)-cutoff(b);
+    const deadlineOrder=rank(a)-rank(b)||byDate;
     if(filter==='live'&&deadlineOrder) return deadlineOrder;
     return priority(a.c)-priority(b.c)||deadlineOrder||
       (a.c.level||'Z').localeCompare(b.c.level||'Z')||(a.c.seq||0)-(b.c.seq||0);
   });
   const renderCard=({c,record:r,state:st})=>{
     const custom=!!c._custom, starred=isStarred(c.id), timing=r.timing;
-    const days=timing.end&&isRegistrationOpen(st)?TimeEngine.dayDistance(day,timing.end.date):null;
+    const days=timing.end&&!timing.ambiguous&&isRegistrationOpen(st)?TimeEngine.dayDistance(day,timing.end.date):null;
     const countdown=days===null?'':days===0?'今日截止':'剩 '+days+' 天';
     const dateLines=[];
     const conflict=timing.conflicts||{};
-    const registration=periodLine('报名期',timing.start,timing.end,conflict.start||conflict.end);
-    dateLines.push(registration||'<div class="period"><b>报名期</b> 时间待核实</div>');
+    const registration=timing.ambiguous?'':periodLine('报名期',timing.start,timing.end,false);
+    const fallback={past:'已截止，具体日期未核实',school:'请向学院确认校内安排',live:'赛事库标为开放，请核对本校或赛道截止日'};
+    dateLines.push(registration||'<div class="period"><b>报名期</b> '+(fallback[st]||'时间待核实')+'</div>');
+    if(r.monthLabel){
+      const history=timing.historical?'（往届）':'';
+      dateLines.push('<div class="month-reference">报名参考：'+r.monthLabel+history+'</div>');
+    }
     const event=periodLine('举办期',timing.eventStart,timing.eventEnd,conflict.eventStart||conflict.eventEnd);
     if(event) dateLines.push(event);
     if(countdown) dateLines.push('<span class="countdown'+(days===0?' today':'')+'">'+countdown+'</span>');
@@ -942,15 +1125,18 @@ function render(now=new Date()){
       (custom&&c.place?'<div class="host">📍 地点：'+esc(c.place)+'</div>':'')+
       dateLines.join('')+cardLinks(r,st,custom||c._campus)+operations+'</article>';
   };
-  const grid=$('grid'), timeline=$('timeline');
+  const grid=$('grid'), timeline=$('timeline'), calendar=$('calendar');
   grid.hidden=activeView!=='cards';
   timeline.hidden=activeView!=='timeline';
+  calendar.hidden=activeView!=='calendar';
+  if(activeView==='calendar') renderCalendar(results,day,renderCard);
+  else calendar.replaceChildren();
   grid.innerHTML=activeView==='cards'?results.map(renderCard).join(''):'';
   if(activeView==='timeline'){
     const months=new Map();
     for(const row of results){
       const t=row.record.timing;
-      const keys=new Set([t.start?.date.slice(0,7),t.end?.date.slice(0,7)].filter(Boolean));
+      const keys=new Set(t.ambiguous?[]:[t.start?.date.slice(0,7),t.end?.date.slice(0,7)].filter(Boolean));
       if(!keys.size) keys.add('9999');
       for(const key of keys){
         if(!months.has(key)) months.set(key,[]);
@@ -958,7 +1144,7 @@ function render(now=new Date()){
       }
     }
     timeline.innerHTML=[...months.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([key,items])=>{
-      const label=key==='9999'?'报名时间待核实':key.replace('-',' 年 ')+' 月';
+      const label=key==='9999'?'暂无准确报名日期':key.replace('-',' 年 ')+' 月';
       return '<section class="timeline-group"><h2>'+label+'<small>'+items.length+' 项</small></h2><div class="grid">'+
         items.map(renderCard).join('')+'</div></section>';
     }).join('');
@@ -1266,8 +1452,8 @@ function init(){
   $('totalTop').textContent=competitions.length;
   render();
 }
-$('q').addEventListener('input',()=>render());
-$('lv').addEventListener('change',()=>render());
+$('q').addEventListener('input',()=>{selectedDay='';render();});
+$('lv').addEventListener('change',()=>{selectedDay='';render();});
 $('tabs').addEventListener('click',e=>{
   const tab=e.target.closest('.tab');
   if(!tab) return;
@@ -1276,19 +1462,23 @@ $('tabs').addEventListener('click',e=>{
     button.setAttribute('aria-pressed',String(button===tab));
   }
   filter=tab.dataset.f;
+  $('showArchive').checked=false;
+  selectedDay='';
   render();
 });
+$('showArchive').addEventListener('change',()=>render());
 $('resetFilters').addEventListener('click',()=>{
   $('q').value='';
   $('lv').value='';
   render();
   $('q').focus();
 });
-for(const [id,view] of [['cardsView','cards'],['timelineView','timeline']]){
+for(const [id,view] of [['cardsView','cards'],['timelineView','timeline'],['calendarView','calendar']]){
   $(id).addEventListener('click',()=>{
     activeView=view;
     $('cardsView').setAttribute('aria-pressed',String(view==='cards'));
     $('timelineView').setAttribute('aria-pressed',String(view==='timeline'));
+    $('calendarView').setAttribute('aria-pressed',String(view==='calendar'));
     render();
   });
 }
@@ -1301,6 +1491,19 @@ function handleCardButton(e){
 }
 $('grid').addEventListener('click',handleCardButton);
 $('timeline').addEventListener('click',handleCardButton);
+$('calendar').addEventListener('click',handleCardButton);
+$('calendar').addEventListener('click',e=>{
+  const control=e.target.closest('[data-month-step],[data-day],[data-current-month]');
+  if(!control) return;
+  if(control.hasAttribute('data-day')){
+    selectedDay=selectedDay===control.dataset.day?'':control.dataset.day;
+  }else{
+    calendarMonth=control.hasAttribute('data-current-month')?todayStr().slice(0,7):
+      shiftMonth(calendarMonth,Number(control.dataset.monthStep));
+    selectedDay='';
+  }
+  render();
+});
 $('btnManage').addEventListener('click',openManage);
 $('mClose').addEventListener('click',()=>$('dlg').classList.remove('show'));
 $('mQ').addEventListener('input',renderManage);
