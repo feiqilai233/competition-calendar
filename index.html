@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>广软学生日历 · 竞赛考证考公考编（0.10）</title>
+<title>趁早日历 · 竞赛考证考公考编（0.11）</title>
 <style>
 :root{
   --bg:#f5f7fb;--card:#fff;--ink:#1f2733;--sub:#6b7688;--line:#e5eaf2;
@@ -91,7 +91,7 @@ input:focus,select:focus{outline:2px solid #c9d8ff;border-color:var(--brand)}
 .month-refs>summary{cursor:pointer;color:#405678;font-size:14px;margin-bottom:10px}
 .month-refs .grid{margin-top:8px}
 [hidden]{display:none!important}
-/* 0.10 · 一级分类、冻结操作区、费用状态与考试节点配色 */
+/* 0.11 · 一级分类、冻结操作区、费用状态与考试节点配色 */
 .primary-nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0 10px;min-width:0}
 .nav-btn{flex:0 0 auto;padding:8px 15px;border-radius:9px;border:1px solid #cdd9ee;background:#fff;color:#31517f;cursor:pointer;font-weight:600;white-space:nowrap}
 .nav-btn[aria-current="true"],.nav-btn.on{background:var(--brand);border-color:var(--brand);color:#fff}
@@ -130,38 +130,36 @@ input:focus,select:focus{outline:2px solid #c9d8ff;border-color:var(--brand)}
 .item.st-x-reference,.item.st-x-unknown,.item.st-x-ended,.item.st-x-archived{border-left-color:var(--grey)}
 #results{scroll-margin-top:calc(var(--sticky-top,0px) + 10px);padding-top:var(--sticky-comp,0px)}
 .stuck-summary{display:none}
-body.is-stuck .sticky-zone{background:#fff;box-shadow:0 7px 20px rgba(20,40,80,.13)}
-body.is-stuck .sticky-inner{max-height:20vh;max-height:20dvh;overflow-y:auto;overflow-x:hidden;padding:6px 18px 4px}
-body.is-stuck.sticky-expanded .sticky-inner{max-height:36vh;max-height:36dvh}
-body.is-stuck .primary-nav{margin:0 0 4px;gap:5px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
-body.is-stuck .nav-btn{padding:4px 10px;font-size:12px;border-radius:7px}
-body.is-stuck .toolbar{margin:4px 0;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
-body.is-stuck input,body.is-stuck select,body.is-stuck button{padding:6px 8px;font-size:12px}
-body.is-stuck #q{flex:1 1 180px;min-width:130px}
-body.is-stuck #advancedFilters{display:none}
-body.is-stuck.sticky-expanded #advancedFilters{display:flex}
-body.is-stuck .tabs{margin-bottom:4px;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
-body.is-stuck .tab{padding:4px 10px;font-size:12px}
-body.is-stuck .views{margin-bottom:4px;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
-body.is-stuck .archive-option{margin-left:0;white-space:nowrap;font-size:11px}
-body.is-stuck .stats{flex-wrap:nowrap;overflow-x:auto;gap:6px;margin-bottom:2px;padding-bottom:2px}
-body.is-stuck .stat{flex:0 0 auto;padding:3px 9px;display:flex;align-items:baseline;gap:6px;border-radius:7px}
-body.is-stuck .stat b{display:inline;font-size:15px;margin:0}.body.is-stuck .stat span{font-size:11px}
-body.is-stuck .stat span{font-size:11px}
+.sticky-zone{background:#fff;box-shadow:0 7px 20px rgba(20,40,80,.13)}
+.sticky-zone .sticky-inner{padding:6px 18px 4px}
+
+.sticky-zone .primary-nav{margin:0 0 4px;gap:5px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+.sticky-zone .nav-btn{padding:4px 10px;font-size:12px;border-radius:7px}
+.sticky-zone .toolbar{margin:4px 0;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+.sticky-zone input,.sticky-zone select,.sticky-zone button{padding:6px 8px;font-size:12px}
+.sticky-zone #q{flex:1 1 180px;min-width:130px}
+.sticky-zone #advancedFilters{display:none}
+#stickyZone #advancedFilters.open{display:flex}
+.sticky-zone .tabs{margin-bottom:4px;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+.sticky-zone .tab{padding:4px 10px;font-size:12px}
+.sticky-zone .views{margin-bottom:4px;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+.sticky-zone .archive-option{margin-left:0;white-space:nowrap;font-size:11px}
+.sticky-zone .stats{flex-wrap:nowrap;overflow-x:auto;gap:6px;margin-bottom:2px;padding-bottom:2px}
+.sticky-zone .stat{flex:0 0 auto;padding:3px 9px;display:flex;align-items:baseline;gap:6px;border-radius:7px}
+.sticky-zone .stat b{display:inline;font-size:15px;margin:0}..sticky-zone .stat span{font-size:11px}
+.sticky-zone .stat span{font-size:11px}
 @media(max-width:700px){
   .primary-nav{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:3px;margin:12px 0 8px}
   .nav-btn{padding:7px 12px;font-size:13px}
   #advancedFilters{display:none}
   #advancedFilters.open{display:flex}
-  #mobileFilterToggle{display:inline-flex}
   .sticky-toggle{display:inline-flex}
   .advanced-filters select{max-width:calc(100vw - 100px)}
-  body.is-stuck .sticky-inner{padding:5px 14px 3px}
-  body.is-stuck #toolbar #btnManage,body.is-stuck #toolbar #btnAddAct{flex:0 0 auto}
-  body.is-stuck #btnExportCurrent,body.is-stuck #btnExportStarred{flex:0 0 auto}
-  body.is-stuck .stat span{font-size:10px}
+  .sticky-zone .sticky-inner{padding:5px 14px 3px}
+  .sticky-zone #toolbar #btnManage,.sticky-zone #toolbar #btnAddAct{flex:0 0 auto}
+  .sticky-zone #btnExportCurrent,.sticky-zone #btnExportStarred{flex:0 0 auto}
+  .sticky-zone .stat span{font-size:10px}
 }
-@media(min-width:701px){#mobileFilterToggle{display:none}}
 @media(max-width:700px){
   .month-tools{padding:12px;gap:12px}
   .month-controls{width:100%;justify-content:space-between;gap:4px}
@@ -250,13 +248,36 @@ body.is-stuck .stat span{font-size:11px}
 .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
 footer{text-align:center;color:var(--sub);font-size:12px;padding:34px 0 26px}
 .mut{color:#a0a8b5}
+
+#stickyInner{display:grid;gap:5px;padding-block:8px}
+#stickyInner>*{margin:0;min-width:0}
+#stickyInner :is(.tabs,.toolbar,.primary-nav,.stats,.views){scrollbar-width:thin;white-space:nowrap;padding-bottom:0}
+#stickyInner button{flex-shrink:0;white-space:nowrap}
+#stickyInner .stat{padding:2px 8px;background:#f4f7fd;border:0}
+#stickyInner .stat b{font-size:13px}
+#stickyInner #stickyToggle{order:-1}
+#results{padding-top:14px}
+@media(min-width:1100px){
+ #stickyInner{grid-template-columns:1fr auto}
+ #stickyInner>*{grid-column:1/-1}
+ #stickyInner #primaryNav{grid-area:1/1}
+ #stickyInner #toolbar{grid-area:1/2}
+ #stickyInner #q{flex:1 1 135px!important;width:135px}
+ #stickyInner .nav-btn{padding:6px 8px}
+}
+@media(max-width:700px){
+ #stickyInner #q{flex:1 0 140px!important}
+ #stickyInner .advanced-filters{flex-wrap:nowrap;overflow-x:auto}
+ #stickyInner .advanced-filters label{flex:none}
+}
+@media(max-height:490px){.sticky-zone{position:static}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <h1>广州软件学院 · 广软学生日历</h1>
-    <p>依据《广州软件学院大学生综合竞赛目录（2026年）》收录 <b id="totalTop">—</b> 项竞赛，并整合考证、考公考编与升学日程 · 0.10</p>
+    <h1>趁早日历 · 广软版</h1>
+    <p>依据《广州软件学院大学生综合竞赛目录（2026年）》收录 <b id="totalTop">—</b> 项竞赛，并整合考证、考公考编与升学日程 · 0.11</p>
     <div class="clock">
       <div><b id="dNow">—</b><span>今天（北京时间）</span></div>
       <div><b id="wNow">—</b><span>星期</span></div>
@@ -290,7 +311,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:34px 0 26px}
   </nav>
 
   <div class="toolbar" id="toolbar">
-    <input id="q" type="search" placeholder="搜索名称 / 类别 / 主办方 / 节点…" style="flex:1 1 200px">
+    <input id="q" type="search" placeholder="搜索竞赛、考试…" style="flex:1 1 200px">
     <select id="lv" aria-label="级别筛选">
       <option value="">全部级别</option>
       <option value="A+">A+ 级</option><option value="A">A 级</option>
@@ -298,8 +319,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:34px 0 26px}
     </select>
     <button class="btn ghost" id="btnManage">管理日期</button>
     <button class="btn" id="btnAddAct">＋ 添加活动</button>
-    <button class="btn ghost sticky-toggle" id="stickyToggle" type="button" aria-pressed="false">展开操作区</button>
-    <button class="btn ghost" id="mobileFilterToggle" type="button" aria-expanded="false">筛选</button>
+    <button class="btn ghost sticky-toggle" id="stickyToggle" type="button" aria-pressed="false">更多筛选</button>
   </div>
 
   <div class="advanced-filters" id="advancedFilters" aria-label="次要筛选">
@@ -421,7 +441,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:34px 0 26px}
 </div>
 
 <footer>
-  广软学生日历 0.10 · 目录赛事库快照 2026-08-02 · 考试数据核验至 2026-12-17 · 全部时间均为北京时间<br>
+  趁早日历 0.11 · 目录赛事库快照 2026-08-02 · 考试数据核验至 2026-12-17 · 全部时间均为北京时间<br>
   <span class="mut">费用未知不等于免费；四六级等校内报名时间待学校通知；往年参考不作为本期提醒。数据已内联，双击即可打开 · 个人日期与收藏保存在本浏览器</span>
 </footer>
 
@@ -750,7 +770,7 @@ const editedTimeFields=new Set();
 const $=id=>document.getElementById(id);
 const levelName={'A+':'A+ 级','A':'A 级','B+':'B+ 级','B':'B 级','C':'C 级'};
 const stateText={today:'今日截止',live:'🟢 可报名',soon:'🟠 即将截止',school:'校内报名',future:'🔴 未开放',past:'已截止',nodate:'时间待核实'};
-/* ── 0.10 考试模块：独立节点、精细状态、费用与 .ics ── */
+/* ── 0.11 考试模块：独立节点、精细状态、费用与 .ics ── */
 const EXAMS=Array.isArray(INLINE_EXAMS)?INLINE_EXAMS.filter(e=>e&&typeof e.id==='string'&&e.title):[];
 const EXAM_VERIFIED='2026-12-17';
 const examKindLabel={'announcement':'公告发布','registration':'报名','registrationOpen':'报名开始','registrationClose':'报名截止','payment':'缴费截止','ticket':'准考证打印','written':'笔试','exam':'考试','interview':'面试','result':'成绩查询','certificate':'证书领取','event':'活动举办','custom':'我的活动'};
@@ -808,9 +828,9 @@ function examCalendarEvents(e){
 function icsEscape(s){return String(s??'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/[,;]/g,'\\$&');}
 function foldICS(line){const enc=new TextEncoder();let out='',bytes=0;for(const ch of line){const n=enc.encode(ch).length;if(bytes+n>75){out+='\r\n ';bytes=1;}out+=ch;bytes+=n;}return out;}
 function buildExamICS(rows,now=new Date(),allowReference=false){
-  const stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//GZUS Student Calendar//CN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:广软学生日历'];
+  const stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//GZUS Student Calendar//CN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:趁早日历'];
   let written=0;
-  for(const row of rows){const e=row.exam||row.c;if(!e||!e._exam)continue;const official=examIsOfficialCurrent(e);if(!official&&!allowReference)continue;const events=examEvents(e);events.forEach((ev,i)=>{for(const d of examEventDates(ev)){const kind=ev.label||examKindLabel[ev.kind]||'考试节点';written++;lines.push('BEGIN:VEVENT','UID:'+e.id+'-'+i+'-'+d.replaceAll('-','')+'@gzus.calendar','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+d.replaceAll('-',''),'DTEND;VALUE=DATE:'+addDate(d,1).replaceAll('-',''),'SUMMARY:'+icsEscape('【广软学生日历】'+(e.short||e.title)+' · '+kind),'DESCRIPTION:'+icsEscape((ev.label||kind)+'｜'+e.title+'\n'+(ev.note||'')+'\n依据：'+(official?'官方已公布日程':'参考日程，非当年正式预告')+'\n核验：'+EXAM_VERIFIED+'\n官方来源：'+examSourceUrl(e)),'URL:'+examSourceUrl(e),'CATEGORIES:'+icsEscape((e.section==='cert'?'考证与技能':e.section==='recruit'?'考公考编':'升学考试')+','+asText(e.category)),'TRANSP:TRANSPARENT','END:VEVENT');}});}
+  for(const row of rows){const e=row.exam||row.c;if(!e||!e._exam)continue;const official=examIsOfficialCurrent(e);if(!official&&!allowReference)continue;const events=examEvents(e);events.forEach((ev,i)=>{for(const d of examEventDates(ev)){const kind=ev.label||examKindLabel[ev.kind]||'考试节点';written++;lines.push('BEGIN:VEVENT','UID:'+e.id+'-'+i+'-'+d.replaceAll('-','')+'@gzus.calendar','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+d.replaceAll('-',''),'DTEND;VALUE=DATE:'+addDate(d,1).replaceAll('-',''),'SUMMARY:'+icsEscape('【趁早日历】'+(e.short||e.title)+' · '+kind),'DESCRIPTION:'+icsEscape((ev.label||kind)+'｜'+e.title+'\n'+(ev.note||'')+'\n依据：'+(official?'官方已公布日程':'参考日程，非当年正式预告')+'\n核验：'+EXAM_VERIFIED+'\n官方来源：'+examSourceUrl(e)),'URL:'+examSourceUrl(e),'CATEGORIES:'+icsEscape((e.section==='cert'?'考证与技能':e.section==='recruit'?'考公考编':'升学考试')+','+asText(e.category)),'TRANSP:TRANSPARENT','END:VEVENT');}});}
   lines.push('END:VCALENDAR');return lines.map(foldICS).join('\r\n')+'\r\n';
 }
 function downloadICS(filename,ics){
@@ -1746,27 +1766,22 @@ function init(){
   loadStarred();
   $('totalTop').textContent=competitions.length;
   render();
+  if(window.ResizeObserver) new ResizeObserver(syncSticky).observe($('stickyZone'));
+  window.addEventListener('resize',syncSticky);
   syncSticky();
-  window.addEventListener('scroll',syncSticky,{passive:true});window.addEventListener('resize',syncSticky);
-  if('IntersectionObserver' in window){
-    const sentinel=document.createElement('div');sentinel.id='stickySentinel';sentinel.style.cssText='position:absolute;top:140px;height:1px;width:1px';document.body.prepend(sentinel);
-    new IntersectionObserver(entries=>{
-      const stuck=!entries[0].isIntersecting;document.body.classList.toggle('is-stuck',stuck);
-      $('stickyToggle').hidden=!stuck;
-      document.documentElement.style.setProperty('--sticky-top',stuck?($('stickyZone').getBoundingClientRect().height)+'px':'0px');
-    },{threshold:[0]}).observe(sentinel);
-  }
 }
 function syncSticky(){
-  const zone=$('stickyZone');document.body.classList.toggle('is-stuck',window.scrollY>150);
-  $('stickyToggle').hidden=window.scrollY<=150;
-  document.documentElement.style.setProperty('--sticky-top',window.scrollY>150?(zone.getBoundingClientRect().height)+'px':'0px');
+  const z=$('stickyZone');
+  const h=getComputedStyle(z).position==='sticky'?z.offsetHeight:0;
+  $('results').style.setProperty('--sticky-top',h+'px');
 }
-function scrollToResults(){const target=$('results');if(window.scrollY>150&&target)target.scrollIntoView({behavior:'smooth',block:'start'});}
+function scrollToResults(){
+  if($('stickyZone').getBoundingClientRect().top<=0) $('results').scrollIntoView({block:'start'});
+}
 function mainFiltersChanged(fn){fn();syncSticky();scrollToResults();}
 function stickyExport(mode){
   const rows=mode==='starred'?examRows().filter(row=>isStarred(row.c.id)):(window.__gzusVisibleExamRows?window.__gzusVisibleExamRows():examRows());
-  downloadICS((mode==='starred'?'广软学生日历_收藏日程':'广软学生日历_当前日程')+'_'+todayStr()+'.ics',buildExamICS(rows,new Date()));
+  downloadICS((mode==='starred'?'趁早日历_收藏日程':'趁早日历_当前日程')+'_'+todayStr()+'.ics',buildExamICS(rows,new Date()));
 }
 $('q').addEventListener('input',()=>{selectedDay='';render();});
 $('lv').addEventListener('change',()=>{selectedDay='';render();});
@@ -1778,11 +1793,10 @@ $('primaryNav').addEventListener('click',e=>{
   mainFiltersChanged(()=>{selectedDay='';render();});
 });
 $('stickyToggle').addEventListener('click',()=>{
-  const expanded=document.body.classList.toggle('sticky-expanded');
-  $('stickyToggle').setAttribute('aria-pressed',String(expanded));$('stickyToggle').textContent=expanded?'收起操作区':'展开操作区';syncSticky();
-});
-$('mobileFilterToggle').addEventListener('click',()=>{
-  const open=$('advancedFilters').classList.toggle('open');$('mobileFilterToggle').setAttribute('aria-expanded',String(open));syncSticky();
+  const open=$('advancedFilters').classList.toggle('open');
+  $('stickyToggle').setAttribute('aria-pressed',String(open));
+  $('stickyToggle').textContent=open?'收起筛选':'更多筛选';
+  syncSticky();
 });
 $('tabs').addEventListener('click',e=>{
   const tab=e.target.closest('.tab');
@@ -1818,7 +1832,7 @@ function handleCardButton(e){
   if(button.dataset.star) toggleStar(button.dataset.star);
   else if(button.dataset.edit) openAddAct(button.dataset.edit);
   else if(button.dataset.del) delCustom(button.dataset.del);
-  else if(button.dataset.exportExam){const exam=EXAMS.find(x=>x.id===button.dataset.exportExam);if(exam)downloadICS('广软学生日历_'+(exam.short||exam.title)+'.ics',buildExamICS([{exam:{...exam,_exam:true}}]));}
+  else if(button.dataset.exportExam){const exam=EXAMS.find(x=>x.id===button.dataset.exportExam);if(exam)downloadICS('趁早日历_'+(exam.short||exam.title)+'.ics',buildExamICS([{exam:{...exam,_exam:true}}]));}
 }
 $('grid').addEventListener('click',handleCardButton);
 $('timeline').addEventListener('click',handleCardButton);
