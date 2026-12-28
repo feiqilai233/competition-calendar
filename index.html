@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>趁早日历 · 竞赛考证考公考编（0.15）</title>
+<title>趁早日历 · 竞赛考证考公考编（0.16）</title>
 <style>
 :root{
   --bg:#f5f7fb;--card:#fff;--ink:#1f2733;--sub:#6b7688;--line:#e5eaf2;
@@ -91,7 +91,7 @@ input:focus,select:focus{outline:2px solid #c9d8ff;border-color:var(--brand)}
 .month-refs>summary{cursor:pointer;color:#405678;font-size:14px;margin-bottom:10px}
 .month-refs .grid{margin-top:8px}
 [hidden]{display:none!important}
-/* 0.15 · 一级分类、冻结操作区、费用状态与考试节点配色 */
+/* 0.16 · 一级分类、冻结操作区、费用状态与考试节点配色 */
 .primary-nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0 10px;min-width:0}
 .nav-btn{flex:0 0 auto;padding:8px 15px;border-radius:9px;border:1px solid #cdd9ee;background:#fff;color:#31517f;cursor:pointer;font-weight:600;white-space:nowrap}
 .nav-btn[aria-current="true"],.nav-btn.on{background:var(--brand);border-color:var(--brand);color:#fff}
@@ -322,13 +322,20 @@ header p{display:none}
 .jumps{justify-content:flex-start;margin:0 0 18px}
 .jumps button,.pager button{padding:6px 10px;font-size:13px;cursor:pointer;color:#2454a4}
 .pager button:disabled{opacity:.45;cursor:default}
+.state.x-regClosed{background:var(--grey)}.item.st-x-regClosed{border-left-color:var(--grey)}
+.province{color:var(--brand)!important;font-weight:700}
+.province select{border-color:var(--brand);background:white}
+@media(max-width:600px){#stickyInner #advancedFilters.open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#stickyInner .advanced-filters label{min-width:0}
+#stickyInner .advanced-filters select{min-width:0;width:100%;min-height:34px;padding:4px}
+#stickyInner .advanced-filters[hidden]{display:none}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
     <h1>趁早日历 · 广软版</h1>
-    <p>依据《广州软件学院大学生综合竞赛目录（2026年）》收录 <b id="totalTop">—</b> 项竞赛，并整合考证、考公考编与升学日程 · 0.15</p>
+    <p>依据《广州软件学院大学生综合竞赛目录（2026年）》收录 <b id="totalTop">—</b> 项竞赛，并整合考证、考公考编与升学日程 · 0.16</p>
     <div class="clock">
       <div><b id="dNow">—</b><span>今天（北京时间）</span></div>
       <div><b id="wNow">—</b><span>星期</span></div>
@@ -364,8 +371,9 @@ header p{display:none}
   </div>
 
   <div class="advanced-filters" id="advancedFilters" aria-label="次要筛选">
+    <label class="province">报名考区 <select id="provinceFilter" aria-label="分省报名考区"></select></label>
     <label>考试类别 <select id="examType"><option value="all">全部类别</option></select></label>
-    <label>地区 <select id="regionFilter">
+    <label>适用地区 <select id="regionFilter">
       <option value="priority">优先全国/广东/广软</option><option value="all" selected>全部地区</option>
       <option value="全国">全国</option><option value="广东省">广东省</option><option value="广州">广州</option>
       <option value="江门">江门</option><option value="其他地区">其他地区</option>
@@ -380,7 +388,7 @@ header p{display:none}
     </select></label>
     <label>报名状态 <select id="examStateFilter">
       <option value="all">全部考试状态</option><option value="reference">往年参考</option>
-      <option value="unknown">时间待核实</option><option value="upcoming">尚未开放</option>
+      <option value="unknown">待公布 / 待核实</option><option value="upcoming">尚未开放</option>
       <option value="active">报名中</option><option value="today">今日截止</option><option value="soon">即将截止</option>
       <option value="awaitingExam">报名已截止，等待考试</option><option value="exam">考试进行中</option>
       <option value="awaitingResult">等待成绩</option><option value="ended">本期结束</option>
@@ -483,7 +491,7 @@ header p{display:none}
 </div>
 
 <footer>
-  趁早日历 0.15 · 目录赛事库快照 2026-08-02 · 考试数据核验至 2026-12-17 · 全部时间均为北京时间<br>
+  趁早日历 0.16 · 目录赛事库快照 2026-08-02 · NCRE 核验至 2026-12-29，其他考试见来源 · 全部时间均为北京时间<br>
   <span class="mut">费用未知不等于免费；四六级等校内报名时间待学校通知；往年参考不作为本期提醒。数据已内联，双击即可打开 · 个人日期与收藏保存在本浏览器</span>
 </footer>
 
@@ -812,7 +820,7 @@ const editedTimeFields=new Set();
 const $=id=>document.getElementById(id);
 const levelName={'A+':'A+ 级','A':'A 级','B+':'B+ 级','B':'B 级','C':'C 级'};
 const stateText={today:'今日截止',live:'🟢 可报名',soon:'🟠 即将截止',school:'校内报名',future:'🔴 未开放',past:'已截止',nodate:'时间待核实'};
-/* ── 0.15 考试模块：独立节点、精细状态、费用与 .ics ── */
+/* ── 0.16 考试模块：独立节点、精细状态、费用与 .ics ── */
 const EXAMS=Array.isArray(INLINE_EXAMS)?INLINE_EXAMS.filter(e=>e&&typeof e.id==='string'&&e.title):[];
 const EXAM_VERIFIED='2026-12-17';
 const examKindLabel={'announcement':'公告发布','registration':'报名','registrationOpen':'报名开始','registrationClose':'报名截止','payment':'缴费截止','ticket':'准考证打印','written':'笔试','exam':'考试','interview':'面试','result':'成绩查询','certificate':'证书领取','event':'活动举办','custom':'我的活动'};
@@ -834,8 +842,65 @@ function feeMark(e){const f=examFee(e),amount=f.amount?' · '+f.amount:'',short=
 function examSourceTitle(e){return asText(e.sources?.[0]?.title)||'官方来源';}
 function examSourceUrl(e){return externalUrl(e.sources?.[0]?.url||'');}
 function examIsOfficialCurrent(e){return e.basis==='official'&&e.officialCurrent===true;}
+const regionalData={"provinces":["北京","天津","河北","山西","内蒙古","辽宁","吉林","黑龙江","上海","江苏","浙江","安徽","福建","江西","山东","河南","湖北","湖南","广东","广西","海南","重庆","四川","贵州","云南","西藏","陕西","甘肃","青海","宁夏","新疆"],"items":{"exam-ncre-bj":{"北京":{"verified":"2026-12-29","raw":"2026年12月25日9:00至12月29日17:00","events":[{"kind":"registration","label":"北京报名","start":"2026-12-25","sTime":"09:00","end":"2026-12-29","eTime":"17:00"},{"kind":"exam","label":"北京考试","start":"2027-03-27","end":"2027-03-28","note":"具体场次以准考证为准"}],"fee":{"status":"paid","amount":"75元/科","source":"https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261211_4984419.html"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":"https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261211_4984419.html"},"天津":{"verified":"2026-12-29","raw":"1月4日9:00至1月8日17:00 3月1日9:00至3月5日17:00","events":[{"kind":"registration","label":"天津报名（第1段）","start":"2027-01-04","sTime":"09:00","end":"2027-01-08","eTime":"17:00"},{"kind":"registration","label":"天津报名（第2段）","start":"2027-03-01","sTime":"09:00","end":"2027-03-05","eTime":"17:00"},{"kind":"exam","label":"全国考试窗口","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"unknown"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":""},"河北":{"verified":"2026-12-29","raw":"1月5日9:00至1月13日17:00","events":[{"kind":"registration","label":"河北报名","start":"2027-01-05","sTime":"09:00","end":"2027-01-13","eTime":"17:00"},{"kind":"exam","label":"全国考试窗口","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"unknown"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":""},"山西":{"verified":"2026-12-29","raw":"1月4日9:00至1月13日24:00","events":[{"kind":"registration","label":"山西报名","start":"2027-01-04","sTime":"09:00","end":"2027-01-13","eTime":"24:00"},{"kind":"exam","label":"全国考试窗口","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"unknown"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":""},"内蒙古":{"verified":"2026-12-29","raw":"2026年12月28日9:00至2027年1月6日17:00","events":[{"kind":"registration","label":"内蒙古报名","start":"2026-12-28","sTime":"09:00","end":"2027-01-06","eTime":"17:00"},{"kind":"exam","label":"全国考试窗口","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"unknown"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":""},"辽宁":{"verified":"2026-12-29","raw":"2026年12月24日10:00至2027年1月13日16:00 3月1日10:00至3月8日16:00","events":[{"kind":"registration","label":"辽宁报名（第1段）","start":"2026-12-24","sTime":"10:00","end":"2027-01-13","eTime":"16:00"},{"kind":"registration","label":"辽宁报名（第2段）","start":"2027-03-01","sTime":"10:00","end":"2027-03-08","eTime":"16:00"},{"kind":"exam","label":"全国考试窗口","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"unknown"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":""},"吉林":{"verified":"2026-12-29","raw":"2026年12月24日9:00至2027年1月13日16:00","events":[{"kind":"registration","label":"吉林报名","start":"2026-12-24","sTime":"09:00","end":"2027-01-13","eTime":"16:00"},{"kind":"exam","label":"全国考试窗口","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"unknown"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":""},"黑龙江":{"verified":"2026-12-29","raw":"3月1日9:00至3月8日24:00","events":[{"kind":"registration","label":"黑龙江报名","start":"2027-03-01","sTime":"09:00","end":"2027-03-08","eTime":"24:00"},{"kind":"exam","label":"全国考试窗口","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"unknown"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":""},"上海":{"verified":"2026-12-29","raw":"3月2日10:00至3月5日16:00","events":[{"kind":"registration","label":"上海报名","start":"2027-03-02","sTime":"10:00","end":"2027-03-05","eTime":"16:00"},{"kind":"exam","label":"全国考试窗口","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"unknown"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":""},"江苏":{"verified":"2026-12-29","raw":"2026年12月24日9:00至2027年1月13日24:00","events":[{"kind":"registration","label":"江苏报名","start":"2026-12-24","sTime":"09:00","end":"2027-01-13","eTime":"24:00"},{"kind":"exam","label":"全国考试窗口","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"unknown"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":""},"浙江":{"verified":"2026-12-29","raw":"2026年12月28日9:00至2027年1月13日17:00","events":[{"kind":"registration","label":"浙江报名","start":"2026-12-28","sTime":"09:00","end":"2027-01-13","eTime":"17:00"},{"kind":"exam","label":"全国考试窗口","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"unknown"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":""},"安徽":{"verified":"2026-12-29","raw":"2026年12月25日9:00至2027年1月11日17:00","events":[{"kind":"registration","label":"安徽报名","start":"2026-12-25","sTime":"09:00","end":"2027-01-11","eTime":"17:00"},{"kind":"exam","label":"全国考试窗口","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"unknown"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":""},"福建":{"verified":"2026-12-29","raw":"2026年12月24日9:00至2027年1月13日24:00","events":[{"kind":"registration","label":"福建报名","start":"2026-12-24","sTime":"09:00","end":"2027-01-13","eTime":"24:00"},{"kind":"exam","label":"全国考试窗口","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"unknown"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":""},"江西":{"verified":"2026-12-29","raw":"1月4日9:00至1月11日24:00","events":[{"kind":"registration","label":"江西报名","start":"2027-01-04","sTime":"09:00","end":"2027-01-11","eTime":"24:00"},{"kind":"exam","label":"全国考试窗口","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"unknown"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":""},"山东":{"verified":"2026-12-29","raw":"1月5日9:00至1月11日17:00","events":[{"kind":"registration","label":"山东报名","start":"2027-01-05","sTime":"09:00","end":"2027-01-11","eTime":"17:00"},{"kind":"exam","label":"全国考试窗口","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"unknown"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":""},"河南":{"verified":"2026-12-29","raw":"1月4日9:00至1月11日17:00","events":[{"kind":"registration","label":"河南报名","start":"2027-01-04","sTime":"09:00","end":"2027-01-11","eTime":"17:00"},{"kind":"exam","label":"全国考试窗口","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"unknown"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":""},"湖北":{"verified":"2026-12-29","raw":"2026年12月24日9:00至2027年1月6日17:00","events":[{"kind":"registration","label":"湖北报名","start":"2026-12-24","sTime":"09:00","end":"2027-01-06","eTime":"17:00"},{"kind":"exam","label":"湖北考试","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"paid","amount":"一至三级80元/科，四级135元/科","source":"https://www.hbea.edu.cn/html/2026-12/16377.html"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":"https://www.hbea.edu.cn/html/2026-12/16377.html"},"湖南":{"verified":"2026-12-29","raw":"1月5日9:00至1月9日16:00","events":[{"kind":"registration","label":"湖南报名","start":"2027-01-05","sTime":"09:00","end":"2027-01-09","eTime":"16:00"},{"kind":"exam","label":"湖南考试","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"paid","amount":"一至三级95元/科，四级145元/科","source":"https://jyt.hunan.gov.cn/jyt/sjyt/hnsjyksy/web/ksyzkzx/202612/t20261224_34134270.html"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":"https://jyt.hunan.gov.cn/jyt/sjyt/hnsjyksy/web/ksyzkzx/202612/t20261224_34134270.html"},"广东":{"verified":"2026-12-29","raw":"1月5日10:00至1月12日16:00","events":[{"kind":"registration","label":"广东报名","start":"2027-01-05","sTime":"10:00","end":"2027-01-12","eTime":"16:00"},{"kind":"exam","label":"广东考试","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"paid","amount":"137元/科","source":"https://szeb.sz.gov.cn/home/jyfw/ksfw/zkgg/content/post_13129668.html"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":"https://szeb.sz.gov.cn/home/jyfw/ksfw/zkgg/content/post_13129668.html"},"广西":{"verified":"2026-12-29","raw":"2026年12月24日9:00至2027年1月5日24:00","events":[{"kind":"registration","label":"广西报名","start":"2026-12-24","sTime":"09:00","end":"2027-01-05","eTime":"24:00"},{"kind":"exam","label":"全国考试窗口","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"unknown"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":""},"海南":{"verified":"2026-12-29","raw":"1月5日11:00至1月12日24:00","events":[{"kind":"registration","label":"海南报名","start":"2027-01-05","sTime":"11:00","end":"2027-01-12","eTime":"24:00"},{"kind":"exam","label":"全国考试窗口","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"unknown"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":""},"重庆":{"verified":"2026-12-29","raw":"2026年12月24日9:00至2027年1月13日24:00 3月1日9:00至3月8日24:00","events":[{"kind":"registration","label":"重庆报名（第1段）","start":"2026-12-24","sTime":"09:00","end":"2027-01-13","eTime":"24:00"},{"kind":"registration","label":"重庆报名（第2段）","start":"2027-03-01","sTime":"09:00","end":"2027-03-08","eTime":"24:00"},{"kind":"exam","label":"全国考试窗口","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"unknown"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":""},"四川":{"verified":"2026-12-29","raw":"2026年12月28日9:00至2027年1月13日24:00","events":[{"kind":"registration","label":"四川报名","start":"2026-12-28","sTime":"09:00","end":"2027-01-13","eTime":"24:00"},{"kind":"exam","label":"全国考试窗口","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"unknown"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":""},"贵州":{"verified":"2026-12-29","raw":"2026年12月28日10:00至2027年1月7日17:00","events":[{"kind":"registration","label":"贵州报名","start":"2026-12-28","sTime":"10:00","end":"2027-01-07","eTime":"17:00"},{"kind":"exam","label":"全国考试窗口","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"unknown"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":""},"云南":{"verified":"2026-12-29","raw":"2026年12月24日9:00至12月31日24:00","events":[{"kind":"registration","label":"云南报名","start":"2026-12-24","sTime":"09:00","end":"2026-12-31","eTime":"24:00"},{"kind":"exam","label":"全国考试窗口","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"unknown"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":""},"西藏":{"verified":"2026-12-29","raw":"3月1日9:00至3月8日24:00","events":[{"kind":"registration","label":"西藏报名","start":"2027-03-01","sTime":"09:00","end":"2027-03-08","eTime":"24:00"},{"kind":"exam","label":"全国考试窗口","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"unknown"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":""},"陕西":{"verified":"2026-12-29","raw":"1月6日9:00至1月12日17:00","events":[{"kind":"registration","label":"陕西报名","start":"2027-01-06","sTime":"09:00","end":"2027-01-12","eTime":"17:00"},{"kind":"exam","label":"全国考试窗口","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"unknown"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":""},"甘肃":{"verified":"2026-12-29","raw":"2026年12月24日9:00至2027年1月13日24:00","events":[{"kind":"registration","label":"甘肃报名","start":"2026-12-24","sTime":"09:00","end":"2027-01-13","eTime":"24:00"},{"kind":"exam","label":"全国考试窗口","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"unknown"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":""},"青海":{"verified":"2026-12-29","raw":"1月5日9:00至1月8日17:00","events":[{"kind":"registration","label":"青海报名","start":"2027-01-05","sTime":"09:00","end":"2027-01-08","eTime":"17:00"},{"kind":"exam","label":"全国考试窗口","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"unknown"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":""},"宁夏":{"verified":"2026-12-29","raw":"2026年12月28日9:00至2027年1月8日17:00","events":[{"kind":"registration","label":"宁夏报名","start":"2026-12-28","sTime":"09:00","end":"2027-01-08","eTime":"17:00"},{"kind":"exam","label":"全国考试窗口","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"unknown"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":""},"新疆":{"verified":"2026-12-29","raw":"1月5日10:00至1月11日19:30","events":[{"kind":"registration","label":"新疆报名","start":"2027-01-05","sTime":"10:00","end":"2027-01-11","eTime":"19:30"},{"kind":"exam","label":"全国考试窗口","start":"2027-03-27","end":"2027-03-29","note":"具体场次以准考证为准"}],"fee":{"status":"unknown"},"url":"https://www.neea.edu.cn/xhtml1/report/2612/54-1.htm","registration":"https://ncre-bm.neea.edu.cn/","local":""}},"exam-ntce":{},"exam-ruankao":{},"exam-economist":{},"exam-mandarin":{},"exam-builder":{},"exam-pharmacist":{},"exam-social-work":{},"exam-sydw-classified":{},"exam-kj-primary":{},"exam-kj-mid":{}}};
+const provinceKey='gzstc_province_v1';
+function localExams(){
+  const province=$('provinceFilter')?.value||'广东';
+  return EXAMS.map(e=>{
+    const table=regionalData.items[e.id];
+    if(!table)return e;
+    const local=table[province], accounting=e.id.startsWith('exam-kj-');
+    const base={...e,province,region:province==='广东'?'广东省':'其他地区',short:e.short+' · '+province,
+      host:e.host.replace('（北京考区）',''),fee:{status:'unknown'},registration:'',events:[],notice:'本考区报名时间待公布或待核实。'};
+    if(!local){
+      if(accounting){
+        const close=e.events.find(x=>x.kind==='registration');
+        return {...base,notice:e.notice,events:[{kind:'registrationClose',label:'全国统一截止',start:close.end,eTime:'12:00'},...e.events.filter(x=>x.kind!=='registration')]};
+      }
+      return {...base,history:e,cycle:'本期',basis:'rolling',officialCurrent:false,sources:[]};
+    }
+    const sources=[{url:local.url,title:local.title||'中国教育考试网 · 各省报名时间',verified:local.verified,officialCurrent:true}];
+    if(local.local)sources.unshift({url:local.local,title:province+'考区公告',verified:local.verified,officialCurrent:true});
+    return {...base,events:local.events,fee:local.fee,registration:local.registration,verified:local.verified,
+      sources,basis:'official',officialCurrent:true,notice:province+'考区报名：'+local.raw+'。具体考点和场次以准考证为准。'};
+  });
+}
+function regionalAt(ev,end=false){
+  return Date.parse((end?ev.end:ev.start)+'T'+(end?ev.eTime||'24:00':ev.sTime||'00:00')+':00+08:00');
+}
+function regionalStatus(result,now,day){
+  const regs=result.events.filter(x=>['registration','registrationClose'].includes(x.kind));
+  const ev=regs.find(x=>regionalAt(x,true)>+now)||regs.at(-1);
+  result.registration=ev;
+  if(!ev)return {...result,label:'待公布'};
+  const close=regionalAt(ev,true),start=regionalAt(ev);
+  if(+now>=close){
+    const exam=result.events.find(x=>x.kind==='exam');
+    const state=!exam||day>exam.end?'ended':day<exam.start?'awaitingExam':'exam';
+    return {...result,state,label:'已截止'+(state==='exam'?' · 考试中':''),target:ev.end,event:ev};
+  }
+  if(ev.kind==='registrationClose')return {...result,label:'待公布',target:ev.end};
+  const early=+now<start,target=early?ev.start:ev.end,days=dayDistanceDates(day,target);
+  const state=early?'upcoming':days===0?'today':days<=7?'soon':'active';
+  return {...result,state,label:early?'未开始':days===0?'报名中 · 今日截止':'报名中',event:ev,target,days,until:early?start:close};
+}
+function regionCountdown(status,now){
+  if(!status.until)return '';
+  const minutes=Math.ceil((status.until-now)/60000);
+  return (status.state==='upcoming'?'距开始 ':'距截止 ')+(minutes>=1440?Math.floor(minutes/1440)+'天':'')+Math.floor(minutes%1440/60)+'小时'+minutes%60+'分';
+}
+function regionalPeriods(c,status){
+  const ev=status.registration,exam=firstExamEvent(c,x=>x.kind==='exam');
+  const line=(label,value)=>'<div class="period"><span>'+label+'</span><time>'+esc(value||'待公布')+'</time></div>';
+  return line('报名开始',ev?.kind==='registration'&&ev.start+' '+(ev.sTime||''))+
+    line('报名截止',ev&&ev.end+' '+(ev.eTime||''))+
+    line('考试日期',exam&&exam.start+(exam.end!==exam.start?' 至 '+exam.end:''))+
+    (c.events.filter(x=>x.kind==='registration').length>1?'<div class="host">'+esc(c.notice)+'</div>':'')+
+    (c.verified?'<div class="host">核实于 '+esc(c.verified)+' · 北京时间</div>':'');
+}
 function examStatusOf(e,now=new Date()){
   const day=todayStr(now), events=examEvents(e), result={state:'unknown',label:'时间待核实',target:'',days:null,event:null,archived:false,officialCurrent:examIsOfficialCurrent(e),basis:e.basis||'reference',events};
+  if(e.province)return regionalStatus(result,now,day);
   if(e.basis==='reference'||e.officialCurrent===false){result.state='reference';result.label=examStatusLabel.reference;return result;}
   if(e.basis==='rolling'||!events.length){result.state='unknown';result.label=examStatusLabel.unknown;return result;}
   const at=ev=>TimeEngine.boundary({date:ev.end||ev.start,time:ev.eTime||'',exclusive:false},true);
@@ -864,7 +929,7 @@ function examStatusOf(e,now=new Date()){
 }
 function examArchiveAt(e,status){const last=lastExamDate(e);if(!last)return Infinity;const [y,m,d]=last.split('-').map(Number);const month=m===12?[y+1,1]:[y,m+1];const lastDay=new Date(Date.UTC(month[0],month[1],0)).getUTCDate();return Date.parse(month[0]+'-'+String(month[1]).padStart(2,'0')+'-'+String(Math.min(d,lastDay)).padStart(2,'0')+'T16:00:00Z');}
 function examCalendarEvents(e){
-  const out=[];for(const ev of examEvents(e)){const group=examKindGroup[ev.kind]||'other';const label=ev.label||examKindLabel[ev.kind]||'考试节点';for(const date of examEventDates(ev))out.push({date,kind:group,label,time:ev.sTime||'',name:e.short||e.title,examId:e.id,basis:e.basis,officialCurrent:examIsOfficialCurrent(e),note:ev.note||''});if(group==='registration'&&ev.end&&ev.end!==ev.start)out.push({date:ev.end,kind:'close',label:'报名截止',time:ev.eTime||'',name:e.short||e.title,examId:e.id,basis:e.basis,officialCurrent:examIsOfficialCurrent(e),note:ev.note||''});if(group==='payment'&&ev.end&&ev.end!==ev.start)out.push({date:ev.end,kind:'payment',label:'缴费截止',time:ev.eTime||'',name:e.short||e.title,examId:e.id,basis:e.basis,officialCurrent:examIsOfficialCurrent(e),note:ev.note||''});}
+  const out=[];for(const ev of examEvents(e)){const group=examKindGroup[ev.kind]||'other';const label=ev.label||examKindLabel[ev.kind]||'考试节点';for(const date of examEventDates(ev))out.push({date,kind:group,label,time:e.province?(ev.kind==='registrationClose'?ev.eTime:date===ev.start?ev.sTime:''):ev.sTime||'',name:e.short||e.title,examId:e.id,basis:e.basis,officialCurrent:examIsOfficialCurrent(e),note:ev.note||''});if(group==='registration'&&ev.end&&ev.end!==ev.start)out.push({date:ev.end,kind:'close',label:'报名截止',time:ev.eTime||'',name:e.short||e.title,examId:e.id,basis:e.basis,officialCurrent:examIsOfficialCurrent(e),note:ev.note||''});if(group==='payment'&&ev.end&&ev.end!==ev.start)out.push({date:ev.end,kind:'payment',label:'缴费截止',time:ev.eTime||'',name:e.short||e.title,examId:e.id,basis:e.basis,officialCurrent:examIsOfficialCurrent(e),note:ev.note||''});}
   return out.sort((a,b)=>a.date.localeCompare(b.date)||a.label.localeCompare(b.label));
 }
 function icsEscape(s){return String(s??'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/[,;]/g,'\\$&');}
@@ -872,7 +937,17 @@ function foldICS(line){const enc=new TextEncoder();let out='',bytes=0;for(const 
 function buildExamICS(rows,now=new Date(),allowReference=false){
   const stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//GZUS Student Calendar//CN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:趁早日历'];
   let written=0;
-  for(const row of rows){const e=row.exam||row.c;if(!e||!e._exam)continue;const official=examIsOfficialCurrent(e);if(!official&&!allowReference)continue;const events=examEvents(e);events.forEach((ev,i)=>{for(const d of examEventDates(ev)){const kind=ev.label||examKindLabel[ev.kind]||'考试节点';written++;lines.push('BEGIN:VEVENT','UID:'+e.id+'-'+i+'-'+d.replaceAll('-','')+'@gzus.calendar','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+d.replaceAll('-',''),'DTEND;VALUE=DATE:'+addDate(d,1).replaceAll('-',''),'SUMMARY:'+icsEscape('【趁早日历】'+(e.short||e.title)+' · '+kind),'DESCRIPTION:'+icsEscape((ev.label||kind)+'｜'+e.title+'\n'+(ev.note||'')+'\n依据：'+(official?'官方已公布日程':'参考日程，非当年正式预告')+'\n核验：'+EXAM_VERIFIED+'\n官方来源：'+examSourceUrl(e)),'URL:'+examSourceUrl(e),'CATEGORIES:'+icsEscape((e.section==='cert'?'考证与技能':e.section==='recruit'?'考公考编':'升学考试')+','+asText(e.category)),'TRANSP:TRANSPARENT','END:VEVENT');}});}
+  for(const row of rows){const e=row.exam||row.c;if(!e||!e._exam)continue;const official=examIsOfficialCurrent(e);if(!official&&!allowReference)continue;const events=examEvents(e);events.forEach((ev,i)=>{
+    if(e.province&&['registration','registrationClose'].includes(ev.kind)){
+      const utc=ms=>new Date(ms).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+      const end=regionalAt(ev,true),start=ev.kind==='registrationClose'?end:regionalAt(ev);
+      written++;
+      lines.push('BEGIN:VEVENT','UID:'+e.id+'-'+encodeURIComponent(e.province)+'-'+ev.start+'@gzus.calendar','DTSTAMP:'+stamp,'DTSTART:'+utc(start));
+      if(start<end)lines.push('DTEND:'+utc(end));
+      lines.push('SUMMARY:'+icsEscape(e.short+' · '+ev.label),'DESCRIPTION:'+icsEscape(e.notice),'URL:'+examSourceUrl(e),'TRANSP:TRANSPARENT','END:VEVENT');
+      return;
+    }
+    for(const d of examEventDates(ev)){const kind=ev.label||examKindLabel[ev.kind]||'考试节点';written++;lines.push('BEGIN:VEVENT','UID:'+e.id+'-'+(e.province?encodeURIComponent(e.province)+'-':'')+i+'-'+d.replaceAll('-','')+'@gzus.calendar','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+d.replaceAll('-',''),'DTEND;VALUE=DATE:'+addDate(d,1).replaceAll('-',''),'SUMMARY:'+icsEscape('【趁早日历】'+(e.short||e.title)+' · '+kind),'DESCRIPTION:'+icsEscape((ev.label||kind)+'｜'+e.title+'\n'+(ev.note||'')+'\n依据：'+(official?'官方已公布日程':'参考日程，非当年正式预告')+'\n核验：'+(e.verified||EXAM_VERIFIED)+'\n官方来源：'+examSourceUrl(e)),'URL:'+examSourceUrl(e),'CATEGORIES:'+icsEscape((e.section==='cert'?'考证与技能':e.section==='recruit'?'考公考编':'升学考试')+','+asText(e.category)),'TRANSP:TRANSPARENT','END:VEVENT');}});}
   lines.push('END:VCALENDAR');return lines.map(foldICS).join('\r\n')+'\r\n';
 }
 function downloadICS(filename,ics){
@@ -883,7 +958,7 @@ function downloadICS(filename,ics){
 function toast(message){const status=$('storageStatus');if(!status)return;status.textContent=message;clearTimeout(window.__gzusToastTimer);window.__gzusToastTimer=setTimeout(()=>{if(status.textContent===message)status.textContent='';},4000);}
 function examRows(now=new Date()){
   const day=todayStr(now);
-  return EXAMS.map((raw,i)=>{
+  return localExams().map((raw,i)=>{
     const e={...raw,_exam:true,name:raw.title,short:raw.short||raw.title,level:'C',host:asText(raw.host),section:raw.section||'cert',basis:raw.basis||'reference',officialCurrent:raw.officialCurrent===true,region:asText(raw.region)||'其他地区',campus:asText(raw.campus)||'unknown',category:asText(raw.category)||'其他',cycle:asText(raw.cycle)};
     const status=examStatusOf(e,now),last=lastExamDate(e),archive=examArchiveAt(e,status.state);
     return {c:e,record:{...e,timing:{ambiguous:true,start:null,end:null},start:'',end:'',website:examSourceUrl(e),regUrl:examSourceUrl(e),noticeUrl:examSourceUrl(e),note:asText(e.notice)},state:'x-'+status.state,examStatus:status,eventRows:examCalendarEvents(e),hideAt:archive,archived:+now>=archive&&!isStarred(e.id),seq:10000+i,lastDate:last};
@@ -1057,10 +1132,10 @@ function referenceMonths(start,end){
   }
   return month(start)===month(end)?month(start):month(start)+'—'+month(end);
 }
-function recordOf(c, day=todayStr(), override=null){
+function recordOf(c, day=todayStr(), override=null, clock=new Date()){
   if(c._exam){
     const now=new Date((validDate(day)?day:todayStr())+'T00:00:00+08:00');
-    const status=examStatusOf(c,now);
+    const status=examStatusOf(c,c.province?clock:now);
     return {...c,website:examSourceUrl(c),regUrl:examSourceUrl(c),noticeUrl:examSourceUrl(c),
       start:'',end:'',timing:examRecordTiming(c),examStatus:status,examEvents:examEvents(c),fee:examFee(c),
       sources:Array.isArray(c.sources)?c.sources:[]};
@@ -1092,6 +1167,7 @@ function recordOf(c, day=todayStr(), override=null){
   return {...source,start:start?.date||'',end:end?.date||'',timing,monthStart,monthEnd,monthLabel,hasOverride};
 }
 function stateOf(record,now=new Date()){
+  if(record.province&&record.examStatus?.state==='awaitingExam')return 'x-regClosed';
   if(record._exam) return 'x-'+(record.examStatus||examStatusOf(record,now)).state;
   const {timing,state,monthEnd}=record;
   const exact=TimeEngine.status(timing,now);
@@ -1227,15 +1303,16 @@ function cardDetails(c,record){
   }
   if(c._exam){
     const e=c,fee=examFee(e),source=Array.isArray(e.sources)?e.sources:[];
+    if(e.history)extra.push('<div class="host">历史参考（非本期） · '+esc(e.history.cycle)+' '+esc(examEvents(e.history).map(x=>x.label+' '+x.start+' 至 '+x.end).join('；'))+(examSourceUrl(e.history)?' <a href="'+esc(examSourceUrl(e.history))+'" target="_blank" rel="noopener">原始来源</a>':'')+'</div>');
     if(e.host) extra.push('<div class="host">主管 / 主办：'+esc(e.host)+'</div>');
     if(e.cycle) extra.push('<div class="host">周期：'+esc(e.cycle)+' · 依据：'+esc(e.basis==='official'?'当年官方已公布':e.basis==='rolling'?'各地动态安排':'往年参考，不代表本期安排')+'</div>');
-    extra.push('<div class="host">适用地区：'+esc(e.region)+' · '+esc(campusLabels[e.campus]||campusLabels.unknown)+'</div>');
+    extra.push('<div class="host">适用地区：'+esc(e.province?e.province+'考区':e.region)+' · '+esc(campusLabels[e.campus]||campusLabels.unknown)+'</div>');
     if(e.desc) extra.push('<div class="host">'+esc(e.desc)+'</div>');
     if(e.fit) extra.push('<div class="host">适用人群 / 报考条件：'+esc(e.fit)+'</div>');
     if(e.notice) extra.push('<div class="verified">核实说明：'+esc(e.notice)+'</div>');
     extra.push('<div class="host">费用：'+esc(feeLabel[fee.status])+(fee.type?'（'+esc(fee.type)+'）':'')+(fee.amount?' · '+esc(fee.amount):'')+(fee.note?' · '+esc(fee.note):'')+'</div>');
     const eventRows=examEvents(e);
-    if(eventRows.length) extra.push('<div class="date-proof"><b>详细时间安排</b>'+eventRows.map(ev=>'<div class="time-evidence">'+esc(ev.start)+(ev.end&&ev.end!==ev.start?' — '+esc(ev.end):'')+(ev.sTime?' '+esc(ev.sTime)+(ev.eTime?'–'+esc(ev.eTime):''):'')+' · '+esc(ev.label||examKindLabel[ev.kind]||'节点')+(ev.note?'<br>'+esc(ev.note):'')+'</div>').join('')+'</div>');
+    if(eventRows.length) extra.push('<div class="date-proof"><b>详细时间安排</b>'+eventRows.map(ev=>'<div class="time-evidence">'+esc(ev.start)+(ev.sTime?' '+esc(ev.sTime):'')+(ev.end&&ev.end!==ev.start?' — '+esc(ev.end):'')+(ev.eTime?' '+esc(ev.eTime):'')+' · '+esc(ev.label||examKindLabel[ev.kind]||'节点')+(ev.note?'<br>'+esc(ev.note):'')+'</div>').join('')+'</div>');
     if(source.length) extra.push('<div class="date-proof"><b>信息来源</b>'+source.map(x=>'<div class="time-evidence">'+(externalUrl(x.url)?'<a href="'+esc(externalUrl(x.url))+'" target="_blank" rel="noopener noreferrer">'+esc(x.title)+'</a>':esc(x.title))+(x.published?' · 公告 '+esc(x.published):'')+(x.verified?' · 核实 '+esc(x.verified):'')+' · '+(x.officialCurrent?'本期正式公告':e.basis==='reference'?'往年官方公告':'非本期正式预告')+'</div>').join('')+'</div>');
     return '<details class="card-details"><summary>活动详情与来源</summary>'+extra.join('')+'</details>';
   }
@@ -1248,16 +1325,17 @@ function cardDetails(c,record){
   if(!proof&&!extra.length) return '';
   return '<details class="card-details"><summary>'+(proof?'活动详情与来源':'活动详情')+'</summary>'+extra.join('')+proof+'</details>';
 }
-function allItems(){return customActivities.concat(campusActivities,competitions,EXAMS.map(e=>({...e,_exam:true,name:e.title,short:e.short||e.title,level:'C',host:asText(e.host)})));}
+function allItems(){return customActivities.concat(campusActivities,competitions,localExams().map(e=>({...e,_exam:true,name:e.title,short:e.short||e.title,level:'C',host:asText(e.host)})));}
 function updateClock(){
   const now=new Date(), day=todayStr(now);
   if(day!==renderedDay||+now>=nextRenderAt){render(now);return;}
+  document.querySelectorAll('[data-reg-until]').forEach(node=>node.textContent=regionCountdown({until:+node.dataset.regUntil,state:node.dataset.regState},+now));
   $('dNow').textContent=day;
   $('wNow').textContent=shanghaiWeekday.format(now);
   $('tNow').textContent=shanghaiTime.format(now);
 }
 function statusGroup(state){
-  return ({'x-active':'live','x-today':'today','x-soon':'soon','x-upcoming':'future','x-ended':'past','x-unknown':'nodate'})[state]||state;
+  return ({'x-active':'live','x-today':'today','x-soon':'soon','x-upcoming':'future','x-regClosed':'past','x-ended':'past','x-unknown':'nodate'})[state]||state;
 }
 function renderStats(rows,day){
   const s={live:0,soon:0,today:0,school:0,future:0,past:0,nodate:0};
@@ -1282,7 +1360,7 @@ function renderStats(rows,day){
 }
 
 function cardLinks(record,state,custom){
-  if(record._exam){const url=examSourceUrl(record);const links=[];if(url)links.push('<a class="reg" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">报名入口 / 官方网站 ↗</a>');links.push('<button type="button" data-export-exam="'+esc(record.id)+'">加入系统日历</button>');return '<div class="links">'+links.join('')+'</div>';}
+  if(record._exam){const url=examSourceUrl(record);const links=[];if(record.province&&externalUrl(record.registration))links.push('<a class="reg" target="_blank" rel="noopener noreferrer" href="'+esc(record.registration)+'">报名入口 ↗</a>');if(url)links.push('<a class="reg" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+(record.province?'官方公告':'报名入口 / 官方网站')+' ↗</a>');links.push('<button type="button" data-export-exam="'+esc(record.id)+'">加入系统日历</button>');return '<div class="links">'+links.join('')+'</div>';}
   const registration=externalUrl(record.regUrl), website=externalUrl(record.website);
   const active=isRegistrationOpen(state);
   const links=[];
@@ -1419,18 +1497,26 @@ function render(now=new Date()){
     if(primarySection==='study'&&c.section!=='study')return false;
     if(primarySection==='star'&&!isStarred(c.id))return false;
     if(examType!=='all'&&asText(c.examType||c.category)!==examType)return false;
-    if(region&&region!=='all'){const r=asText(c.region)||'其他地区';if(region==='priority'?!regionPriority.has(r):r!==region)return false;}
+    if(region&&region!=='all'&&!(c.province&&region==='全国')){const r=asText(c.region)||'其他地区';if(region==='priority'?!regionPriority.has(r):r!==region)return false;}
     if(campus!=='all'&&(asText(c.campus)||'unknown')!==campus)return false;
     if(fee!=='all'){const status=examFee(c).status;if(fee==='paid'?!['paid','partial'].includes(status):status!==fee)return false;}
-    if(examState!=='all'&&examStatusOf(c,now).state!==examState)return false;
+    if(examState!=='all'){
+      const state=examStatusOf(c,now).state;
+      if(!(c.province&&examState==='active'&&['today','soon'].includes(state))&&state!==examState)return false;
+    }
     return true;
   }).map(c=>{
-    const record=recordOf(c,day);
+    const record=recordOf(c,day,null,now);
     const state=stateOf(record,now);
     const hideAt=archiveAt(record,state);
     return {c,record,state,hideAt,archived:+now>=hideAt};
   });
   nextRenderAt=Infinity;
+  for(const e of localExams().filter(e=>e.province)){
+    for(const ev of examEvents(e)){
+      for(const at of [regionalAt(ev),regionalAt(ev,true)])if(at>+now)nextRenderAt=Math.min(at,nextRenderAt);
+    }
+  }
   for(const {record,hideAt} of rows){
     for(const at of [hideAt,TimeEngine.boundary(record.timing.start,false),TimeEngine.boundary(record.timing.end,true)]){
       if(!Number.isFinite(at))continue;
@@ -1439,7 +1525,7 @@ function render(now=new Date()){
   }
 
 
-  const context=JSON.stringify([q,level,examType,examState,fee,region,campus,primarySection,filter]);
+  const context=JSON.stringify([q,level,examType,examState,fee,region,$('provinceFilter').value,campus,primarySection,filter]);
   if(context!==pageContext){pageContext=context;for(const k in pageBySection)delete pageBySection[k];}
   const results=rows.filter(({c,state,archived})=>{
     if(archived&&(primarySection==='star'||filter==='star')) return false;
@@ -1466,13 +1552,13 @@ function render(now=new Date()){
     if(row.state==='soon') return TimeEngine.dayDistance(day,row.record.timing.end.date)<=3?1:2;
     return {live:3,school:4,future:5,past:6,nodate:7}[row.state];
   }
-  const cutoff=row=>row.c._exam?(examStatusOf(row.c,now).target?dateNum(examStatusOf(row.c,now).target)+86400000:Infinity):row.record.timing.end&&!row.record.timing.ambiguous?TimeEngine.boundary(row.record.timing.end,true):Infinity;
+  const cutoff=row=>row.c.province&&row.record.examStatus?.registration?regionalAt(row.record.examStatus.registration,true):row.c._exam?(examStatusOf(row.c,now).target?dateNum(examStatusOf(row.c,now).target)+86400000:Infinity):row.record.timing.end&&!row.record.timing.ambiguous?TimeEngine.boundary(row.record.timing.end,true):Infinity;
   results.sort((a,b)=>{
     const byDate=a.state==='past'&&b.state==='past'?
       (Number.isFinite(b.hideAt)?b.hideAt:0)-(Number.isFinite(a.hideAt)?a.hideAt:0):cutoff(a)-cutoff(b);
     const deadlineOrder=rank(a)-rank(b)||byDate;
     if(['live','today','soon'].includes(filter)){
-      const deadline=row=>row.c._exam&&row.record.examStatus?.target?Date.parse(row.record.examStatus.target+'T00:00:00+08:00')+86400000:cutoff(row);
+      const deadline=row=>row.c.province?cutoff(row):row.c._exam&&row.record.examStatus?.target?Date.parse(row.record.examStatus.target+'T00:00:00+08:00')+86400000:cutoff(row);
       const delta=deadline(a)-deadline(b);
       if(delta) return delta;
     }
@@ -1485,13 +1571,14 @@ function render(now=new Date()){
     const status=c._exam?r.examStatus||examStatusOf(c):null;
     const days=status?.days!=null?status.days:timing.end&&!timing.ambiguous&&isRegistrationOpen(st)?TimeEngine.dayDistance(day,timing.end.date):null;
     const lead=({upcoming:'距报名 ',awaitingExam:'距考试 ',awaitingResult:'距查分 '})[status?.state]||'剩 ';
-    const countdown=days>0?'<span class="countdown">'+lead+days+' 天</span>':'';
+    const countdown=c.province?(status.until?'<span class="countdown" data-reg-until="'+status.until+'" data-reg-state="'+status.state+'">'+regionCountdown(status,+now)+'</span>':''):days>0?'<span class="countdown">'+lead+days+' 天</span>':'';
     let badges=custom
       ? '<span class="badge manual">✏️ 手动</span>'
       : c._campus?'<span class="badge manual">校内活动</span>'
       : c._exam?(activeView==='cards'&&!['all','star'].includes(primarySection)&&st!=='x-reference'&&!['live','soon','today'].includes(filter)?'':'<span class="badge manual">'+esc(c.section==='cert'?'考证与技能':c.section==='recruit'?'考公考编':'升学考试')+'</span>')+'<span class="badge lv-C">'+esc(c.category||'其他')+'</span>'+
         '<span class="badge manual">'+esc(c.basis==='official'?'官方已公布':c.basis==='rolling'?'各地安排':'往年参考')+'</span>'
       : '<span class="badge lv-'+esc(c.level)+'">'+esc(levelName[c.level]||c.level)+'</span>';
+    if(c.province)badges='<span class="badge manual">'+esc(c.province)+'考区</span>'+badges;
     badges+=cardFeeMark(c);
     if(starred) badges+='<span class="badge star-tag">⭐ 已收藏</span>';
     const operations=custom
@@ -1499,9 +1586,9 @@ function render(now=new Date()){
       : '';
     return '<article class="item st-'+st+(starred?' starred':'')+'">'+
       '<button type="button" class="star-btn'+(starred?' on':'')+'" data-star="'+esc(c.id)+'" aria-pressed="'+starred+'" aria-label="'+(starred?'取消收藏':'收藏这个活动')+'">'+(starred?'★':'☆')+'</button>'+
-      '<div class="badges">'+badges+'<span class="state '+st+'">'+esc(stateText[st]||(status?.label||st))+'</span>'+countdown+'</div>'+
+      '<div class="badges">'+badges+'<span class="state '+st+'">'+esc(c.province?status.label:stateText[st]||(status?.label||st))+'</span>'+countdown+'</div>'+
       '<h3>'+esc(c.name)+'</h3>'+
-      (c._exam?'<div class="period"><span>报名开始</span><time>'+esc(firstExamEvent(c,ev=>['registration','registrationOpen'].includes(ev.kind))?.start||'时间待核实')+'</time></div>'+
+      (c.province?regionalPeriods(c,status):c._exam?'<div class="period"><span>报名开始</span><time>'+esc(firstExamEvent(c,ev=>['registration','registrationOpen'].includes(ev.kind))?.start||'时间待核实')+'</time></div>'+
         '<div class="period deadline"><span>报名截止</span><time>'+esc(firstExamEvent(c,ev=>['registrationClose','registration'].includes(ev.kind))?.end||'时间待核实')+'</time></div>'+
         '<div class="period"><span>考试 / 举办</span><time>'+esc(firstExamEvent(c,ev=>['written','exam','interview','event'].includes(ev.kind))?.start||'时间待核实')+'</time></div>'+
         '<details class="nodes-more"><summary>考试日程</summary>'+examNodeSummary(c,status)+'</details>':registrationLines(r,st)+eventLine(timing))+
@@ -1877,6 +1964,17 @@ function updatePersonalDate(e){
 }
 
 function init(){
+  const selector=$('provinceFilter');
+  for(const name of regionalData.provinces)selector.add(new Option(name,name));
+  selector.value='广东';
+  try{const saved=localStorage.getItem(provinceKey);if(regionalData.provinces.includes(saved))selector.value=saved;}catch{}
+  const showProvince=()=>{$('stickyToggle').textContent=selector.value+'考区 · 筛选';};
+  showProvince();
+  selector.addEventListener('change',()=>{
+    try{localStorage.setItem(provinceKey,selector.value);}catch{}
+    $('regionFilter').value='all';
+    mainFiltersChanged(()=>{selectedDay='';render();});
+  });
   campusActivities=campusEntries();
   const cats=[...new Set(EXAMS.map(e=>asText(e.examType||e.category)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-Hans-CN'));
   const type=$('examType');
@@ -1927,7 +2025,7 @@ $('primaryNav').addEventListener('click',e=>{
 $('stickyToggle').addEventListener('click',()=>{
   const open=$('advancedFilters').classList.toggle('open');
   $('stickyToggle').setAttribute('aria-pressed',String(open));
-  $('stickyToggle').textContent=open?'收起筛选':'更多筛选';
+  $('stickyToggle').textContent=open?'收起筛选':$('provinceFilter').value+'考区 · 筛选';
   syncSticky();
 });
 $('tabs').addEventListener('click',e=>{
@@ -1964,7 +2062,7 @@ function handleCardButton(e){
   if(button.dataset.star) toggleStar(button.dataset.star);
   else if(button.dataset.edit) openAddAct(button.dataset.edit);
   else if(button.dataset.del) delCustom(button.dataset.del);
-  else if(button.dataset.exportExam){const exam=EXAMS.find(x=>x.id===button.dataset.exportExam);if(exam)downloadICS('趁早日历_'+(exam.short||exam.title)+'.ics',buildExamICS([{exam:{...exam,_exam:true}}]));}
+  else if(button.dataset.exportExam){const exam=localExams().find(x=>x.id===button.dataset.exportExam);if(exam)downloadICS('趁早日历_'+(exam.short||exam.title)+'.ics',buildExamICS([{exam:{...exam,_exam:true}}]));}
 }
 $('grid').addEventListener('click',handleCardButton);
 $('grid').addEventListener('click',e=>{
